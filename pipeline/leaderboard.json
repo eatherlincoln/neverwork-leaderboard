@@ -1,14 +1,14 @@
 {
- "generatedAt": "2026-12-01T14:45:29.628Z",
+ "generatedAt": "2026-12-03T04:57:35.707Z",
  "days": 90,
- "scanned": 299,
- "ok": 278,
+ "scanned": 305,
+ "ok": 283,
  "buckets": [
   {
    "key": "brand|Surf",
    "benchmarkType": "brand",
    "discipline": "Surf",
-   "n": 71,
+   "n": 72,
    "rows": [
     {
      "handle": "systm.101",
@@ -3107,6 +3107,81 @@
      "rank": 42
     },
     {
+     "handle": "woodsurfboardslennox",
+     "name": "Wood Surfboards",
+     "type": "Brand",
+     "category": "Hardgoods",
+     "followers": 4928,
+     "er": 1.305,
+     "score": 77,
+     "grade": "B",
+     "conf": "Medium",
+     "own": 8,
+     "pic": "https://scontent-mxp2-1.cdninstagram.com/v/t51.2885-19/20968722_1912240282363587_8470483571449004032_a.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=GBL1PwHDZsEiLMsGAAAAAADuM411YUULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43NTAuQzMifQ%3D%3D&_nc_ohc=YHOWcLpCo_sQ7kNvwE7eLw5&_nc_oc=AdrbuzEgjaP8EdCIQ5mgqtY92FGqjwwPCc9z3FXFzS66WofmQTXM_2ipp4OMp9dzz-wmsJwJXsbUqLTGi9SU0yGZ&_nc_zt=24&_nc_ht=scontent-mxp2-1.cdninstagram.com&_nc_ss=70789&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVVEl-8u2klgxdUjokZ_Bef3-vt7abR3zafHtclDq8hlw&oe=6B16D848",
+     "deep": true,
+     "seen": 17,
+     "avgLikes": 89.6,
+     "avgComments": 1.8,
+     "avgReelViews": 7209,
+     "posts": 8,
+     "typLikes": 62.6,
+     "typComments": 1.8,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 1,
+       "er": 5.824
+      },
+      "carousel": {
+       "n": 7,
+       "er": 1.287
+      },
+      "image": {
+       "n": 0,
+       "er": 0
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/Dc8Cf06xS_4/",
+       "f": "reel",
+       "l": 279,
+       "c": 8,
+       "v": 7209,
+       "d": "2026-09-06",
+       "cap": "Epic first arvo of the trip at HT’s , was pretty lucky amongst the crowd .. thanks @mentawaitidelinevillas for the clip … Thanks Lee and the",
+       "th": "https://instagram.fbri2-1.fna.fbcdn.net/v/t51.82787-15/798064660_18427628569197339_4981616434532664090_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4MDA2NzE1MzkwNjA1MzExMjE4NDI3NjI4NTY2MTk3MzM5.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuYiJ9&_nc_ohc=KS3xa5qk0aYQ7kNvwGuJu0_&_nc_oc=Ado8cCNB40DgVE5dWN7szAPl1AqIGcmsLZgqqAe2UqQEMlDziF_317D3E8y3Knsc3UA&_nc_zt=23&_nc_ht=instagram.fbri2-1.fna&_nc_gid=5awQHS5-vv_qwEJ1kTGxaA&_nc_ss=70b8c&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQXgdmYR-8XP0Psm_z8Jtld0r_7xExJ7lENRiXwlgCLrhg&oe=6B16DC54"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dfl0Wl6Ersm/",
+       "f": "carousel",
+       "l": 99,
+       "c": 2,
+       "v": 0,
+       "d": "2026-11-11",
+       "cap": "Colored customs … 6’0 R-R swallow 5’8 R-R 5’8 Twin-D 6’0 Twin-D 6’2 R-R",
+       "th": "https://scontent-ber1-1.cdninstagram.com/v/t51.82787-15/899331889_18439931290197339_6373688084589762906_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNzg1NDQxNjM1NDMyNDkyNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMjA4Ni5oZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=mrJZXvT5KwcQ7kNvwG48JNY&_nc_oc=Ado_BAZmbFZWCJOpt2GoZSFngwie_Q-R23tOn93iBKWuZIbX5pjUYGBl0GlbT8qqao0&_nc_zt=23&_nc_ht=scontent-ber1-1.cdninstagram.com&_nc_gid=4uR-UGhmgaq46wEs-OewpQ&_nc_ss=70789&_nc_ct=RQosPBUIFQIlAgAAAA&oh=00_AQUa7WABAKB4T7p1yEZ8uMR0n2reNVPlM3Zoe7pJNVUazw&oe=6B16C071"
+      },
+      {
+       "url": "https://www.instagram.com/p/DdyD0mmkkNc/",
+       "f": "carousel",
+       "l": 83,
+       "c": 1,
+       "v": 0,
+       "d": "2026-09-27",
+       "cap": "Mixed bag of customs with colors .. 5’9 - Thumb tail SKUNTER for Kai 7’0 Twin-L for Desi 5’9 BA for Anna",
+       "th": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/825326228_18431375023197339_5820993390072701716_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NTI3MTkwMjYwMzc2NTQ1NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMzAyNC5oZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=uFWiEiue_fgQ7kNvwGznINC&_nc_oc=Ado7_JwPoYE00LTzUgzhILP4CALUw1CBGRFbbZDodpd16qE26Ohh1uATXJLfu9QtpUw&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=tbZ6Z3LwMiyPzsS5BI4UHA&_nc_ss=70789&_nc_ct=RQosPBUIFQIlAgAAAA&oh=00_AQWOHFtEH2Rfgx6W6UeJDqlRYLVn9Emid3IjUnIN27XFNg&oe=6B16B5E5"
+      }
+     ],
+     "perMonth": 3.1,
+     "convoIndex": 1.627,
+     "reachIndex": 2,
+     "cadenceIndex": 1.13,
+     "tier": "Nano",
+     "expER": 0.947,
+     "rank": 43
+    },
+    {
      "handle": "futuresfins",
      "name": "Futures",
      "type": "Brand",
@@ -3179,7 +3254,7 @@
      "cadenceIndex": 0.984,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 43
+     "rank": 44
     },
     {
      "handle": "jsindustries99",
@@ -3254,7 +3329,7 @@
      "cadenceIndex": 0.984,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 44
+     "rank": 45
     },
     {
      "handle": "nixon",
@@ -3329,7 +3404,7 @@
      "cadenceIndex": 1.024,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 45
+     "rank": 46
     },
     {
      "handle": "wsl",
@@ -3404,7 +3479,7 @@
      "cadenceIndex": 0.827,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 46
+     "rank": 47
     },
     {
      "handle": "rustysurfboards",
@@ -3479,7 +3554,7 @@
      "cadenceIndex": 1.111,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 47
+     "rank": 48
     },
     {
      "handle": "tcss",
@@ -3554,7 +3629,7 @@
      "cadenceIndex": 0.902,
      "tier": "Mid",
      "expER": 0.308,
-     "rank": 48
+     "rank": 49
     },
     {
      "handle": "billabong",
@@ -3629,7 +3704,7 @@
      "cadenceIndex": 1.057,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 49
+     "rank": 50
     },
     {
      "handle": "outerknown",
@@ -3704,7 +3779,7 @@
      "cadenceIndex": 1.178,
      "tier": "XL",
      "expER": 0.142,
-     "rank": 50
+     "rank": 51
     },
     {
      "handle": "fcs_surf",
@@ -3779,7 +3854,7 @@
      "cadenceIndex": 1.148,
      "tier": "XL",
      "expER": 0.142,
-     "rank": 51
+     "rank": 52
     },
     {
      "handle": "dylanshapes",
@@ -3854,7 +3929,7 @@
      "cadenceIndex": 1.077,
      "tier": "Mid",
      "expER": 0.308,
-     "rank": 52
+     "rank": 53
     },
     {
      "handle": "ripcurl",
@@ -3929,7 +4004,7 @@
      "cadenceIndex": 1.067,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 53
+     "rank": 54
     },
     {
      "handle": "chilli_surfboards",
@@ -4004,7 +4079,7 @@
      "cadenceIndex": 1.143,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 54
+     "rank": 55
     },
     {
      "handle": "skullcandy",
@@ -4079,7 +4154,7 @@
      "cadenceIndex": 1.03,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 55
+     "rank": 56
     },
     {
      "handle": "volcom",
@@ -4154,7 +4229,7 @@
      "cadenceIndex": 1.068,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 56
+     "rank": 57
     },
     {
      "handle": "swellnet",
@@ -4229,7 +4304,7 @@
      "cadenceIndex": 0.898,
      "tier": "Mid",
      "expER": 0.308,
-     "rank": 57
+     "rank": 58
     },
     {
      "handle": "theinertia",
@@ -4304,7 +4379,7 @@
      "cadenceIndex": 1.082,
      "tier": "XL",
      "expER": 0.142,
-     "rank": 58
+     "rank": 59
     },
     {
      "handle": "stanceofficial",
@@ -4379,7 +4454,7 @@
      "cadenceIndex": 1.116,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 59
+     "rank": 60
     },
     {
      "handle": "slowtide",
@@ -4454,7 +4529,7 @@
      "cadenceIndex": 1.1,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 60
+     "rank": 61
     },
     {
      "handle": "roark",
@@ -4529,7 +4604,7 @@
      "cadenceIndex": 1.066,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 61
+     "rank": 62
     },
     {
      "handle": "visslasurf",
@@ -4604,7 +4679,7 @@
      "cadenceIndex": 1.063,
      "tier": "XL",
      "expER": 0.142,
-     "rank": 62
+     "rank": 63
     },
     {
      "handle": "rvca",
@@ -4679,7 +4754,7 @@
      "cadenceIndex": 1.167,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 63
+     "rank": 64
     },
     {
      "handle": "roxy",
@@ -4754,7 +4829,7 @@
      "cadenceIndex": 1.196,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 64
+     "rank": 65
     },
     {
      "handle": "softech_softboards",
@@ -4827,7 +4902,7 @@
      "cadenceIndex": 1.085,
      "tier": "Micro",
      "expER": 0.592,
-     "rank": 65
+     "rank": 66
     },
     {
      "handle": "rhythm",
@@ -4902,7 +4977,7 @@
      "cadenceIndex": 1.108,
      "tier": "Large",
      "expER": 0.201,
-     "rank": 66
+     "rank": 67
     },
     {
      "handle": "inherentbummer",
@@ -4975,7 +5050,7 @@
      "cadenceIndex": 0.984,
      "tier": "Mid",
      "expER": 0.308,
-     "rank": 67
+     "rank": 68
     },
     {
      "handle": "quiksilver",
@@ -5050,7 +5125,7 @@
      "cadenceIndex": 1.064,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 68
+     "rank": 69
     },
     {
      "handle": "hurley",
@@ -5125,7 +5200,7 @@
      "cadenceIndex": 1.047,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 69
+     "rank": 70
     },
     {
      "handle": "reef",
@@ -5200,7 +5275,7 @@
      "cadenceIndex": 1.13,
      "tier": "Mega",
      "expER": 0.106,
-     "rank": 70
+     "rank": 71
     },
     {
      "handle": "oneillusa",
@@ -5255,7 +5330,7 @@
      "cadenceIndex": 0.755,
      "tier": "XL",
      "expER": 0.142,
-     "rank": 71
+     "rank": 72
     },
     {
      "handle": "dakine_surf",
@@ -5335,6 +5410,16 @@
      "avgReelViews": 0,
      "perMonth": 15,
      "tracked": "Likes hidden, so engagement cannot be measured"
+    },
+    {
+     "handle": "acsod",
+     "name": "ACSOD Surfboards",
+     "type": "Brand",
+     "category": "Hardgoods",
+     "followers": 11919,
+     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/15876960_1861487084108877_5978377472809369600_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ig_cache_key=GGBD8gBN-GY8A50GAAAAAACjdvdSbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4zNDYuQzMifQ%3D%3D&_nc_ohc=7JCna3y722IQ7kNvwEk3Mst&_nc_oc=AdozidC0kSYQZ-FNJZuahHtqe5Du0AAUaU92aEGUddCm3-q5ArEZviN9R7X3oC0PVJs&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70789&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQU7LZpJ8vViqcwiZR0qYoRy7X7-y9Qf3YXPMhQR2DaxxA&oe=6B16B6CF",
+     "own": 0,
+     "tracked": "Inactive. Last post 2024-10-24"
     }
    ]
   },
@@ -5342,7 +5427,7 @@
    "key": "creator|Surf",
    "benchmarkType": "creator",
    "discipline": "Surf",
-   "n": 38,
+   "n": 40,
    "rows": [
     {
      "handle": "connoroleary",
@@ -6965,6 +7050,81 @@
      "rank": 22
     },
     {
+     "handle": "wastedtalentintl",
+     "name": "Wasted Talent",
+     "type": "Creator",
+     "category": "Media",
+     "followers": 54576,
+     "er": 1.903,
+     "score": 60,
+     "grade": "C",
+     "conf": "Medium",
+     "own": 12,
+     "pic": "https://scontent-waw2-2.cdninstagram.com/v/t51.2885-19/117318026_1646326278872049_5047786358066838474_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIoh-gbxWwk1U9kFAMr7osbyVg1GbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=uQNHFlNnYTIQ7kNvwHV1IeT&_nc_oc=AdpFS529hxZcc_lVA688G0AegUO2m2QoGg9ZhYoIZ54DVZ5M-TFym1yw3bPOOoccG68&_nc_zt=24&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_ss=70789&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQXl8m10bq5Q_5RRiW-2qbLVXcetu1t-s7NurZ3BLRfpAQ&oe=6B16D2B3",
+     "deep": true,
+     "seen": 64,
+     "avgLikes": 1241.8,
+     "avgComments": 18.6,
+     "avgReelViews": 25786,
+     "posts": 49,
+     "typLikes": 1019.9,
+     "typComments": 18.6,
+     "hidden": 37,
+     "fmt": {
+      "reel": {
+       "n": 18,
+       "er": 3.084
+      },
+      "carousel": {
+       "n": 28,
+       "er": 1.922
+      },
+      "image": {
+       "n": 3,
+       "er": 0
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DezKeJosNll/",
+       "f": "reel",
+       "l": 3683,
+       "c": 21,
+       "v": 168680,
+       "d": "2026-10-22",
+       "cap": "Searching for @ryoaizawa_ . A new short film on the search for the world’s most enigmatic snowboarder, a deep dive into the man himself in c",
+       "th": "https://instagram.fntr1-1.fna.fbcdn.net/v/t51.82787-15/858335718_18649435411020224_6861726231897629018_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMzU5Nzc0NTMxMzAxMjA2OTE4NjQ5NDM1NDA4MDIwMjI0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=AWPrmaKPhOsQ7kNvwGZq-1e&_nc_oc=AdoR6gfgr_dYU0BcK1d4RLhJ3hfGh4um40lNUoaQhuu0RFxeXT2K3nseWdoCGGjom3w&_nc_zt=23&_nc_ht=instagram.fntr1-1.fna&_nc_gid=Sks109F7MPFO1DCviqR_Og&_nc_ss=70b8c&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQXJN3ejH6_YFSY4Gz7BDvRy3pJRYfLw3QPxbQ2AWL2_iA&oe=6B16D33A"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeZW0UlB2g-/",
+       "f": "reel",
+       "l": 1971,
+       "c": 36,
+       "v": 82042,
+       "d": "2026-10-12",
+       "cap": "Searching for @ryoaizawa_ . Premiering at @hven.tokyo, this Thursday, doors from 7pm. Come one. Come all. Big tunes provided for your audibl",
+       "th": "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/846221408_18645406168020224_6714365402886917606_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNjMzMzY5NjA1NDg4MDMxODE4NjQ1NDA2MTY1MDIwMjI0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=JepW0g-5t3EQ7kNvwFKuFDr&_nc_oc=AdqEa2cd0eurMLpywzYL3CAsCEYcjT5noA6EZU45NuIDMiFxN3cUFAp5ClarnUAWKC0&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=f_fjsyhEMGdlkYm0isRiGg&_nc_ss=70b8c&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQX5TS_stHOafFN0jh6DfULzxy2RrtbWcAGvU-MbRZyV4A&oe=6B16D3BB"
+      },
+      {
+       "url": "https://www.instagram.com/p/DejOJAnDFfI/",
+       "f": "carousel",
+       "l": 1915,
+       "c": 8,
+       "v": 0,
+       "d": "2026-10-16",
+       "cap": "Searching for Ryo, a signature boot, a short film, a long night. A good time. Thanks to all that showed up to @hven.tokyo, a tour de force o",
+       "th": "https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/851718647_18646949041020224_1433779178125342011_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAwOTEwOTI4MzQ0MDQ4MDg3NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMzA3MS5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=8weDgYNvTNkQ7kNvwGGjET_&_nc_oc=Adqo_6Un0kqwM0b1G2zXP2CCzeyHA4wX-WELAAHWDsF0HbMHqkkwL70ud2EWTK47Rt87djbWP_alO0Y3xPnGFY3p&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=yonBvYYVW7bphC6GPwprQw&_nc_ss=70789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUVr9kN3sP1QhY9Lsu765ak94dIjIP-xHdzgfgWb-N2ng&oe=6B16D1F3"
+      }
+     ],
+     "perMonth": 17.3,
+     "convoIndex": 1.301,
+     "reachIndex": 1.575,
+     "cadenceIndex": 1.102,
+     "tier": "Mid-Micro",
+     "expER": 1.887,
+     "rank": 23
+    },
+    {
      "handle": "isabella_nichols",
      "name": "Isabella Nichols",
      "type": "Athlete",
@@ -7037,7 +7197,7 @@
      "cadenceIndex": 1.134,
      "tier": "Mid-Micro",
      "expER": 1.887,
-     "rank": 23
+     "rank": 24
     },
     {
      "handle": "jordysmith88",
@@ -7112,7 +7272,7 @@
      "cadenceIndex": 1.039,
      "tier": "Large",
      "expER": 0.809,
-     "rank": 24
+     "rank": 25
     },
     {
      "handle": "callummrobson",
@@ -7187,7 +7347,7 @@
      "cadenceIndex": 0.936,
      "tier": "Micro",
      "expER": 2.359,
-     "rank": 25
+     "rank": 26
     },
     {
      "handle": "filipetoledo",
@@ -7262,7 +7422,7 @@
      "cadenceIndex": 1.048,
      "tier": "Mega",
      "expER": 0.607,
-     "rank": 26
+     "rank": 27
     },
     {
      "handle": "badboyryry_",
@@ -7335,7 +7495,7 @@
      "cadenceIndex": 1.086,
      "tier": "Micro",
      "expER": 2.359,
-     "rank": 27
+     "rank": 28
     },
     {
      "handle": "michaelrodrigues85",
@@ -7408,7 +7568,7 @@
      "cadenceIndex": 1.242,
      "tier": "Mid-Micro",
      "expER": 1.887,
-     "rank": 28
+     "rank": 29
     },
     {
      "handle": "craig__anderson",
@@ -7461,7 +7621,7 @@
      "cadenceIndex": 1,
      "tier": "Mid",
      "expER": 1.348,
-     "rank": 29
+     "rank": 30
     },
     {
      "handle": "yagodora",
@@ -7536,7 +7696,7 @@
      "cadenceIndex": 1.015,
      "tier": "Macro",
      "expER": 1.011,
-     "rank": 30
+     "rank": 31
     },
     {
      "handle": "caroline_markss",
@@ -7609,7 +7769,7 @@
      "cadenceIndex": 1.235,
      "tier": "Macro",
      "expER": 1.011,
-     "rank": 31
+     "rank": 32
     },
     {
      "handle": "ryancallinan",
@@ -7672,7 +7832,7 @@
      "cadenceIndex": 1,
      "tier": "Mid-Micro",
      "expER": 1.887,
-     "rank": 32
+     "rank": 33
     },
     {
      "handle": "maximehuscenot",
@@ -7745,7 +7905,7 @@
      "cadenceIndex": 1.09,
      "tier": "Micro",
      "expER": 2.359,
-     "rank": 33
+     "rank": 34
     },
     {
      "handle": "johannedefay",
@@ -7820,7 +7980,7 @@
      "cadenceIndex": 1.075,
      "tier": "Mid",
      "expER": 1.348,
-     "rank": 34
+     "rank": 35
     },
     {
      "handle": "lakeypeterson",
@@ -7895,7 +8055,7 @@
      "cadenceIndex": 1.038,
      "tier": "Macro",
      "expER": 1.011,
-     "rank": 35
+     "rank": 36
     },
     {
      "handle": "gabrielmedina",
@@ -7970,7 +8130,7 @@
      "cadenceIndex": 1.009,
      "tier": "Mega",
      "expER": 0.607,
-     "rank": 36
+     "rank": 37
     },
     {
      "handle": "tylerwright",
@@ -8043,7 +8203,82 @@
      "cadenceIndex": 1.167,
      "tier": "Mid",
      "expER": 1.348,
-     "rank": 37
+     "rank": 38
+    },
+    {
+     "handle": "yuthmagazine",
+     "name": "Yuth Magazine",
+     "type": "Creator",
+     "category": "Media",
+     "followers": 126012,
+     "er": 0.497,
+     "score": 47,
+     "grade": "D",
+     "conf": "High",
+     "own": 57,
+     "pic": "https://scontent.cdninstagram.com/v/t51.75761-19/513864870_18514501849005782_8048005885262979131_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ig_cache_key=GKb0oB7WPudh18ZBADtgWmW2QrBvbvEnAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=-N2V2KRAdvEQ7kNvwG4ufZ1&_nc_oc=Adp76OwhK0N1Id1qxP50709VicMSAMr1OzijXqPWylVQVwMNWh99kqsveillZO5XVXI22OvqzsSppvp4CSKn7Hun&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=oNQodQeiPxzvpn6JQ6MaJA&_nc_ss=70789&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQXxySor3BtZsFJsP69mbKqRKswwJLsMD4U0DAtEbq2UUg&oe=6B16E294",
+     "deep": true,
+     "seen": 93,
+     "avgLikes": 917.4,
+     "avgComments": 21.4,
+     "avgReelViews": 26534,
+     "posts": 82,
+     "typLikes": 611.1,
+     "typComments": 15.8,
+     "hidden": 25,
+     "fmt": {
+      "reel": {
+       "n": 23,
+       "er": 1.058
+      },
+      "carousel": {
+       "n": 54,
+       "er": 0.625
+      },
+      "image": {
+       "n": 5,
+       "er": 0.372
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DekTFqhhG02/",
+       "f": "reel",
+       "l": 6284,
+       "c": 156,
+       "v": 120657,
+       "d": "2026-10-20",
+       "cap": "Soul surfing the freeway. @_justinmulford you mad man⛓️Interview soon @yuthmagazine ‼️ 🎥: @5h4aa3s",
+       "th": "https://instagram.fbrs4-2.fna.fbcdn.net/v/t51.82787-15/856374368_18640922125005782_3699149017902937106_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAwOTQxMzUyMDQwNzE2MjE2NjE4NjQwOTIyMTE5MDA1Nzgy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=4ODngEVsrZEQ7kNvwFUCH66&_nc_oc=Adod01YYgyDzRzb9q5_sp8aZjr5EQ7Tb7lTCIvgxnJlOo-bOAziGX7FyUjETptd8hlI&_nc_zt=23&_nc_ht=instagram.fbrs4-2.fna&_nc_gid=IwXZXl-ki7nJErotTqEnbA&_nc_ss=70b8c&_nc_ct=RQosPBUIFQwlBAAAAA&oh=00_AQUxB-FWS2y53MiUmhy-tknmlQK4gYgcVSS9fSYVfDkXew&oe=6B16D61A"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeU2bGaqNaz/",
+       "f": "reel",
+       "l": 5132,
+       "c": 67,
+       "v": 90976,
+       "d": "2026-10-10",
+       "cap": "REDBULL RAMPAGE HAS BEEN CANCELLED😢 Mother Nature says not today. Such a pleasure to catch a day of practice and the first few runs, we wil",
+       "th": "https://instagram.fslz5-1.fna.fbcdn.net/v/t51.71878-15/846207165_1989548865041948_3981985154662220898_n.jpg?stp=dst-jpegr_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNTA2NTMyNTQ2NjQwODYyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5oZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzIn0%3D&_nc_ohc=3Z4gYhurWYgQ7kNvwHU7sTe&_nc_oc=AdoqtlkojKXixLV7DIJJOFrmRgfpRtDC_NiDwBpyPzQs4DvmKRkC9emqYE03_Sm-POM&_nc_zt=23&se=-1&_nc_ht=instagram.fslz5-1.fna&_nc_gid=lMs4pOnGMcOzdfp016CvLA&_nc_ss=70b8c&_nc_ct=RQosPBUIFQolAgAAAA&oh=00_AQUlLzVfr1byxRIoAKNtiinOjmlBBNmylJvchjzCgYW9VA&oe=6B16B20E"
+      },
+      {
+       "url": "https://www.instagram.com/p/DdpQLevkp2o/",
+       "f": "carousel",
+       "l": 4216,
+       "c": 80,
+       "v": 0,
+       "d": "2026-09-04",
+       "cap": "Bringing back action sports magazines isn't easy. Head to yuthmag.com to join the tribe and support independent print media by subscribing❤️",
+       "th": "https://instagram.fmex32-1.fna.fbcdn.net/v/t51.82787-15/785080539_18621837784005782_1713463360943362531_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=Mzk3MjQ4ODMxODU4Mzc1OTg3Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMzMwMy5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7KDqjOIqMc4Q7kNvwEZzg_r&_nc_oc=Adq3v-miGGpKLofkOI8TcPTiYO3QMVa4aCJwfChuTYbcxzBzfj4y-VEr_cEm4nRVsJSC49uSRSLK1wYhvhbC5a0i&_nc_zt=23&_nc_ht=instagram.fmex32-1.fna&_nc_gid=jESqhACsXKpMJ09np2YDjA&_nc_ss=70789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQV3gzzdVISRBS8CFKnl7jZRWzsA2OfhC63KDmOAbDFP8Q&oe=6B16B568"
+      }
+     ],
+     "perMonth": 28.2,
+     "convoIndex": 2,
+     "reachIndex": 0.842,
+     "cadenceIndex": 1.055,
+     "tier": "Mid",
+     "expER": 1.348,
+     "rank": 39
     },
     {
      "handle": "sally_fitz",
@@ -8118,7 +8353,7 @@
      "cadenceIndex": 1.076,
      "tier": "Macro",
      "expER": 1.011,
-     "rank": 38
+     "rank": 40
     },
     {
      "handle": "brisahennessy",
@@ -18402,7 +18637,7 @@
    "key": "brand|Lifestyle",
    "benchmarkType": "brand",
    "discipline": "Lifestyle",
-   "n": 13,
+   "n": 14,
    "rows": [
     {
      "handle": "aimeleondore",
@@ -18778,6 +19013,81 @@
      "rank": 5
     },
     {
+     "handle": "bellroy",
+     "name": "Bellroy",
+     "type": "Brand",
+     "category": "Bags",
+     "followers": 430261,
+     "er": 0.147,
+     "score": 86,
+     "grade": "A",
+     "conf": "High",
+     "own": 29,
+     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/491901948_576756651554028_8072474279128660850_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&ig_cache_key=GPzTUR3sdFafjgwCAHL78EmWMAdwbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=0mpHuNthk6MQ7kNvwGSZRz1&_nc_oc=AdojaNlSZQ1C4HdHjNKx6OLMSQd5cETTXJDXu7ulAC2sYFz3zHjgUpjGO6KCJULO0bGx3w0hx_YcMNXfAaSvHTpB&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70789&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVkBOY-Y6Zo9JQI2FTdQPdeU79q0BXHnOkv1gSxOLoXGQ&oe=6B16CC7D",
+     "deep": true,
+     "seen": 29,
+     "avgLikes": 609.3,
+     "avgComments": 60.4,
+     "avgReelViews": 28061,
+     "posts": 29,
+     "typLikes": 609.3,
+     "typComments": 23.9,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 9,
+       "er": 0.138
+      },
+      "carousel": {
+       "n": 20,
+       "er": 0.163
+      },
+      "image": {
+       "n": 0,
+       "er": 0
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DdWWD6Qm_48/",
+       "f": "carousel",
+       "l": 1397,
+       "c": 37,
+       "v": 0,
+       "d": "2026-09-16",
+       "cap": "Hoot hoot! The Owl Charm is here to stay. So you can add some wise charm to your carry – anytime. Shop it now via our link in bio.",
+       "th": "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/808883585_18628030390018339_8657662821701612819_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4NzQ3MTUwNzExNTQzNjk2MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=aeoAkbtsmw4Q7kNvwE2RVeW&_nc_oc=AdoZUAfnZ_LcWTfU5Bw2vWGftsYoMQhImUpLIuU2XpYlsiRzE6pXv6KeoFu3Nuf0CoM&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=iGYAu6nWxkT2RGx14EqphQ&_nc_ss=70b8c&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUMY4g1abMAY1pMpJhWgW8l8p3Gr1HjuqWzNgIMSYXF-A&oe=6B16D11A"
+      },
+      {
+       "url": "https://www.instagram.com/p/DfpK9SClN7h/",
+       "f": "carousel",
+       "l": 1249,
+       "c": 68,
+       "v": 0,
+       "d": "2026-11-12",
+       "cap": "Give Gabe an email address and a mission, and he’ll do the absolute most. And don’t worry – we sent him his just desserts (see the last slid",
+       "th": "https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/901311161_18648613012018339_4081718390569785434_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAyODc5ODc0NTQ1MTk2NjYwMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=42cX_iNXnzgQ7kNvwFEgWja&_nc_oc=Adph24DCi8YzbM0hZFPxzR4cwBz48eVptQ6KwntI4S_eDZzztXXC57V3eZJXK5anQh0&_nc_zt=23&_nc_ht=scontent-fra3-1.cdninstagram.com&_nc_gid=Z5qO4XKoC4SsrSiA4a37UA&_nc_ss=70789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUUqeS6Jy-CDPX4bbKOaqjjpm0fJ8A7azMkpV5wTI9vtg&oe=6B16CE69"
+      },
+      {
+       "url": "https://www.instagram.com/p/DfrdyPTHAH7/",
+       "f": "reel",
+       "l": 283,
+       "c": 1030,
+       "v": 32549,
+       "d": "2026-11-13",
+       "cap": "Our best deals of the year are on the horizon, plus a little something extra... Comment ‘Hoot!’ below and we'll DM you the details 👀",
+       "th": "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/902392829_18648910489018339_1208561901472878238_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTQ0NTI4NzM2MjQyOTQzNTE4NjQ4OTEwNDgzMDE4MzM5.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuQSJ9&_nc_ohc=tBqqpueySs4Q7kNvwFTgOe2&_nc_oc=AdqcAgmMzmdSVpT_0pbbTjKcSg34a4a2m74F083V6UXt_R7g2frNUXf3WTdezaN6ozo&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=yS03EBwlj0lKGiQI4lxq5w&_nc_ss=70b8c&_nc_ct=RQosPBUIFQQlBAAAAA&oh=00_AQWRWR29sg6b5y0KKUEk5vohZRBIkPhgWBPUP4WxJkw7sA&oe=6B16C887"
+      }
+     ],
+     "perMonth": 9.7,
+     "convoIndex": 2,
+     "reachIndex": 1.087,
+     "cadenceIndex": 1.104,
+     "tier": "XL",
+     "expER": 0.057,
+     "rank": 6
+    },
+    {
      "handle": "brixton",
      "name": "Brixton",
      "type": "Brand",
@@ -18850,7 +19160,7 @@
      "cadenceIndex": 1.194,
      "tier": "XL",
      "expER": 0.057,
-     "rank": 6
+     "rank": 7
     },
     {
      "handle": "saturdaysnyc",
@@ -18925,7 +19235,7 @@
      "cadenceIndex": 1.138,
      "tier": "Large",
      "expER": 0.081,
-     "rank": 7
+     "rank": 8
     },
     {
      "handle": "epokhe",
@@ -19000,7 +19310,7 @@
      "cadenceIndex": 1.125,
      "tier": "Mid",
      "expER": 0.124,
-     "rank": 8
+     "rank": 9
     },
     {
      "handle": "adidasoriginals",
@@ -19075,7 +19385,7 @@
      "cadenceIndex": 1.008,
      "tier": "Mega",
      "expER": 0.043,
-     "rank": 9
+     "rank": 10
     },
     {
      "handle": "fearofgod",
@@ -19150,7 +19460,7 @@
      "cadenceIndex": 0.787,
      "tier": "Mega",
      "expER": 0.043,
-     "rank": 10
+     "rank": 11
     },
     {
      "handle": "levis",
@@ -19225,7 +19535,7 @@
      "cadenceIndex": 1.027,
      "tier": "Mega",
      "expER": 0.043,
-     "rank": 11
+     "rank": 12
     },
     {
      "handle": "assemblylabel",
@@ -19300,7 +19610,7 @@
      "cadenceIndex": 1.138,
      "tier": "Large",
      "expER": 0.081,
-     "rank": 12
+     "rank": 13
     },
     {
      "handle": "johnelliottco",
@@ -19375,7 +19685,7 @@
      "cadenceIndex": 1.038,
      "tier": "XL",
      "expER": 0.057,
-     "rank": 13
+     "rank": 14
     },
     {
      "handle": "ethika",
@@ -19445,7 +19755,7 @@
    "key": "brand|Multi-Sport",
    "benchmarkType": "brand",
    "discipline": "Multi-Sport",
-   "n": 10,
+   "n": 11,
    "rows": [
     {
      "handle": "oakley",
@@ -20176,6 +20486,81 @@
      "tier": "Mega",
      "expER": 0.082,
      "rank": 10
+    },
+    {
+     "handle": "nike",
+     "name": "Nike",
+     "type": "Brand",
+     "category": "Footwear",
+     "followers": 289617773,
+     "er": 0.026,
+     "score": 35,
+     "grade": "D",
+     "conf": "Medium",
+     "own": 24,
+     "pic": "https://scontent-waw2-2.cdninstagram.com/v/t51.82787-19/551608484_18567162979020081_1135468084872726555_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ig_cache_key=GKTg4CAx7dmBvPZBABvIoQw1-sEPbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4zOTkuQzMifQ%3D%3D&_nc_ohc=I9dLdS3RCt8Q7kNvwHkVhYp&_nc_oc=AdrF9erQ4n2ePIYEVHjXPWJVG072ZhNau-7fWv0a0zXT3W9aJpFyQ7pnOl7gbuH8p3w&_nc_zt=24&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_gid=GYd91JalQZ4gKPnxRSPsug&_nc_ss=70b8c&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVMsSo0WdGuOwuyDHxug0-IWUevHiPxhzUnIMMJteILrQ&oe=6B16B23A",
+     "deep": true,
+     "seen": 28,
+     "avgLikes": 175562.2,
+     "avgComments": 1108,
+     "avgReelViews": 6201866,
+     "posts": 24,
+     "typLikes": 74721.9,
+     "typComments": 748.1,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 9,
+       "er": 0.046
+      },
+      "carousel": {
+       "n": 10,
+       "er": 0.085
+      },
+      "image": {
+       "n": 5,
+       "er": 0.04
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/Df4ywsum3SV/",
+       "f": "carousel",
+       "l": 1608927,
+       "c": 3697,
+       "v": 0,
+       "d": "2026-11-18",
+       "cap": "Cactus Jack, Grand Theft Auto VI, Nike. On the most recognizable silhouette of all time, the Air Force 1.",
+       "th": "https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/904778405_18685948111020081_2178247550575534668_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=1&ig_cache_key=NDAzMzE5NTgyMjczMTc2MTQzOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3Ni5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=gUL8lH8mXL0Q7kNvwGrz8ZU&_nc_oc=AdoLqmkZYRyp_UxeJqkVXRSdQoG9U6nljw10ljTcBPzMunFRU-6nzdFmdPPSd446_XM&_nc_zt=23&_nc_ht=scontent-mad1-1.cdninstagram.com&_nc_gid=10gIMWNHey9npwYzIqxVrA&_nc_ss=70b8c&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWmHCW2Tt3nEp6IONmv1UinHQfxfpkWJ5W-teJg1At6xA&oe=6B16C334"
+      },
+      {
+       "url": "https://www.instagram.com/p/Df8Tj7uNwUe/",
+       "f": "reel",
+       "l": 541708,
+       "c": 2428,
+       "v": 11534091,
+       "d": "2026-11-19",
+       "cap": "2027. Formula 1 x Nike. There’s more fast out there.",
+       "th": "https://instagram.fein1-1.fna.fbcdn.net/v/t51.82787-15/911748336_1606519941161389_7082669399163996009_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNDE4NTM5ODQwODY0Mzg3MDE2MDY1MTk5Mzc4MjgwNTY%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEyMTUuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzIn0%3D&_nc_ohc=g1UymI0ov-wQ7kNvwGZh8px&_nc_oc=AdpetmPpkkFxcvht4zvUwO9CmC3yByseiXI-hbJ_VUfPN5Q6ux1bsHedU80YN4qtmkI&_nc_zt=23&_nc_ht=instagram.fein1-1.fna&_nc_gid=kTtcUscgApgE9hy9beqARg&_nc_ss=70b8c&_nc_ct=RQosPBUIFQwlBAAAAA&oh=00_AQU3WEsYIKxZTHSgZ36pW1Oa1dVJoJaU6D0uPfR7Q_kugw&oe=6B16CF8D"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeySgo5Bn_M/",
+       "f": "image",
+       "l": 295241,
+       "c": 1113,
+       "v": 0,
+       "d": "2026-10-22",
+       "cap": "Nike x @mumbaiindians. The stage is set 🏏",
+       "th": "https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/862885637_18676503835020081_1921592742269957224_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMzM1MTYyNTcwNzM4ODg3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4OC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=vfRcj_w_iB0Q7kNvwHhmbD7&_nc_oc=AdpbEU8BSxEM-ZdK9cnf_uIzUZCizMPC0gKcxeBWpIcJYytl02dB4dwBAo14jKw2NGx6R23CST4dIDEYPOWqx41C&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=b0DmeLdgc1YAdo7MCZLsGg&_nc_ss=70b8c&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUTsbJvIg3JAMrGjgm6sQpNRqCNm15Hu069MLnYKJ8G6Q&oe=6B16BD40"
+      }
+     ],
+     "perMonth": 10.2,
+     "convoIndex": 1.402,
+     "reachIndex": 0.535,
+     "cadenceIndex": 1.062,
+     "tier": "Mega",
+     "expER": 0.082,
+     "rank": 11
     }
    ]
   },
