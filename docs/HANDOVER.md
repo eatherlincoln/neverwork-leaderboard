@@ -1,4 +1,4 @@
-# Brand Heat leaderboard: handover (20 Nov 2026)
+# Brand Heat leaderboard: handover (3 Dec 2026)
 
 This file lives in two places and they must match: `docs/HANDOVER.md` in the repo and `claude/HANDOVER.md` in the Claude Project. They drifted apart between 22 Oct and 13 Nov. Update both at the end of a session.
 
@@ -15,8 +15,33 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 - Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form still defaults to scan ticked (see open decisions).
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
 
+## 3 Dec 2026: intake run and state of the data
+Live data: scan of 3 Dec (15:21 Brisbane). 330 accounts in the directory, 301 scored, 5 failed. Lincoln's Mac was still on the 20 Nov commit at the start of this session, so `git pull` before anything else.
+
+Done:
+- Promoted 6 requests: Bellroy, Nike, Wasted Talent, Yuth Magazine, ACSOD, Wood Surfboards. Run #26 green. Requester emails sent, rows stamped "emailed 2026-12-03". Bellroy checked: #3 of 15, Heat 77.
+- Lincoln added 25 surfboard brands to Requests (rows 11-35). All 25 are promoted and scanned. Notify is ticked on all 25, emails not sent.
+- Quiksilver ANZ rename, the 5 name fixes, the avatar step and the `deep`/`seen` fields all work in the live data.
+
+How intake works (learned this month):
+- Ticking Promote does nothing by itself. Only the menu action IG Directory > Promote requests > Master promotes. A promoted row gets a date stamp in Promoted and Status.
+- Promote deleted a Duplicate request row (Yuth Magazine) from Requests.
+- New Era and Worship Supplies (promoted in October) were stamped "emailed 2026-12-03" with Notify unticked. Possible script bug: Email requesters may email every promoted row that has no Emailed stamp. Check the lincolneather@me.com inbox before running it again.
+- The site loads its rows with JavaScript, so a plain page fetch shows nothing. Read `pipeline/leaderboard.json` or `index.html` from the repo instead.
+
+Problems found on 3 Dec:
+- 4 of the 25 failed to scan ("no profile / rate-limited"): morningoftheearthsurfboards, xanadusurfboards, stewartsurfboards, infinitysurfboards. Either wrong handles or a rate limit. Rerun with `only` = those 4 to find out.
+- Of the other 21, 12 are ranked and 9 are not: Stacey (2 posts), Gary McNeill (3), Panda (likes hidden on 16 of 20), Aloha (hidden on 3 of 4), Misfit (likes hidden), Vouch (inactive since Aug), WRV (posts are collabs owned by @wrv1967_puertorico), Bessell (767 followers), Surf Prescriptions (2.4K followers).
+- All 25 Requests rows carry Lincoln's own email. Running Email requesters would send him 25 "you're live" emails, including for the 13 that aren't ranked or didn't scan.
+- ACSOD (@acsod) shows as inactive, last post Oct 2024. Likely the wrong handle.
+- ACSOD and Wood Surfboards are Category "Hardgoods", so they sit in Surf brands, not the Surfboards group.
+- Wasted Talent and Yuth Magazine are Type "Creator", so they rank against pro surfers in Surf athletes & creators, not in Media.
+- oliver.martin failed: no recent own posts.
+- HIDDEN LIKES are the real cause of the "thin samples" flagged on 20 Nov (that note blamed failed deep scans; wrong). 36 accounts have 3 or more posts with hidden likes. Arc'teryx 58 of 59, Nidecker 79 of 81, Jordan 28 of 29, O'Neill 18 of 19. The site then says "Only 1 post in 90 days", which is false. Worse, accounts with some likes visible are ranked on just those posts: Worship Supplies 12 of 60, Cotopaxi 17 of 57, McTavish 7 of 50, Wasted Talent 12 of 49.
+- The 200-post cap still bites: WSL is scored on 27 days, Street League 32, Surfline 62, Method Mag 62, Stab 75.
+
 ## 20 Nov 2026: full project audit
-Changed on Lincoln's Mac, NOT committed or pushed. Nothing on the live site has changed yet.
+All of this was committed, pushed and rebuilt on 20 Nov.
 
 Bugs fixed:
 - Climber card was wrong. Last month's ranks were worked out on the raw scan groups (Surf brands = 78 accounts, with surfboards and media mixed in) and compared with this month's site groups (Surf brands = 36). Quiksilver, ranked last of 36, got a card saying "up 28 places". Surfboards, Media and Lifestyle & Streetwear accounts could never get a Climber card. Now both months use the same groups (`splitBuckets` in `app.js`, used by `cards.js`). Climber cards went from 98 to 79; scores and ranks are unchanged for all 255 ranked accounts.
@@ -36,16 +61,10 @@ Later on 20 Nov (Lincoln's calls, shipped the same night):
 
 Tidy-ups: removed the old report-card code in `app.js` that `cards.js` had replaced, two no-op lines in `build2.py`, stale comments and paths, `__pycache__` and `sheet.csv` added to `.gitignore`. `docs/METHODOLOGY.md` now says up front that most of it describes the retired IG-Analysis model. Scan rows now carry `deep` and `seen` so coverage can be checked after a run.
 
-To ship (Lincoln, Terminal, in the repo folder):
-1. `git add .github .gitignore README.md docs/HANDOVER.md docs/METHODOLOGY.md pipeline instagram_avatars/images` (this leaves `docs/POST-VALUE.md` out on purpose)
-2. `git commit -m "Fix Climber card groups, Sheet sync on partial scans, avatars, page weight"`
-3. `git push`
-4. GitHub > Actions > Monthly leaderboard refresh > Run workflow, scan UNTICKED, `only` empty. That rebuilds index.html with the fixes for free.
-
 Open decisions from this audit (need Lincoln):
 - The three must-fixes from the 22 Oct audit never got signed off and the 1 Nov scan ran without them (views vs plays, coverage, frozen benchmarks). See below.
 - Scan cap: the deep scan stops at 200 posts per account. On 1 Nov that cut WSL to 17 days of posts, Street League to 33, Surfline to 65, Stab to 71. They are scored as if that were 90 days.
-- Coverage: Arc'teryx, I Love Ugly, Jordan Brand, Stampd, Pukas and Reef were scored on 8 to 12 posts covering 8 to 27 days. Their deep scan failed or returned nothing and the short sample was kept without a flag.
+- Coverage: several accounts were scored on a handful of posts. Cause confirmed 3 Dec: hidden likes, not failed scans. See the 3 Dec section.
 - "Posts a month" is posts divided by the days between the first and last post seen, not by the window. HaydenShapes: 6 posts in 4 days shows as 46 a month and earns the full posting boost in Community. Nidecker 42, Reef 30.
 - Workflow form defaults to scan ticked, which is the one combination the rules forbid.
 - No analytics on the page at all (no GA, no Vercel Analytics), on a tool whose job is traffic.
@@ -104,8 +123,6 @@ Known problems to resolve:
 - Softer or opt-out Wrapped for low-ranked brands.
 - GA traffic pull via analytics-mcp. Note: the page has no GA tag, so there is nothing to pull until one is added.
 - vercel.json no-cache setting (unanswered).
-- Test rows Bellroy, Nike, Wasted Talent in Requests are unpromoted. Ask whether to promote or leave.
-- Emailing New Era and Worship requesters: only on Lincoln's go-ahead.
 - Audit top-10 actions (see 22 Oct audit doc section F).
 
 ## Taxonomy (Lincoln's clean-up, not done yet as of 20 Nov)
@@ -115,13 +132,12 @@ Known problems to resolve:
 - Only two accounts were ever typed Creator: iambrittmathews (removed, the handle no longer exists) and badboyryry_. Lincoln to build a proper creator list later.
 
 ## Uncommitted work on Lincoln's Mac
-- The 20 Nov audit changes above.
 - `git stash@{0}` "pipeline edits 22 Oct, not reviewed": the unshipped "Post value" feature for Media accounts (what a sponsored post is worth, plus a fourth report card). Touches app.js, build-leaderboard.js, build2.py, cards.js, engine.js, scan.js. Checked 20 Nov: it still applies cleanly on top of the audit changes. Review before shipping (`git stash pop`). Pushing it redeploys the site.
 - `docs/POST-VALUE.md` (untracked) is the write-up for that stashed feature. Keep it with the stash or bin both.
 
 ## Scheduled tasks for this project
 - Weekly "IG Leaderboard Directory Weekly Build" (trig_01P2CGoHKgHzQL53cJhHxoWH): DELETED 22 Oct 2026.
-- Monthly "Brand Heat monthly: new brand requests" (trig_019APYC5UEzf3nmSApTorhuo): 1st of the month 7:52am Brisbane. Reports the Requests tab only, read-only. Not re-checked on 20 Nov.
+- Monthly "Brand Heat monthly: new brand requests" (trig_019APYC5UEzf3nmSApTorhuo): 1st of the month 7:52am Brisbane. Reports the Requests tab only, read-only. It ran on 1-3 Dec and Lincoln used that chat for the intake above; project work belongs in the Project chat, not there.
 - The monthly GitHub Actions "Monthly leaderboard refresh" does the full scan on the 1st (10am Brisbane). Next: 1 Dec.
 
 ## Session 13 Nov 2026

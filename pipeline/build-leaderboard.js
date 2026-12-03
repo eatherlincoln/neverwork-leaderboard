@@ -156,7 +156,12 @@ async function scan(handles, attempt = 1) {
   }
   const ok = results.filter(r => r.ok);
   const newlyOk = RETRY ? ok.length : 0;
-  if (!results.some(r => r.ok) && !tracked.length) { console.error('\nNo account scored at all. Not writing anything.'); process.exit(1); }
+  // A full scan with nothing scored is a broken run: stop. A partial run (--retry / --only) where the new handles all
+  // fail still writes, so Sheet edits to kept accounts go live and the failures are listed instead of the run dying.
+  if (!results.some(r => r.ok) && !tracked.length) {
+    if (!keptRows.length) { console.error('\nNo account scored at all. Not writing anything.'); process.exit(1); }
+    console.warn(`\n  None of the ${handles.length} rescanned accounts scored (wrong handle, private or rate-limited). Keeping everything else.`);
+  }
   // A re-scan that fails must not wipe an account that scored last time: keep its previous row.
   const trackedSet = new Set(tracked.map(t => t.handle));
   const okSet = new Set(ok.map(r => r.handle));
