@@ -21,7 +21,6 @@ Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Me
 - No code change needed. Every Type other than Athlete or Creator maps to the brand benchmark, and the site's Media group is pulled out by Category = Media. Scores, ranks and groups don't move. `pipeline/directory.js` picks up the new Type on the next scan run.
 - So today Media is a label, not a separate benchmark. Media accounts still score against the 21 nearest-sized brands. A media-only pool would be about 19 accounts, below what size-matching needs (the model wants 21 neighbours, minimum 12). Revisit once there are 40+ media accounts.
 - Rule for new rows: Type Media, Category Media. A Media Type row with any other Category would land in its discipline's brand group, not the Media group.
-- Not done: the Tally request form (6DJ0re) has no Media option under Type. Needs Lincoln's OK to add and publish.
 - Held back on purpose: Secondary Category (Specialist, Culture, Branded, Trade/B2B, Community, Premium Editorial, Product Reviews, Social-First, Podcast). Revisit when the dataset is bigger.
 - Judgement calls for Lincoln: Red Bull (main account) is a drinks brand that runs like a media house, now typed Media. WSL (Pro Tour) and Street League (Junior/Rising) stay Brand.
 - Later on 4 Dec: Lincoln added 168 accounts to Master (rows 332-499): 90 athletes (surf, skate, snow, trail running, golf, bike, MX, wake, bodyboard, adventure) and 78 media outlets. Claude set Type Media on rows 422-499 (all were Brand + Category Media). X Games and Boardriding are typed Media but are really events/orgs; Lincoln's call.
@@ -37,7 +36,7 @@ Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Me
   - Home page intro (`renderIntro()`): what Brand Heat is, three points, a live size table (typical engagement falls ~5x from 20K to 2M+, typical Heat 49 to 53 in every band), honest "not sales or brand value" line. All numbers computed from live data. It folds to a bar ("Want to understand the leaderboard?") once the reader scrolls past it, and stays folded on later visits (localStorage `nw-intro`). Tim is reviewing the copy.
   - Report card path: search box "Get a report card", Download report card is the primary button in the account panel and drawer; picking an account scrolls to its result.
   - Fixed the wrong trimming copy on the scoring page.
-- Still open: Tally request form has no Media option under Type (asked Lincoln, 4 Dec).
+- Tally request form (6DJ0re): Media added to Type and published (4 Dec). `app.js` treats Type Media as media even when Category isn't Media (`type` added to KEEP in `build2.py`).
 - Expect existing scores to move after this run: each account is benchmarked against its 21 nearest-sized peers, and 90 new athletes join a pool of about 160. Climber cards next month will partly reflect pool changes, not performance.
 
 ## 3 Dec 2026: intake run and state of the data
