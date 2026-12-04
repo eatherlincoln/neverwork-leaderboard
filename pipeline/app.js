@@ -183,19 +183,23 @@ function introStats() {
   const big = top10.reduce((m, b) => b.followers > m.followers ? b : m, top10[0]);
   return { N: all.length, bands, small, big };
 }
-let INTRO = null;
+let INTRO = null, introPinned = false;   // pinned = the reader opened it from the bar, so don't fold it under them
+const introState = () => { try { return localStorage.getItem('nw-intro') === 'folded' ? 'folded' : 'open'; } catch (e) { return 'open'; } };
+const setIntroState = v => { try { localStorage.setItem('nw-intro', v); } catch (e) {} };
 function renderIntro() {
-  let off = false; try { off = localStorage.getItem('nw-intro') === 'off'; } catch (e) {}
-  document.body.classList.toggle('introoff', off);
-  $('#fcS').innerHTML = 'Search a brand, athlete or mag. Pick it, see where it ranks, download the card.' + (off ? ' <button class="linkbtn" data-act="showintro">What is Brand Heat?</button>' : '');
-  if (off) return;
+  const el = $('#intro'), folded = introState() === 'folded';
+  el.classList.toggle('mini', folded);
+  if (folded) {
+    el.innerHTML = `<button class="ibar" data-act="showintro"><span><b>Want to understand the leaderboard?</b> How Brand Heat works, in 30 seconds.</span><span class="ib-go">Show ▾</span></button>`;
+    return;
+  }
   const I = INTRO = INTRO || introStats(), B = I.bands;
-  if (!B.length) { $('#intro').innerHTML = ''; return; }
+  if (!B.length) { el.innerHTML = ''; return; }
   const erMax = Math.max(...B.map(b => b.er)), first = B[0], last = B[B.length - 1];
   const heats = B.map(b => b.heat), fall = first.er / last.er;
-  $('#intro').innerHTML = `
+  el.innerHTML = `
     <div class="eyebrow">Brand Heat · ${esc(monthLabel)}</div>
-    <h1>One scoreboard for the industry. <em>Same rules for everyone.</em></h1>
+    <h1>One scoreboard for the industry.<em>Same rules for everyone.</em></h1>
     <p class="lead">Most brands report whichever Instagram number makes them look best. Here nobody gets to pick. We score <b>${I.N} surf, skate, snow and outdoor brands, athletes and media</b> on the same public numbers, with the same maths, and judge each one against accounts its own size.</p>
     <div class="isteps">
       <div class="istep"><div class="n">01</div><h3>Same data for everyone</h3><p>Public likes, comments and Reel views from the last ${LB.days} days. Nobody sends us their own numbers, and nobody gets a say in how they're scored.</p></div>
@@ -215,6 +219,16 @@ function renderIntro() {
       <p class="note">Heat measures how an audience responds on Instagram. It isn't sales or brand value. Saves, shares and Stories aren't public, so they aren't counted.</p>
     </div>`;
 }
+// Fold the intro once the reader has scrolled past it. The scroll is offset by the height it loses, so the page doesn't jump.
+function foldIntro() {
+  const el = $('#intro'), h = el.offsetHeight, wasAbove = el.getBoundingClientRect().bottom <= 0;
+  setIntroState('folded'); renderIntro();
+  if (wasAbove) window.scrollBy(0, -(h - el.offsetHeight));
+}
+addEventListener('scroll', () => {
+  if (introPinned || st.view !== 'rank' || introState() === 'folded') return;
+  const el = $('#intro'); if (el && el.offsetHeight && el.getBoundingClientRect().bottom < 0) foldIntro();
+}, { passive: true });
 
 // ── How the score works ───────────────────────────────────────
 function setView(v) {
@@ -780,7 +794,8 @@ document.addEventListener('click', e => {
     if (a === 'dlcmp') return logoImage(img => drawCmp(cmp.map(h => ALLBY[h]), img));
     if (a === 'noyou') { st.you = null; return render(); }
     if (a === 'gofind') { const q = $('#q'); $('#findcard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => q.focus(), 300); return; }
-    if (a === 'hideintro' || a === 'showintro') { try { localStorage.setItem('nw-intro', a === 'hideintro' ? 'off' : 'on'); } catch (x) {} return renderIntro(); }
+    if (a === 'hideintro') { introPinned = false; return foldIntro(); }
+    if (a === 'showintro') { introPinned = true; setIntroState('open'); renderIntro(); const i = $('#intro'); if (i.scrollIntoView) i.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (a === 'goyou') { const b = ALLBY[st.you]; st.type = b.btype; st.disc = b.discipline; return render(); }
     if (a === 'copyh') { try { navigator.clipboard.writeText(el.dataset.h); el.textContent = 'Copied'; } catch (x) {} return; }
     if (a === 'top3') { const sc = scored(ALLBY[st.you].ladder), me = ALLBY[st.you]; cmp.length = 0; cmp.push(me.hd); sc.filter(b => b.hd !== me.hd).slice(0, 3).forEach(b => cmp.push(b.hd)); drawTray(); render(); return openCmp(); }
