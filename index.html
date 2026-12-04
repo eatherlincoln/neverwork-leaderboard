@@ -1767,6 +1767,8 @@ async function downloadCard(hd) {
 async function saveCards(which) {
   if (!CARD_SET) return;
   const { b, set } = CARD_SET, pick = which === 'all' ? set : [set[+which]];
+  // Vercel Hobby has no custom events, so each download is logged as a virtual page view: /report-card/<handle>/<card|all>.
+  try { window.va && window.va('pageview', { route: '/report-card/[account]/[card]', path: '/report-card/' + encodeURIComponent(b.hd) + '/' + (which === 'all' ? 'all' : set[+which].card.id) }); } catch (e) {}
   const files = await Promise.all(pick.map(async s => new File([await toBlob(s.canvas)], cardFile(b, s.card), { type: 'image/png' })));
   // On phones, "Download all" opens the share sheet so the set can go straight to an Instagram carousel.
   if (which === 'all' && navigator.canShare && matchMedia('(pointer:coarse)').matches && navigator.canShare({ files })) {

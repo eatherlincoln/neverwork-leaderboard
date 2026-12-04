@@ -26,7 +26,7 @@ Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Me
 - Later on 4 Dec: Lincoln added 168 accounts to Master (rows 332-499): 90 athletes (surf, skate, snow, trail running, golf, bike, MX, wake, bodyboard, adventure) and 78 media outlets. Claude set Type Media on rows 422-499 (all were Brand + Category Media). X Games and Boardriding are typed Media but are really events/orgs; Lincoln's call.
 - Bike, MX, Wake and Bodyboard: shown together under one "Other sports" tab (Lincoln, 4 Dec), for athletes and media. `OTHER_DISC` in `app.js`.
 - Scan run of 4 Dec (13:17 Brisbane, `only` = the 168 handles): 498 in the directory, 444 scored. New failures, "no profile / rate-limited": ryanwilliamsofficial, parksbonifay, soloskatemag, tormentmag, transfer_snowboard_mag, outdoorsportswire, boardriding, ourbmx, movementmagazine, vertmagazine. "No recent own posts": griffin_cola, nicolasmuellair, lairdhamiltonsurf, gearpatrol.
-- That run went out before the `app.js` change was pushed. Claude pushed it from a cloud clone afterwards and ran a free rebuild (scan unticked). Lincoln's Mac still has the same edit uncommitted: `git checkout pipeline/app.js docs/HANDOVER.md && git pull` to match GitHub.
+- That run went out before the `app.js` change was pushed. Claude pushed it from a cloud clone afterwards and ran a free rebuild (scan unticked). Lincoln's Mac caught up with GitHub on the evening of 4 Dec (`git pull --rebase`).
 - Handle fixes in Master on 4 Dec: ryanwilliamsofficial -> rwilly, parksbonifay -> parxxx, tormentmag -> torment_mag. All 3 scored on a retry run. SOLO Skate Mag row cleared (the magazine closed in 2024). Now 447 of 497 scored.
 - Still failing: transfer_snowboard_mag, vertmagazine and ourbmx don't exist on Instagram; boardriding, outdoorsportswire and movementmagazine are empty placeholder accounts (0 posts). Lincoln to find the real handles or remove the rows.
 - griffin_cola is a "restricted profile" (Instagram hides it from logged-out viewers), so the scraper can't see his posts even though he posts weekly. It will fail every month. Same fix doesn't exist without a logged-in scraper; leave it or remove it.
@@ -38,6 +38,12 @@ Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Me
   - Fixed the wrong trimming copy on the scoring page.
 - Tally request form (6DJ0re): Media added to Type and published (4 Dec). `app.js` treats Type Media as media even when Category isn't Media (`type` added to KEEP in `build2.py`).
 - Expect existing scores to move after this run: each account is benchmarked against its 21 nearest-sized peers, and 90 new athletes join a pool of about 160. Climber cards next month will partly reflect pool changes, not performance.
+
+## 4 Dec 2026 (evening): analytics and Instagram stories
+- Vercel Web Analytics is on (commit 25d2a56). The script tag sits before `</head>` in `pipeline/v2.html` (the template) and `index.html`. Hobby plan: 50K events a month, no custom events.
+- Report card downloads are logged as virtual page views, because Hobby has no custom events: `/report-card/<handle>/<card id or all>`, route `/report-card/[account]/[card]`. Code is in `saveCards()` in `pipeline/cards.js` (inlined into `index.html`). They show under Pages and Routes in Vercel Analytics. They also count as page views, so total page views and bounce rate include them. Bounce rate means little anyway: the site is one page.
+- Story link: `leaderboard.thisisneverwork.com/?utm_source=instagram&utm_medium=story&utm_campaign=dec26`. Read results in Analytics > UTM Parameters and Referrers.
+- Story frames for Dec 2026: Design canvas "Brand Heat stories, Dec 2026" (https://claude.ai/artifact/LW94DZ3QNUCErg4aDCJFEL). Featured: Stab vs Surfline poll, The Mad Hueys, Pearson Arrow, Nathan Florence. Picked for top-of-group rank, no hidden-likes problems, no big moves in the 4 Dec rebuild. Empire Ave left out on purpose (Lincoln's own outlet). Stab hits the 200-post cap (scored on about 75 days).
 
 ## 3 Dec 2026: intake run and state of the data
 Live data: scan of 3 Dec (15:21 Brisbane). 330 accounts in the directory, 301 scored, 5 failed. Lincoln's Mac was still on the 20 Nov commit at the start of this session, so `git pull` before anything else.
@@ -91,7 +97,7 @@ Open decisions from this audit (need Lincoln):
 - Coverage: several accounts were scored on a handful of posts. Cause confirmed 3 Dec: hidden likes, not failed scans. See the 3 Dec section.
 - "Posts a month" is posts divided by the days between the first and last post seen, not by the window. HaydenShapes: 6 posts in 4 days shows as 46 a month and earns the full posting boost in Community. Nidecker 42, Reef 30.
 - Workflow form defaults to scan ticked, which is the one combination the rules forbid.
-- No analytics on the page at all (no GA, no Vercel Analytics), on a tool whose job is traffic.
+- Analytics: fixed 4 Dec 2026 (Vercel Web Analytics, see the 4 Dec evening section).
 - Report-card thumbnails are full-size Instagram images, up to 4.3 MB each, 96 MB in total, drawn at 200 px wide.
 - Sheet: Da Kine (should be Dakine), John Florence, Slow Tide, Tolhurst for @thunderboltsurfboards. WSL is "Pro Tour" not Media. `AX` category on Nixon, Slowtide, NEMO, Epokhe. Inactive accounts still in Master: dakine_surf, kira_kimura, wenlong_yang44, wrangleraustralia.
 - Old site still live at ig-analysis-lincoln-eathers-projects.vercel.app.
@@ -144,7 +150,7 @@ Known problems to resolve:
 - Meta Business Discovery API test with about 20 handles.
 - Archetype rules tested on about 10 brands.
 - Softer or opt-out Wrapped for low-ranked brands.
-- GA traffic pull via analytics-mcp. Note: the page has no GA tag, so there is nothing to pull until one is added.
+- GA traffic pull via analytics-mcp. Note: the page has no GA tag (Vercel Web Analytics is on since 4 Dec).
 - vercel.json no-cache setting (unanswered).
 - Audit top-10 actions (see 22 Oct audit doc section F).
 
