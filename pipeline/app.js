@@ -42,7 +42,7 @@ function splitBuckets(buckets) {
   buckets.forEach(bk => {
     const bt = bk.type || bk.benchmarkType, m = {};
     bk.rows.forEach(r => {
-      const type = bt === 'brand' && r.category === 'Media' ? 'media' : bt, disc = siteDisc(bk.discipline, type, r), k = disc + '|' + type;
+      const type = bt === 'brand' && (r.category === 'Media' || r.type === 'Media') ? 'media' : bt, disc = siteDisc(bk.discipline, type, r), k = disc + '|' + type;
       (m[k] = m[k] || { discipline: disc, type, rows: [] }).rows.push(r);
     });
     Object.values(m).forEach(g => { const ex = split.find(x => x.discipline === g.discipline && x.type === g.type); if (ex) ex.rows = ex.rows.concat(g.rows); else split.push(g); });

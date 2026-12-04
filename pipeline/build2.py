@@ -13,7 +13,7 @@ logo_line = open(logo_path, encoding='utf-8').read().strip()
 tpl = open(tpl_path, encoding='utf-8').read()
 app = open(app_path, encoding='utf-8').read()
 
-KEEP = ['er','handle','name','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','posts','typLikes','typComments','hidden','fmt','top','tracked']
+KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','posts','typLikes','typComments','hidden','fmt','top','tracked']
 LB = {'generatedAt': lb['generatedAt'], 'days': lb['days'], 'scanned': lb['scanned'], 'ok': lb['ok'],
       'buckets': [{'discipline': b['discipline'], 'type': b['benchmarkType'], 'rows': [{k: r.get(k) for k in KEEP if r.get(k) is not None} for r in b['rows']]} for b in lb['buckets']]}
 
@@ -85,7 +85,7 @@ cards = open(os.path.join(here, 'cards.js'), encoding='utf-8').read()
 # Page weight. The history file above keeps everything; the page only gets what it reads.
 #   - top-post thumbnail links (`th`) are only for cache_card_media.py and expire within days
 #   - last month is only used to work out last month's ranks (Climber card)
-PREV_KEEP = ['er','handle','name','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','typLikes','typComments','hidden','tracked']
+PREV_KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','typLikes','typComments','hidden','tracked']
 def slim_top(r):
     return {**r, 'top': [{k: v for k, v in t.items() if k != 'th'} for t in r['top']]} if r.get('top') else r
 PAGE_LB = {**LB, 'buckets': [{**b, 'rows': [slim_top(r) for r in b['rows']]} for b in LB['buckets']]}
