@@ -1,4 +1,4 @@
-# Brand Heat leaderboard: handover (3 Dec 2026)
+# Brand Heat leaderboard: handover (4 Dec 2026)
 
 This file lives in two places and they must match: `docs/HANDOVER.md` in the repo and `claude/HANDOVER.md` in the Claude Project. They drifted apart between 22 Oct and 13 Nov. Update both at the end of a session.
 
@@ -14,6 +14,21 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 - New accounts: scan ticked, `only` = handles.
 - Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form still defaults to scan ticked (see open decisions).
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
+
+## 4 Dec 2026: Media is now a Type
+Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Media outlets were Type Brand before.
+- Done in the Sheet: Type set to Media on the 19 Master rows with Category Media (rows 248-266: Red Bull, Berrics, Red Bull Skate, Thrasher, Transworld Skate, Method Mag, Red Bull Snow, Snowboard Mag, Snowboarder Mag, Teton Gravity, Beach Grit, Inherent Bummer, Red Bull Surf, Stab, Surfline, Swellnet, The Inertia, Wasted Talent, Yuth Magazine). Disciplines and categories unchanged. Type & Benchmark tab note updated.
+- No code change needed. Every Type other than Athlete or Creator maps to the brand benchmark, and the site's Media group is pulled out by Category = Media. Scores, ranks and groups don't move. `pipeline/directory.js` picks up the new Type on the next scan run.
+- So today Media is a label, not a separate benchmark. Media accounts still score against the 21 nearest-sized brands. A media-only pool would be about 19 accounts, below what size-matching needs (the model wants 21 neighbours, minimum 12). Revisit once there are 40+ media accounts.
+- Rule for new rows: Type Media, Category Media. A Media Type row with any other Category would land in its discipline's brand group, not the Media group.
+- Not done: the Tally request form (6DJ0re) has no Media option under Type. Needs Lincoln's OK to add and publish.
+- Held back on purpose: Secondary Category (Specialist, Culture, Branded, Trade/B2B, Community, Premium Editorial, Product Reviews, Social-First, Podcast). Revisit when the dataset is bigger.
+- Judgement calls for Lincoln: Red Bull (main account) is a drinks brand that runs like a media house, now typed Media. WSL (Pro Tour) and Street League (Junior/Rising) stay Brand.
+- Later on 4 Dec: Lincoln added 168 accounts to Master (rows 332-499): 90 athletes (surf, skate, snow, trail running, golf, bike, MX, wake, bodyboard, adventure) and 78 media outlets. Claude set Type Media on rows 422-499 (all were Brand + Category Media). X Games and Boardriding are typed Media but are really events/orgs; Lincoln's call.
+- Bike, MX, Wake and Bodyboard had no tab on the site (`DISC_ORDER` in `app.js` filters groups). Added them to `DISC_ORDER` on 4 Dec. Must be pushed before the scan run or those 24 athletes are scanned but invisible.
+- Scan run of 4 Dec (13:17 Brisbane, `only` = the 168 handles): 498 in the directory, 444 scored. New failures, "no profile / rate-limited": ryanwilliamsofficial, parksbonifay, soloskatemag, tormentmag, transfer_snowboard_mag, outdoorsportswire, boardriding, ourbmx, movementmagazine, vertmagazine. "No recent own posts": griffin_cola, nicolasmuellair, lairdhamiltonsurf, gearpatrol.
+- That run went out before the `app.js` change was pushed. Claude pushed it from a cloud clone afterwards and ran a free rebuild (scan unticked). Lincoln's Mac still has the same edit uncommitted: `git checkout pipeline/app.js docs/HANDOVER.md && git pull` to match GitHub.
+- Expect existing scores to move after this run: each account is benchmarked against its 21 nearest-sized peers, and 90 new athletes join a pool of about 160. Climber cards next month will partly reflect pool changes, not performance.
 
 ## 3 Dec 2026: intake run and state of the data
 Live data: scan of 3 Dec (15:21 Brisbane). 330 accounts in the directory, 301 scored, 5 failed. Lincoln's Mac was still on the 20 Nov commit at the start of this session, so `git pull` before anything else.
@@ -35,7 +50,7 @@ Problems found on 3 Dec:
 - All 25 Requests rows carry Lincoln's own email. Running Email requesters would send him 25 "you're live" emails, including for the 13 that aren't ranked or didn't scan.
 - ACSOD (@acsod) shows as inactive, last post Oct 2024. Likely the wrong handle.
 - ACSOD and Wood Surfboards are Category "Hardgoods", so they sit in Surf brands, not the Surfboards group.
-- Wasted Talent and Yuth Magazine are Type "Creator", so they rank against pro surfers in Surf athletes & creators, not in Media.
+- Wasted Talent and Yuth Magazine were Type "Creator". Fixed in the Sheet; Type Media since 4 Dec.
 - oliver.martin failed: no recent own posts.
 - HIDDEN LIKES are the real cause of the "thin samples" flagged on 20 Nov (that note blamed failed deep scans; wrong). 36 accounts have 3 or more posts with hidden likes. Arc'teryx 58 of 59, Nidecker 79 of 81, Jordan 28 of 29, O'Neill 18 of 19. The site then says "Only 1 post in 90 days", which is false. Worse, accounts with some likes visible are ranked on just those posts: Worship Supplies 12 of 60, Cotopaxi 17 of 57, McTavish 7 of 50, Wasted Talent 12 of 49.
 - The 200-post cap still bites: WSL is scored on 27 days, Street League 32, Surfline 62, Method Mag 62, Stab 75.
