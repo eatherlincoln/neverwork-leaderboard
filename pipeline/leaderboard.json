@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T03:17:47.734Z",
+ "generatedAt": "2026-12-04T07:07:54.055Z",
  "days": 90,
  "scanned": 498,
  "ok": 444,
@@ -33232,14 +33232,6 @@
    "reason": "no recent own posts"
   },
   {
-   "handle": "ryanwilliamsofficial",
-   "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "parksbonifay",
-   "reason": "no profile / rate-limited"
-  },
-  {
    "handle": "griffin_cola",
    "reason": "no recent own posts"
   },
@@ -33250,6 +33242,18 @@
   {
    "handle": "lairdhamiltonsurf",
    "reason": "no recent own posts"
+  },
+  {
+   "handle": "gearpatrol",
+   "reason": "no recent own posts"
+  },
+  {
+   "handle": "ryanwilliamsofficial",
+   "reason": "no profile / rate-limited"
+  },
+  {
+   "handle": "parksbonifay",
+   "reason": "no profile / rate-limited"
   },
   {
    "handle": "soloskatemag",
@@ -33270,10 +33274,6 @@
   {
    "handle": "boardriding",
    "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "gearpatrol",
-   "reason": "no recent own posts"
   },
   {
    "handle": "ourbmx",
