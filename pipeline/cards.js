@@ -28,14 +28,9 @@ function prevRanks() {
   if (PREV_RANK) return PREV_RANK;
   PREV_RANK = {};
   if (typeof PREV_LB === 'undefined' || !PREV_LB) return PREV_RANK;
-  splitBuckets(PREV_LB.buckets).forEach(bk => {   // same groups as this month, or the places gained are wrong
-    const key = bk.discipline + '|' + bk.type;
-    const brands = bk.rows.map(r => ({
-      name: r.name, handle: '@' + r.handle, followers: r.followers || 0, avgLikes: typical(r)[0], avgComments: typical(r)[1],
-      avgReelViews: r.avgReelViews || 0, posts30d: r.perMonth || 0, own: r.own || 0, hidden: r.hidden || 0,
-      tracked: r.tracked || (typical(r)[0] > 0 && typical(r)[1] / typical(r)[0] > GIVEAWAY ? 'giveaway' : null),
-      ladder: key, discipline: bk.discipline, btype: bk.type }));
-    computeRanked(brands).filter(b => !b.isMicro).forEach(b => { PREV_RANK[b.handle.slice(1)] = { rank: b.rank, ladder: key }; });
+  // same groups and same ranking steps as this month, or the places gained are wrong
+  Object.entries(rankGroups(buildGroups(PREV_LB.buckets))).forEach(([key, r]) => {
+    r.filter(b => !b.isMicro).forEach(b => { PREV_RANK[b.handle.slice(1)] = { rank: b.rank, ladder: key }; });
   });
   return PREV_RANK;
 }
@@ -43,7 +38,7 @@ const PREV_MONTH = () => (typeof PREV_LB !== 'undefined' && PREV_LB) ? new Date(
 
 // ── facts for one account ─────────────────────────────────────
 const groupNoun = b => b.ladderLabel.charAt(0).toLowerCase() + b.ladderLabel.slice(1);   // "surf brands"
-const kindNoun = b => b.btype === 'creator' ? 'creators' : 'brands';
+const kindNoun = b => b.btype === 'creator' ? 'creators' : b.btype === 'media' ? 'media outlets' : 'brands';
 const their = (b, s) => b.btype === 'creator' ? s.replace(/\bits\b/g, 'their') : s;   // a person is not an "it"
 const rankIn = (L, v, b) => 1 + L.filter(a => a.hd !== b.hd && v(a) > v(b)).length;
 function badgesFor(b, card) {

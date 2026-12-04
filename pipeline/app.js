@@ -5,9 +5,13 @@ const fmtK = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,'')+'M' : n >= 1e
 const P = n => { const v = Number(n || 0); return v >= 10 ? String(Math.round(v)) : v.toFixed(1).replace(/\.0$/, ''); };
 const pct = (v, d) => (v * 1).toFixed(d == null ? 1 : d) + '%';
 const initialsOf = n => n.replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase() || '?';
-const TYPE_NOUN = { brand: 'brands', creator: 'athletes & creators' };
-const MERGED = 'Lifestyle & Streetwear';
-const DISC_ORDER = ['Surf','Surfboards','Skate','Snow','Outdoor','Multi-Sport','Adventure',MERGED,'Media']; // Bike, MX, Wake, Bodyboard athletes are scanned but hidden until there's demand (Lincoln, 4 Dec 2026)
+const TYPES = ['brand', 'creator', 'media'];
+const TYPE_NOUN = { brand: 'brands', creator: 'athletes & creators', media: 'media' };
+const TYPE_TAB = { brand: 'Brands', creator: 'Athletes & creators', media: 'Media' };
+const MERGED = 'Lifestyle & Streetwear', OTHER = 'Other sports';
+// Sports with only a handful of accounts share one tab until there's demand for their own (Lincoln, 4 Dec 2026).
+const OTHER_DISC = ['Bike', 'MX', 'Wake', 'Bodyboard'];
+const DISC_ORDER = ['Surf', 'Surfboards', 'Skate', 'Snow', MERGED, 'Outdoor', 'Multi-Sport', 'Adventure', OTHER];
 const BAND = { a: 'Ahead', p: 'In the pack', b: 'Chasing' };
 const band = h => h >= 60 ? 'a' : h < 40 ? 'b' : 'p';
 const FMT_NAME = { reel: 'Reel', carousel: 'Carousel', image: 'Photo' };
@@ -24,30 +28,61 @@ function typical(r) {
 }
 const GIVEAWAY = 0.15;
 const INDUSTRY_DATA = {}, ALLRANKED = {}, ALLBY = {};
-// The site's groups are not the scan's buckets: Surfboards and Media are pulled out of their discipline, and Lifestyle + Streetwear are merged.
-// Last month's snapshot goes through the same split (cards.js), so the Climber card compares like with like.
+// The site's groups are not the scan's buckets. Media (Category = Media) is its own type, Surfboards is pulled out of Surf brands,
+// Lifestyle + Streetwear are merged, and the small sports share one Other tab.
+// Last month's snapshot goes through the same steps (cards.js), so the Climber card compares like with like.
+function siteDisc(disc, type, r) {
+  if (type === 'brand' && r.category === 'Surfboards') return 'Surfboards';
+  if (disc === 'Lifestyle' || disc === 'Streetwear') return MERGED;
+  if (OTHER_DISC.includes(disc)) return OTHER;
+  return disc;
+}
 function splitBuckets(buckets) {
   const split = [];
   buckets.forEach(bk => {
-    const m = {};
-    bk.rows.forEach(r => { const dsc = (bk.type === 'brand' && r.category === 'Surfboards') ? 'Surfboards' : (bk.type === 'brand' && r.category === 'Media') ? 'Media' : (bk.discipline === 'Lifestyle' || bk.discipline === 'Streetwear') ? MERGED : bk.discipline; (m[dsc] = m[dsc] || []).push(r); });
-    Object.keys(m).forEach(dsc => { const ex = split.find(x => x.discipline === dsc && x.type === bk.type); if (ex) ex.rows = ex.rows.concat(m[dsc]); else split.push({ discipline: dsc, type: bk.type, rows: m[dsc] }); });
+    const bt = bk.type || bk.benchmarkType, m = {};
+    bk.rows.forEach(r => {
+      const type = bt === 'brand' && r.category === 'Media' ? 'media' : bt, disc = siteDisc(bk.discipline, type, r), k = disc + '|' + type;
+      (m[k] = m[k] || { discipline: disc, type, rows: [] }).rows.push(r);
+    });
+    Object.values(m).forEach(g => { const ex = split.find(x => x.discipline === g.discipline && x.type === g.type); if (ex) ex.rows = ex.rows.concat(g.rows); else split.push(g); });
   });
-  return split;
+  return split.filter(g => DISC_ORDER.includes(g.discipline));
 }
-LB.buckets = splitBuckets(LB.buckets).filter(bk => DISC_ORDER.includes(bk.discipline));   // groups not in DISC_ORDER are left off the page, out of search and out of the benchmarks
-LB.buckets.forEach(bk => {
-  const key = bk.discipline + '|' + bk.type, label = (bk.discipline === 'Surfboards' ? 'Surfboard' : bk.discipline) + ' ' + TYPE_NOUN[bk.type];
-  INDUSTRY_DATA[key] = { label, brands: bk.rows.map(r => ({
-    name: r.name, handle: '@' + r.handle, tag: r.category || '', followers: r.followers || 0,
-    avgLikes: typical(r)[0], avgComments: typical(r)[1],
-    avgReelViews: r.avgReelViews || 0, posts30d: r.perMonth || 0, own: r.own || 0,
-    top: r.top || null, fmt: r.fmt || null, hidden: r.hidden || 0, tracked: r.tracked || (typical(r)[0] > 0 && typical(r)[1] / typical(r)[0] > GIVEAWAY ? 'Comments are over ' + Math.round(GIVEAWAY * 100) + '% of likes, which points to giveaway-driven posts, so engagement cannot be trusted' : null),
-    ladder: key, ladderLabel: label, discipline: bk.discipline, btype: bk.type })) };
-});
+const ladderLabel = (disc, type) => (disc === 'Surfboards' ? 'Surfboard' : disc) + ' ' + TYPE_NOUN[type];
+function toAccount(r, disc, type) {
+  const [L, C] = typical(r);
+  return { name: r.name, handle: '@' + r.handle, tag: r.category || '', followers: r.followers || 0,
+    avgLikes: L, avgComments: C, avgReelViews: r.avgReelViews || 0, posts30d: r.perMonth || 0, own: r.own || 0,
+    top: r.top || null, fmt: r.fmt || null, hidden: r.hidden || 0,
+    tracked: r.tracked || (L > 0 && C / L > GIVEAWAY ? 'Comments are over ' + Math.round(GIVEAWAY * 100) + '% of likes, which points to giveaway-driven posts, so engagement cannot be trusted' : null),
+    ladder: disc + '|' + type, ladderLabel: ladderLabel(disc, type), discipline: disc, btype: type };
+}
+function buildGroups(buckets) {
+  const out = {};
+  splitBuckets(buckets).forEach(g => { out[g.discipline + '|' + g.type] = { label: ladderLabel(g.discipline, g.type), brands: g.rows.map(r => toAccount(r, g.discipline, g.type)) }; });
+  return out;
+}
+// Rank every group. Media is scored as one group (all sports together, so no sport has a median built on two or three
+// outlets); its sport tabs are filters, re-numbered so Stab reads "#3 of 26 Surf media".
+function rankGroups(groups) {
+  const out = {};
+  Object.keys(groups).filter(k => !k.endsWith('|media')).forEach(k => { out[k] = computeRanked(groups[k].brands).slice(); });
+  const mk = Object.keys(groups).filter(k => k.endsWith('|media'));
+  if (mk.length) {
+    const all = computeRanked(mk.flatMap(k => groups[k].brands));
+    mk.forEach(k => {
+      const sub = all.filter(b => b.ladder === k), sc = sub.filter(b => !b.isMicro);
+      out[k] = sub.map(b => ({ ...b }));
+      out[k].filter(b => !b.isMicro).forEach((b, i) => { b.rank = i + 1; b.pn = sc.length; });
+    });
+  }
+  return out;
+}
+Object.assign(INDUSTRY_DATA, buildGroups(LB.buckets));
 // Expected engagement for a given size, fitted from the data itself (log-log), per account type.
 (function fit() {
-  ['brand','creator'].forEach(t => {
+  TYPES.forEach(t => {
     const pts = [];
     Object.values(INDUSTRY_DATA).forEach(d => d.brands.forEach(b => {
       if (b.btype !== t || b.tracked || b.followers < MICRO_THRESHOLD || b.own < MIN_POSTS) return;
@@ -61,15 +96,14 @@ LB.buckets.forEach(bk => {
     const b1 = sxy / sxx; ER_FIT[t] = { a: my - b1 * mx, b: b1, n };
   });
 })();
-Object.keys(INDUSTRY_DATA).forEach(k => {
-  const r = computeRanked(INDUSTRY_DATA[k].brands).slice();
+Object.entries(rankGroups(INDUSTRY_DATA)).forEach(([k, r]) => {
   ALLRANKED[k] = r; r.forEach(b => { b.hd = b.handle.replace('@',''); ALLBY[b.hd] = b; });
 });
 const GEN = new Date(LB.generatedAt);
 const monthLabel = GEN.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
 const dateLabel = GEN.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
 const hasLadder = (d, t) => !!INDUSTRY_DATA[d + '|' + t];
-const DISCS = DISC_ORDER.filter(d => hasLadder(d, 'brand') || hasLadder(d, 'creator'));
+const DISCS = DISC_ORDER.filter(d => TYPES.some(t => hasLadder(d, t)));
 
 // ── stats helpers ─────────────────────────────────────────────
 const scored = k => ALLRANKED[k].filter(b => !b.isMicro);
@@ -114,12 +148,10 @@ const sortVal = { heat: b => b.heatScore, eng: b => vsSize(b), fol: b => b.follo
 // ── rendering ─────────────────────────────────────────────────
 function render() {
   const k = key(), sc = scored(k), um = unranked(k), label = INDUSTRY_DATA[k].label;
-  $('#typeSeg').innerHTML = ['brand','creator'].map(t => `<button class="${st.type===t?'on':''}" data-type="${t}">${t==='brand'?'Brands':'Athletes & creators'}</button>`).join('');
+  $('#typeSeg').innerHTML = TYPES.filter(t => DISCS.some(d => hasLadder(d, t))).map(t => `<button class="${st.type===t?'on':''}" data-type="${t}">${TYPE_TAB[t]}</button>`).join('');
   const onRank = st.view === 'rank';
-  $('#fcT').textContent = st.type === 'brand' ? 'Find your brand' : 'Find an athlete or creator';
-  $('#q').placeholder = st.type === 'brand' ? 'Brand name or @handle…' : 'Name or @handle…';
   $('#pillWin').textContent = `Rolling ${LB.days} days · ${(() => { const f2 = new Date(GEN); f2.setDate(f2.getDate() - LB.days); const q = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); return q(f2) + ' – ' + q(GEN) + ' ' + GEN.getFullYear(); })()}`;
-  $('#disc').innerHTML = DISCS.map(d => `<button data-disc="${d}" class="${onRank && st.disc===d?'on':''}" ${hasLadder(d, st.type)?'':'disabled title="Nothing tracked here yet"'}>${esc(d)}</button>`).join('') + `<button data-how class="howtab ${onRank?'':'on'}">How the score works</button>`;
+  $('#disc').innerHTML = DISCS.filter(d => hasLadder(d, st.type)).map(d => `<button data-disc="${d}" class="${onRank && st.disc===d?'on':''}">${esc(d)}</button>`).join('') + `<button data-how class="howtab ${onRank?'':'on'}">How the score works</button>`;
   document.body.classList.toggle('howview', !onRank);
   const from = new Date(GEN); from.setDate(from.getDate() - LB.days);
   const f = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
@@ -127,6 +159,7 @@ function render() {
   const sb = $('#shortBtn'); $('#shortN').textContent = short.length; sb.hidden = !(st.type === 'creator' || short.length);
   if (!onRank) { renderHow(); $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${LB.ok} of ${LB.scanned} tracked accounts scored.`; return; }
   $('#how').innerHTML = '';
+  renderIntro();
   renderMeds(sc, um);
   renderHero(sc, um, label);
   renderYou(k, sc);
@@ -135,6 +168,53 @@ function render() {
   $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${LB.ok} of ${LB.scanned} tracked accounts scored. Saves, shares, Stories and paid reach are not public, so they are not counted.`;
 }
 
+
+// ── Intro: what Brand Heat is, why size doesn't decide it, what to do next ──
+// Every number here is worked out from this month's data, so the copy can't go stale.
+const INTRO_BANDS = [[2e4, 1e5, '20K to 100K'], [1e5, 5e5, '100K to 500K'], [5e5, 2e6, '500K to 2M'], [2e6, Infinity, '2M and up']];
+function introStats() {
+  const all = Object.keys(INDUSTRY_DATA).flatMap(k => scored(k));
+  const bands = INTRO_BANDS.map(([lo, hi, label]) => {
+    const g = all.filter(b => b.followers >= lo && b.followers < hi);
+    return { label, n: g.length, er: median(g.map(b => b.engDepthRate)), heat: Math.round(median(g.map(b => b.heatScore))) };
+  }).filter(x => x.n >= 20);
+  const top10 = all.slice().sort((a, b) => b.heatScore - a.heatScore).slice(0, 10);
+  const small = top10.reduce((m, b) => b.followers < m.followers ? b : m, top10[0]);
+  const big = top10.reduce((m, b) => b.followers > m.followers ? b : m, top10[0]);
+  return { N: all.length, bands, small, big };
+}
+let INTRO = null;
+function renderIntro() {
+  let off = false; try { off = localStorage.getItem('nw-intro') === 'off'; } catch (e) {}
+  document.body.classList.toggle('introoff', off);
+  $('#fcS').innerHTML = 'Search a brand, athlete or mag. Pick it, see where it ranks, download the card.' + (off ? ' <button class="linkbtn" data-act="showintro">What is Brand Heat?</button>' : '');
+  if (off) return;
+  const I = INTRO = INTRO || introStats(), B = I.bands;
+  if (!B.length) { $('#intro').innerHTML = ''; return; }
+  const erMax = Math.max(...B.map(b => b.er)), first = B[0], last = B[B.length - 1];
+  const heats = B.map(b => b.heat), fall = first.er / last.er;
+  $('#intro').innerHTML = `
+    <div class="eyebrow">Brand Heat · ${esc(monthLabel)}</div>
+    <h1>One scoreboard for the industry. <em>Same rules for everyone.</em></h1>
+    <p class="lead">Most brands report whichever Instagram number makes them look best. Here nobody gets to pick. We score <b>${I.N} surf, skate, snow and outdoor brands, athletes and media</b> on the same public numbers, with the same maths, and judge each one against accounts its own size.</p>
+    <div class="isteps">
+      <div class="istep"><div class="n">01</div><h3>Same data for everyone</h3><p>Public likes, comments and Reel views from the last ${LB.days} days. Nobody sends us their own numbers, and nobody gets a say in how they're scored.</p></div>
+      <div class="istep"><div class="n">02</div><h3>Size is taken out</h3><p>Big accounts always get lower engagement rates, so each account is judged against accounts close to its size. ${esc(I.small.name)} (${fmtK(I.small.followers)} followers) and ${esc(I.big.name)} (${fmtK(I.big.followers)}) are both in this month's top 10.</p></div>
+      <div class="istep"><div class="n">03</div><h3>Four parts, one score</h3><p>Engagement 35%, Reach 25%, Community 25%, Interaction quality 15%. 50 is the middle of the group. No part counts for more than double the middle, so one viral post can't carry a score.</p></div>
+    </div>
+    <div class="iproof">
+      <div><h3>Does a bigger audience buy a better score? <em>No.</em></h3>
+        <p>The typical engagement rate drops about ${Math.round(fall)}× from ${esc(first.label.split(' to ')[0])}-follower accounts to ${esc(last.label.replace(' and up', '+'))}. The typical Heat stays between ${Math.min(...heats)} and ${Math.max(...heats)} at every size. That's the point: a small account that punches above its weight can top a group.</p></div>
+      <table><thead><tr><th>Followers</th><th class="n">Typical engagement</th><th class="n">Typical Heat</th></tr></thead>
+        <tbody>${B.map(b => `<tr><td>${b.label}</td><td class="n"><span class="bar" style="width:${Math.max(4, Math.round(b.er / erMax * 70))}px"></span>${pct(b.er, 2)}</td><td class="n"><span class="bar g" style="width:${Math.round(b.heat / 100 * 70)}px"></span>${b.heat}</td></tr>`).join('')}</tbody></table>
+    </div>
+    <div class="icta">
+      <button class="btn" data-act="gofind">Find an account and get its report card</button>
+      <button class="btn o" data-how>How the score works</button>
+      <button class="ihide" data-act="hideintro">Hide this</button>
+      <p class="note">Heat measures how an audience responds on Instagram. It isn't sales or brand value. Saves, shares and Stories aren't public, so they aren't counted.</p>
+    </div>`;
+}
 
 // ── How the score works ───────────────────────────────────────
 function setView(v) {
@@ -216,7 +296,8 @@ function renderHow() {
   <p class="hp">Points = index × weight × 50. Add them up and round. ${esc(ex.name)} has ${fmtK(ex.followers)} followers and a typical engagement of ${pct(ex.engDepthRate, 2)}, against ${pct(expectedER(ex), 2)} typical at that size.</p>
 
   <h2>Why the group median, and why a 2× cap</h2>
-  <p>Every account is compared with the others in its own group (for example Surf brands, or Snow athletes and creators). A skate shop and a surf label don't get judged against each other, and brands don't get judged against people.</p>
+  <p>Every account is compared with the others in its own group (for example Surf brands, or Snow athletes and creators). A skate shop and a surf label don't get judged against each other, and brands, people and media outlets are never judged against each other.</p>
+  <p class="hp"><b>Media is scored as one group.</b> All media outlets, whatever the sport, are scored together, then the sport tabs show each outlet's place among its own sport. Splitting the scoring by sport would leave some sports with two or three outlets, and a middle built on three accounts means nothing.</p>
   <div class="hbox"><b>Median, not average.</b> A few huge accounts can drag an average up and make everyone else look weak. The median is the middle account, so it can't be pulled around by one outlier.<br><br><b>2× cap.</b> No part counts for more than double the median. One freak number (a viral Reel, a giveaway) can't carry a whole score. It keeps the score honest and keeps the top end meaningful.<br><br><b>Why 50 in the middle.</b> A median account scores 1.0 on every part, which is 50 points. Double the median on every part is 100.</div>
   <p class="hp"><b>Scores compare within a group, not across them.</b> A 70 in Surf brands and a 70 in Snow athletes both mean "well ahead of the middle of their own group". They don't mean the same audience size or reach.</p>
   <div class="gtab"><table class="wt2"><thead><tr><th>Group</th><th class="n">Ranked</th><th class="n">Not ranked</th><th class="n">Top Heat</th></tr></thead><tbody>${grp}</tbody></table></div>
@@ -224,7 +305,7 @@ function renderHow() {
 
   <h2>Built to be fair</h2>
   <div class="guard">
-    <div><b>Typical post, not the average</b><p>The top and bottom of each account's recent posts are trimmed, so one viral post or a flop can't bend the numbers.</p></div>
+    <div><b>Typical post, not the average</b><p>Posts that pull more than three times an account's usual numbers are trimmed, so one viral post can't bend the score.</p></div>
     <div><b>Own posts only</b><p>Collab posts owned by another account don't count towards the account you're looking at.</p></div>
     <div><b>Giveaway-driven accounts aren't ranked</b><p>If comments are more than 15% of likes, the posts are almost certainly giveaways ("comment to win"). That isn't real audience demand, so the account is shown as Not ranked.</p></div>
     <div><b>Size-adjusted</b><p>Engagement is judged against what is normal for that follower count. Small accounts aren't handed an easy win, and big ones aren't penalised for scale.</p></div>
@@ -261,7 +342,7 @@ function renderMeds(sc, um) {
   const reach = rl.length >= 3 ? median(rl.map(b => b.avgReelViews / b.followers * 100)) : null;
   const pm = sc.reduce((s, b) => s + (b.posts30d || 0), 0);
   const ahead = sc.filter(b => b.heatScore >= 60).length;
-  const typeWord = st.type === 'brand' ? 'brands' : 'accounts';
+  const typeWord = st.type === 'brand' ? 'brands' : st.type === 'media' ? 'outlets' : 'accounts';
   const card = (l, v, s) => `<div class="med"><div class="ml">${l}</div><div class="mv">${v}</div><div class="ms">${s}</div></div>`;
   el.innerHTML =
     card(`${esc(INDUSTRY_DATA[key()].label)} median engagement`, pct(eng, 2), `Likes + comments per post, as a share of followers · ${sc.length} ${typeWord}`) +
@@ -388,7 +469,7 @@ function renderYou(k, sc) {
       <div class="big ${bd}">${me.heatScore}</div>
       <div><div class="eyebrow">${st.type === 'creator' ? 'Your stats' : 'Your position'}</div><h2>${esc(me.name)} <span class="bandw ${bd}" style="margin-left:6px">${BAND[bd]}</span></h2>
         <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.</p></div>
-      <div class="acts"><button class="btn" data-act="top3">Compare with the top 3</button><button class="btn o" data-card="${me.hd}">Download report card</button><button class="btn o" data-act="noyou">Clear</button></div>
+      <div class="acts"><button class="btn" data-card="${me.hd}">Download report card</button><button class="btn o" data-act="top3">Compare with the top 3</button><button class="btn o" data-act="noyou">Clear</button></div>
     </div>
     <div class="stats">
       <div class="stat"><div class="k">Engagement</div><div class="v">${pct(me.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
@@ -434,7 +515,7 @@ function renderList(k, sc, um, label) {
     cf.hidden = false;
     cf.innerHTML = `<label>Size <select data-f="size">${SIZES.map(s => `<option value="${s[0]}"${st.size === s[0] ? ' selected' : ''}>${s[1]}</option>`).join('')}</select></label>
       <label>Sort by <select data-f="sort">${SORTS.map(s => `<option value="${s[0]}"${st.sort === s[0] ? ' selected' : ''}>${s[1]}</option>`).join('')}</select></label>
-      <span class="cnt">${list.length === before ? before + (st.type === 'creator' ? ' creators' : ' brands') : list.length + ' of ' + before + ' match'}.${st.type === 'creator' ? ' Pick the ones you like with Shortlist.' : ''}</span>`;
+      <span class="cnt">${list.length === before ? before + (st.type === 'creator' ? ' creators' : st.type === 'media' ? ' outlets' : ' brands') : list.length + ' of ' + before + ' match'}.${st.type === 'creator' ? ' Pick the ones you like with Shortlist.' : ''}</span>`;
   } else { cf.hidden = true; cf.innerHTML = ''; }
   const LIM = 10, shown = st.all ? list : list.slice(0, LIM);
   let html = '';
@@ -469,6 +550,7 @@ function openDrawer(hd) {
       <div class="dh">${avHtml(b)}<div><h2>${esc(b.name)}</h2><p>${esc(b.handle)} · ${esc(tierShort(b))} tier · ${fmtK(b.followers)} followers</p></div></div>
       <div class="heat" style="gap:10px"><span class="pill ${bd}" style="font-size:24px">${b.heatScore}</span><span class="bandw ${bd}">${BAND[bd]}</span></div>
       <p class="verdict">#${b.rank} of ${b.pn} in ${esc(b.ladderLabel)}. ${b.heatScore >= 60 ? 'Clear of most of the group.' : b.heatScore < 40 ? 'The group is outperforming this account.' : 'Level with the middle of the group.'}</p>
+      <div class="dact" style="margin:4px 0 18px"><button class="btn" data-card="${b.hd}">Download report card</button></div>
       <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
         <div class="stat"><div class="k">Engagement</div><div class="v" style="font-size:20px">${pct(b.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
         <div class="stat"><div class="k">Conversation</div><div class="v" style="font-size:20px">${pct(b.commentDepthRatio * 100)}</div><div class="d ${cm.c}">${cm.t}</div></div>
@@ -481,7 +563,6 @@ function openDrawer(hd) {
         <p class="note" style="margin-top:4px">Each bar is 0 to 100 against this group, judged for the account's size. 50 is the group median. 100 means double the median or more.</p></div>
       <div class="dact">
         <button class="btn" data-setyou="${b.hd}">${st.you === b.hd ? 'This is your account' : 'Set as my account'}</button>
-        <button class="btn o" data-card="${b.hd}">Download report card</button>
         ${b.btype === 'creator' ? `<button class="btn o" data-short="${b.hd}">${short.indexOf(b.hd) >= 0 ? '★ On your shortlist' : '☆ Add to shortlist'}</button>` : ''}
         <button class="btn o" data-cmp="${b.hd}">${cmp.indexOf(b.hd) >= 0 ? '✓ In comparison' : '+ Compare'}</button>
       </div>`;
@@ -495,7 +576,8 @@ function closeDrawer() { $('#ov').classList.remove('on'); $('#drawer').classList
 function setYou(hd) {
   const b = ALLBY[hd]; if (!b) return;
   st.view = 'rank'; st.you = hd; st.type = b.btype; st.disc = b.discipline; st.band = 'all'; st.all = false;
-  closeDrawer(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeDrawer(); render();
+  const y = $('#youWrap'); if (y && y.scrollIntoView) y.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function search(q) {
   const r = $('#results'); q = q.trim().toLowerCase().replace(/^@/, '');
@@ -697,6 +779,8 @@ document.addEventListener('click', e => {
     if (a === 'clrshort') { short.length = 0; saveShort(); render(); return openShort(); }
     if (a === 'dlcmp') return logoImage(img => drawCmp(cmp.map(h => ALLBY[h]), img));
     if (a === 'noyou') { st.you = null; return render(); }
+    if (a === 'gofind') { const q = $('#q'); $('#findcard').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => q.focus(), 300); return; }
+    if (a === 'hideintro' || a === 'showintro') { try { localStorage.setItem('nw-intro', a === 'hideintro' ? 'off' : 'on'); } catch (x) {} return renderIntro(); }
     if (a === 'goyou') { const b = ALLBY[st.you]; st.type = b.btype; st.disc = b.discipline; return render(); }
     if (a === 'copyh') { try { navigator.clipboard.writeText(el.dataset.h); el.textContent = 'Copied'; } catch (x) {} return; }
     if (a === 'top3') { const sc = scored(ALLBY[st.you].ladder), me = ALLBY[st.you]; cmp.length = 0; cmp.push(me.hd); sc.filter(b => b.hd !== me.hd).slice(0, 3).forEach(b => cmp.push(b.hd)); drawTray(); render(); return openCmp(); }
