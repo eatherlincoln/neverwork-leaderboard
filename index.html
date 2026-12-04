@@ -665,7 +665,7 @@ const pct = (v, d) => (v * 1).toFixed(d == null ? 1 : d) + '%';
 const initialsOf = n => n.replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase() || '?';
 const TYPE_NOUN = { brand: 'brands', creator: 'athletes & creators' };
 const MERGED = 'Lifestyle & Streetwear';
-const DISC_ORDER = ['Surf','Surfboards','Skate','Snow','Outdoor','Multi-Sport','Adventure','Bike','MX','Wake','Bodyboard',MERGED,'Media'];
+const DISC_ORDER = ['Surf','Surfboards','Skate','Snow','Outdoor','Multi-Sport','Adventure',MERGED,'Media']; // Bike, MX, Wake, Bodyboard athletes are scanned but hidden until there's demand (Lincoln, 4 Dec 2026)
 const BAND = { a: 'Ahead', p: 'In the pack', b: 'Chasing' };
 const band = h => h >= 60 ? 'a' : h < 40 ? 'b' : 'p';
 const FMT_NAME = { reel: 'Reel', carousel: 'Carousel', image: 'Photo' };
@@ -693,7 +693,7 @@ function splitBuckets(buckets) {
   });
   return split;
 }
-LB.buckets = splitBuckets(LB.buckets);
+LB.buckets = splitBuckets(LB.buckets).filter(bk => DISC_ORDER.includes(bk.discipline));   // groups not in DISC_ORDER are left off the page, out of search and out of the benchmarks
 LB.buckets.forEach(bk => {
   const key = bk.discipline + '|' + bk.type, label = (bk.discipline === 'Surfboards' ? 'Surfboard' : bk.discipline) + ' ' + TYPE_NOUN[bk.type];
   INDUSTRY_DATA[key] = { label, brands: bk.rows.map(r => ({
