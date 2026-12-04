@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-04T07:15:07.373Z",
+ "generatedAt": "2026-12-04T07:27:36.082Z",
  "days": 90,
- "scanned": 497,
- "ok": 447,
+ "scanned": 493,
+ "ok": 449,
  "buckets": [
   {
    "key": "brand|Surf",
@@ -22392,7 +22392,7 @@
    "key": "brand|Snow",
    "benchmarkType": "brand",
    "discipline": "Snow",
-   "n": 31,
+   "n": 32,
    "rows": [
     {
      "handle": "capitasupercorp",
@@ -23650,6 +23650,79 @@
      "rank": 17
     },
     {
+     "handle": "transfersnow",
+     "name": "Transfer Magazine",
+     "type": "Media",
+     "category": "Media",
+     "followers": 15060,
+     "er": 1.768,
+     "score": 90,
+     "grade": "A",
+     "conf": "Medium",
+     "own": 4,
+     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/103278935_2665686360364483_7218355720385135396_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ig_cache_key=GFfpJwbDlZd4bXgJACQD939IwCxkbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Co4yNFRoXkkQ7kNvwGZfIzj&_nc_oc=AdqTg5JUW7Wnvyh_6FN0sZkePEtMD9FMQoM3dsbMjSU1Axa4JjNbyev8o8VWrBP__00&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWy2JExmGIJmk4RE5QIUr6eAtGJrPsibU1WnK1oetC0nw&oe=6B185476",
+     "avgLikes": 261.8,
+     "avgComments": 4.5,
+     "avgReelViews": 0,
+     "posts": 4,
+     "typLikes": 261.8,
+     "typComments": 4.5,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 3,
+       "er": 1.983
+      },
+      "carousel": {
+       "n": 1,
+       "er": 1.122
+      },
+      "image": {
+       "n": 0,
+       "er": 0
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/Dc7BCgETW9W/",
+       "f": "reel",
+       "l": 317,
+       "c": 14,
+       "v": 0,
+       "d": "2026-09-05",
+       "cap": "🗿DEADLY ON COURSE🗿 @vaughandeadly ‘s calling it, we are set for a day of chaotic turns as we head back into the stone age for the 12th Ann",
+       "th": "https://instagram.fgig6-1.fna.fbcdn.net/v/t51.71878-15/795981772_1719700085775872_4413877711881730016_n.jpg?stp=dst-jpegr_e15_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=Mzk3OTc3OTI2NTYyOTM1MTc2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5oZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLl9zIn0%3D&_nc_ohc=4KMFNvZd7t8Q7kNvwHCcj1-&_nc_oc=AdpL7U8qC8DkGjWr3fBujk7WcFMyf18NBNy35VwRmqaKJORvcEfUzCAs9GAFSYsnG8s&_nc_zt=23&se=-1&_nc_ht=instagram.fgig6-1.fna&_nc_gid=su8J2O84qPcyxoQTVvGQcA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVCiUCAAAA&oh=00_AQUyl2439Q0sH7nTATlDIsypdPJ-o2dlh6t9AUisqebe7A&oe=6B1827F8"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dc7fGmVpU4y/",
+       "f": "reel",
+       "l": 297,
+       "c": 1,
+       "v": 0,
+       "d": "2026-09-06",
+       "cap": "🗿 FULL TILT AT TBS12 🗿 With the field almost through run 1, there’s been plenty of chaos and with the sun out and the banks being run in, ",
+       "th": "https://instagram.fgig6-1.fna.fbcdn.net/v/t51.82787-15/797857953_18624840379043158_2293748959012608520_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=Mzk3OTkxMTQ4ODYzNjAxNDEzMDE4NjI0ODQwMzc2MDQzMTU4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=76eJsdkNzCgQ7kNvwFmTXu8&_nc_oc=AdrPGpTmyTe2iT-qxTh4PLbwcVcToTlXnz19mSMtzaCyQKYi_OGB925JZpO-PsnoGZU&_nc_zt=23&_nc_ht=instagram.fgig6-1.fna&_nc_gid=su8J2O84qPcyxoQTVvGQcA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQVdadbdr9J2AXa_BZfAEDFos-skyG2VXRdU2l-rm90i2Q&oe=6B183F3B"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dc7430Zp4c7/",
+       "f": "reel",
+       "l": 265,
+       "c": 2,
+       "v": 0,
+       "d": "2026-09-06",
+       "cap": "🏁 RUN & WON 🏁 Transfer Banked Slalom 12 etched into the ages as a 300 strong field turned out for the Tournament of Turns. A massive triba",
+       "th": "https://instagram.fgig6-1.fna.fbcdn.net/v/t51.82787-15/797683850_18624883684043158_5001493803255168089_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4MDAyNDgyMjE1Mjc5MTg2NzE4NjI0ODgzNjgxMDQzMTU4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=lrWXNok_z5EQ7kNvwHwll0p&_nc_oc=AdrZsB3KyEoZI-2hp8udYbqFAghHAWlyjlH2aCkimZpkVp7L84BGl9TEWB63i4omnwA&_nc_zt=23&_nc_ht=instagram.fgig6-1.fna&_nc_gid=su8J2O84qPcyxoQTVvGQcA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQV6-6DD5qEPdQBjTakWvbbJsXTTjZWv7atF4S3WP1BpPg&oe=6B182B6F"
+      }
+     ],
+     "perMonth": 79.3,
+     "convoIndex": 1.719,
+     "reachIndex": null,
+     "cadenceIndex": 1.017,
+     "tier": "Micro",
+     "expER": 0.154,
+     "rank": 18
+    },
+    {
      "handle": "methodmag",
      "name": "Method Mag",
      "type": "Media",
@@ -23722,7 +23795,7 @@
      "cadenceIndex": 1.06,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 18
+     "rank": 19
     },
     {
      "handle": "yukithreads",
@@ -23797,7 +23870,7 @@
      "cadenceIndex": 0.905,
      "tier": "Mid",
      "expER": 0.08,
-     "rank": 19
+     "rank": 20
     },
     {
      "handle": "anonoptics",
@@ -23872,7 +23945,7 @@
      "cadenceIndex": 1.088,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 20
+     "rank": 21
     },
     {
      "handle": "slushthemagazine",
@@ -23947,7 +24020,7 @@
      "cadenceIndex": 0.958,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 21
+     "rank": 22
     },
     {
      "handle": "thirtytwo",
@@ -24022,7 +24095,7 @@
      "cadenceIndex": 0.7,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 22
+     "rank": 23
     },
     {
      "handle": "snowboardmag",
@@ -24097,7 +24170,7 @@
      "cadenceIndex": 1.025,
      "tier": "XL",
      "expER": 0.037,
-     "rank": 23
+     "rank": 24
     },
     {
      "handle": "whitespace_____",
@@ -24172,7 +24245,7 @@
      "cadenceIndex": 0.803,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 24
+     "rank": 25
     },
     {
      "handle": "snowboardermag",
@@ -24247,7 +24320,7 @@
      "cadenceIndex": 1.116,
      "tier": "Mega",
      "expER": 0.028,
-     "rank": 25
+     "rank": 26
     },
     {
      "handle": "yes_snowboards",
@@ -24322,7 +24395,7 @@
      "cadenceIndex": 0.977,
      "tier": "Mid",
      "expER": 0.08,
-     "rank": 26
+     "rank": 27
     },
     {
      "handle": "redbullsnow",
@@ -24397,7 +24470,7 @@
      "cadenceIndex": 1.139,
      "tier": "Mega",
      "expER": 0.028,
-     "rank": 27
+     "rank": 28
     },
     {
      "handle": "whitelines_snowboarding_mag",
@@ -24472,7 +24545,7 @@
      "cadenceIndex": 0.845,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 28
+     "rank": 29
     },
     {
      "handle": "nideckersnowboards",
@@ -24537,7 +24610,7 @@
      "cadenceIndex": 1.008,
      "tier": "Large",
      "expER": 0.052,
-     "rank": 29
+     "rank": 30
     },
     {
      "handle": "hellyhansen",
@@ -24612,7 +24685,7 @@
      "cadenceIndex": 0.99,
      "tier": "XL",
      "expER": 0.037,
-     "rank": 30
+     "rank": 31
     },
     {
      "handle": "marmot",
@@ -24687,7 +24760,7 @@
      "cadenceIndex": 1.137,
      "tier": "XL",
      "expER": 0.037,
-     "rank": 31
+     "rank": 32
     },
     {
      "handle": "snowboardaddiction",
@@ -30047,6 +30120,614 @@
    ]
   },
   {
+   "key": "brand|Bike",
+   "benchmarkType": "brand",
+   "discipline": "Bike",
+   "n": 8,
+   "rows": [
+    {
+     "handle": "bmx",
+     "name": "Our BMX",
+     "type": "Media",
+     "category": "Media",
+     "followers": 497347,
+     "er": 0.401,
+     "score": 65,
+     "grade": "C",
+     "conf": "High",
+     "own": 48,
+     "pic": "https://scontent.cdninstagram.com/v/t51.75761-19/504097922_18333812395160994_330909091923874574_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&ig_cache_key=GILsCx6iNTFXgSJBAA7TEd0QoJcEbvEnAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=hDxxYwXKuqIQ7kNvwFq1-eD&_nc_oc=AdpY78SJw0J-b2bJE5G-aw4RRjCsVhUIVkPU8uizH-LHk3GN5-vwGmTYIILlNI4MQnE&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=hCt7ZVBCMq5mFif1LZnOyA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVA9IywScwdrKffTmnSl8fyqeNgktUNw3FvCkTKR1SoSg&oe=6B1855E1",
+     "deep": true,
+     "seen": 75,
+     "avgLikes": 2837.1,
+     "avgComments": 43.9,
+     "avgReelViews": 62302,
+     "posts": 48,
+     "typLikes": 1965.8,
+     "typComments": 30,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 40,
+       "er": 0.574
+      },
+      "carousel": {
+       "n": 7,
+       "er": 0.677
+      },
+      "image": {
+       "n": 1,
+       "er": 0.104
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DekmmXIj8Yq/",
+       "f": "carousel",
+       "l": 13038,
+       "c": 179,
+       "v": 0,
+       "d": "2026-10-16",
+       "cap": "Dislocates finger three times and decides to go send a monstrous 360 down a 20 stair… 🫪🫪 An absolutely savage segment from @maxmillerrr’s ",
+       "th": "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/849773236_18397431508160994_4383193226502862726_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDAwOTQ5NjEzMDE3NzAzNDUyNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&_nc_ohc=tD_GEf3btwwQ7kNvwHXdU5F&_nc_oc=AdpnL1pAOWAUpb15xxJ7ZaIPs6c99QAfehHUZa1Ci1X6IXU0A85zb_MRb3np5g8vOgNLVjS5wegWoWDLlyIoGx7o&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=ql9NrtqVmXKHlKa6Q9GgMw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVCiUEAAAA&oh=00_AQVBDjtt0D_M2R1NIfVt2rwix8A54rRmwvNT27VMQC9mPQ&oe=6B184E8B"
+      },
+      {
+       "url": "https://www.instagram.com/p/DfGBzAASQBw/",
+       "f": "reel",
+       "l": 13086,
+       "c": 36,
+       "v": 491137,
+       "d": "2026-10-29",
+       "cap": "When in doubt, front flip out? @denchik_bleem getting wet ‘n wild at one hell of a magical spot. 🌊🌊 #bmx #ourbmx",
+       "th": "https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/870826771_18399435439160994_1648353981348947713_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDAxODkwNzYyMDIxOTM1NTI0ODE4Mzk5NDM1NDM2MTYwOTk0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=6mhPOQN62X4Q7kNvwF-wKO1&_nc_oc=Adp_3lGYHmLpkiCzQ27HsNI6HNfFdgeOD0PX-OOOUe1mmYX5jhUE6SPxtkm4YlD8mKM&_nc_zt=23&_nc_ht=scontent-mad1-1.cdninstagram.com&_nc_gid=8kE_51MKx5WXdPhJA2nqmg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQW41D7rUXZuc72ZUzHmRJY3pJ3FnLRGbCpbUsZgKyLMpA&oe=6B183EA5"
+      },
+      {
+       "url": "https://www.instagram.com/p/DfeEfevPX4s/",
+       "f": "reel",
+       "l": 10875,
+       "c": 204,
+       "v": 334570,
+       "d": "2026-11-08",
+       "cap": "INSANITY… @texasmwade’s MASSIVE flair transfer attempts from Round 2 of the Game of Bike Park Invitational! 🔥 Watch him and fellow BMX vete",
+       "th": "https://scontent-waw2-2.cdninstagram.com/v/t51.82787-15/893850577_18400742992160994_9123239962484961502_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNTY3NDg3MjQxMDQzOTIxMjE4NDAwNzQyOTg5MTYwOTk0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=ap5vyewPG9sQ7kNvwEOI0iU&_nc_oc=Adp8QfL90NgSbWnv-k9IlkdTv7zTtSkVgPf3NMaNr5wamYHWsKqdhH8G7m_GhpX77N4&_nc_zt=23&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_gid=v7leaxxmLXSZ3yNf79b_zQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQXhGDWH_Hv_od37O-tqIfEG927c7HrlQh7OYQBiyUG5Rg&oe=6B182C91"
+      }
+     ],
+     "perMonth": 16.1,
+     "convoIndex": 2,
+     "reachIndex": 2,
+     "cadenceIndex": 1.054,
+     "tier": "XL",
+     "expER": 0.6,
+     "rank": 1
+    },
+    {
+     "handle": "pinkbike",
+     "name": "Pinkbike",
+     "type": "Media",
+     "category": "Media",
+     "followers": 1890500,
+     "er": 0.263,
+     "score": 63,
+     "grade": "C",
+     "conf": "High",
+     "own": 157,
+     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/11373886_1674793619402138_1420847777_a.jpg?_nc_cat=1&ig_cache_key=GD6NrQCarcFGN-MFAKFqsFQAAAAAYUULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xNTAuQzMifQ%3D%3D&_nc_ohc=xnfmXnmubc0Q7kNvwHVsL34&_nc_oc=Ado8Oz8ApYx7HZ9wAg5r2xMl7KKrU1c7Ot5YvMVLEV8k5g9yJn0v3nBiAeIxJTOjB58&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVN6_JWqTuZU3GU724pqfvfbGc63mOHb9I2dzRkbBp6VQ&oe=6B17E8F8",
+     "deep": true,
+     "seen": 200,
+     "avgLikes": 7045.1,
+     "avgComments": 80.7,
+     "avgReelViews": 212042,
+     "posts": 169,
+     "typLikes": 4942.6,
+     "typComments": 38.2,
+     "hidden": 12,
+     "fmt": {
+      "reel": {
+       "n": 82,
+       "er": 0.534
+      },
+      "carousel": {
+       "n": 70,
+       "er": 0.228
+      },
+      "image": {
+       "n": 17,
+       "er": 0.237
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/Def2y2aNpIK/",
+       "f": "reel",
+       "l": 73184,
+       "c": 453,
+       "v": 878446,
+       "d": "2026-10-15",
+       "cap": "@brandonsemenuk presented @asavermette with a Gold Red Bull helmet to celebrate winning the World Cup overall title this year. Winning the o",
+       "th": "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/849319895_18635992888059022_5726563970048172953_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAwODE2MzE4MjI5MDMwOTY0MjE4NjM1OTkyODg1MDU5MDIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTUuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&_nc_ohc=d8F_iHekQh4Q7kNvwHjzhjh&_nc_oc=AdpNq2oTXpAcZICjk0ZoLu1tvTsfjuosGE82F0LsGj72Vs49Tq3MB0Gw8Cg-dA3Vsx7PHNwIOXolqO05g9_Z3FNo&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=LpaO7yhTuU9Xr--NP1yrhw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVDCUEAAAA&oh=00_AQX36lcFJlrSnUVtv6_ZmhGMCoZQ9sAQceQRXy4nATymnQ&oe=6B181DBA"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeU7quyIwAy/",
+       "f": "reel",
+       "l": 33509,
+       "c": 311,
+       "v": 754408,
+       "d": "2026-10-10",
+       "cap": "@carsonstorch was presented with the Kelly McGarry Spirit Award after going down hard in his first run. Storch was rushed to hospital but wa",
+       "th": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/842785891_18634385473059022_783786528708844137_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNTA4ODM4OTgzNDY3MDEzMDE4NjM0Mzg1NDcwMDU5MDIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=7hGGYDr8pDcQ7kNvwFQYXgB&_nc_oc=AdqS7k8nkhhbAlzrVFMdAgQLg-9RLB3niUD5omEYtx-xjZ2xEtX78X_Z4kkBKyQmd0M&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=qd9OKpD11kLzTQvV3wqUuA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUaU3OhSlK6ZWIsQAoenAUPF5CP2TGTN5gA3hwD-9rGlQ&oe=6B17F207"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeTWrnMDqea/",
+       "f": "carousel",
+       "l": 25365,
+       "c": 65,
+       "v": 0,
+       "d": "2026-10-10",
+       "cap": "Red Bull Rampage Randoms… no words for this first one 😅 Head to the homepage for more. 📸 @joewakefield #RedBullRampage Another angle of TH",
+       "th": "https://instagram.fbri7-1.fna.fbcdn.net/v/t51.82787-15/841449661_18634023271059022_1038933274930469708_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNDQ1MzM5OTA1MTI5MTYwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjE2MC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=DIn4xarJGzgQ7kNvwGQqoSE&_nc_oc=AdqM5vFrglagM6GPxojhATYRclFTfnpz4CRufgcf3ow9W81b2jkgdLIXWwhhbwmRepI&_nc_zt=23&_nc_ht=instagram.fbri7-1.fna&_nc_gid=K0UjN5tNHcndnGH4DxK3ZA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVTJl-AQYbrE10zbwfmcn4YEdM9qlvONUA0wubqnte5xg&oe=6B17FE19"
+      }
+     ],
+     "perMonth": 91.1,
+     "convoIndex": 2,
+     "reachIndex": 2,
+     "cadenceIndex": 0.89,
+     "tier": "Mega",
+     "expER": 0.45,
+     "rank": 2
+    },
+    {
+     "handle": "freehubmag",
+     "name": "Freehub Magazine",
+     "type": "Media",
+     "category": "Media",
+     "followers": 42619,
+     "er": 0.491,
+     "score": 59,
+     "grade": "C",
+     "conf": "Medium",
+     "own": 33,
+     "pic": "https://scontent-fra3-2.cdninstagram.com/v/t51.82787-19/927202679_18722589355001153_7583937846374283896_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GHf9QzdBxceHGIRCAHi6xzNKjz9pbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MDAuQzMifQ%3D%3D&_nc_ohc=PYVFWFvGkVMQ7kNvwHIqox4&_nc_oc=AdpmlLK9Gm4DsFRnt-Xia2O97aZSqHtBnPKcW1Kh4m3mQ9NfR90yuNzgmbk14Dl9hl4&_nc_zt=24&_nc_ht=scontent-fra3-2.cdninstagram.com&_nc_gid=5OwGcJkUM-8K5j13iuWzeg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUzXyehnbPXlPCkgy0OmCorXKIlO5_o6CHS_EIujkpXVQ&oe=6B17E52F",
+     "deep": true,
+     "seen": 43,
+     "avgLikes": 498.8,
+     "avgComments": 9.8,
+     "avgReelViews": 14370,
+     "posts": 40,
+     "typLikes": 201.9,
+     "typComments": 7.2,
+     "hidden": 7,
+     "fmt": {
+      "reel": {
+       "n": 4,
+       "er": 1.285
+      },
+      "carousel": {
+       "n": 20,
+       "er": 1.76
+      },
+      "image": {
+       "n": 16,
+       "er": 0.56
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DdjjMBQEwXy/",
+       "f": "carousel",
+       "l": 3785,
+       "c": 47,
+       "v": 0,
+       "d": "2026-09-21",
+       "cap": "Last call to enter the Freehub x Trek Bikes Golden Ticket Giveaway for a chance to win a Trek *Fuel EX 9.8 build! Committed to supporting lo",
+       "th": "https://scontent-sjc6-1.cdninstagram.com/v/t39.30808-6/794991879_1604954511641732_7746689246715379572_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5MTE4ODQzMzgyOTg0MzA4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BRCJ9&_nc_ohc=Zm8qkMYq9jMQ7kNvwH9eA5Q&_nc_oc=AdoZzR2jmmDwEuZOJUkmWdRixv1slM5jJffcQ4V1grF3K_04LBijZmxrijEqXu3P4Ak&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=F7ZxW5RgwDddx6hPEjcdrQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVDewLXlBeG6yvOO6j7_fK_Bvk5aEDHmj8Q6qS4dIq6cQ&oe=6B1808AF"
+      },
+      {
+       "url": "https://www.instagram.com/p/DehyywJEu3X/",
+       "f": "carousel",
+       "l": 3536,
+       "c": 92,
+       "v": 0,
+       "d": "2026-10-15",
+       "cap": "This week’s staff pick, “The Living Present,” spotlights Matt Hunter (@mattyhunter) and his impact on the freeriding scene and mountain biki",
+       "th": "https://instagram.fpoz5-1.fna.fbcdn.net/v/t39.30808-6/849979048_1630123879124795_3061578499253481632_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAwODcwODUxNDU3OTE0MjQxMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjA0OC5zZHIucmVndWxhcl9waG90by5DMy5BYSJ9&_nc_ohc=kmt3PWrlwkAQ7kNvwG2A3Ru&_nc_oc=AdoFGY-qgrugynTiFSzd00Q20TOmMos1c87Kgjac-L9ndtHL3rdvD9KL3FQ4flf-NVY&_nc_zt=23&_nc_ht=instagram.fpoz5-1.fna&_nc_gid=i0wCRT3Q6I8BmlHRJqs07g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUKnWn5tF0KIZuOTy4l1Kf4Tvxo0_8YtGQJNPtZfq6arw&oe=6B18072E"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dee42prGOkb/",
+       "f": "carousel",
+       "l": 1486,
+       "c": 1,
+       "v": 0,
+       "d": "2026-10-14",
+       "cap": "Our gear editor has been massively impressed with the latest iteration of RockShox suspension after a season of testing. But he wondered how",
+       "th": "https://instagram.fbcn15-1.fna.fbcdn.net/v/t39.30808-6/848469615_1628932009243982_4212767022464075433_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNzg5MDc0NjYxNTUzMzYwNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjA0OC5zZHIucmVndWxhcl9waG90by5DMy5BYSJ9&_nc_ohc=YYWCfmzqslsQ7kNvwFyfiaT&_nc_oc=AdpGVG4n9nd8LLZ-0XG3B8nFDRcQFeGKUtsj5uTBEvZODx72aeHdjwNE5VnnImWiCLA&_nc_zt=23&_nc_ht=instagram.fbcn15-1.fna&_nc_gid=eYqSfsAze3NoMJg_dPzO5g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU9ZdsV_9YPV_UI-HXuPNjiGwyqM9w8uh5e-8E_lCXsqA&oe=6B17F3A7"
+      }
+     ],
+     "perMonth": 14.3,
+     "convoIndex": 2,
+     "reachIndex": 2,
+     "cadenceIndex": 1.07,
+     "tier": "Mid",
+     "expER": 1.3,
+     "rank": 3
+    },
+    {
+     "handle": "digbmx",
+     "name": "DIG BMX",
+     "type": "Media",
+     "category": "Media",
+     "followers": 363009,
+     "er": 0.366,
+     "score": 59,
+     "grade": "C",
+     "conf": "High",
+     "own": 79,
+     "pic": "https://scontent-lga3-1.cdninstagram.com/v/t51.2885-19/232956420_803017773741566_705147972180223630_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GASi4g3_9SYlV9oCAI6m4ztYMMkJbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDAwLkMzIn0%3D&_nc_ohc=DglMa9HYfeYQ7kNvwHDV1p1&_nc_oc=Adrr_WfdF7UsDrfd_nDRZCqb2u2wK6l1bFICeq6yNY2Eap9xqGT5fD-xzH4wkixQAfs&_nc_zt=24&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQU0cAIET-GdEUvjg7aeWkX2ZaTiDTDn8QiLQNS2Nob7rQ&oe=6B17FC6D",
+     "deep": true,
+     "seen": 170,
+     "avgLikes": 1832.5,
+     "avgComments": 41.9,
+     "avgReelViews": 33639,
+     "posts": 88,
+     "typLikes": 1304.2,
+     "typComments": 22.9,
+     "hidden": 9,
+     "fmt": {
+      "reel": {
+       "n": 74,
+       "er": 0.566
+      },
+      "carousel": {
+       "n": 12,
+       "er": 0.223
+      },
+      "image": {
+       "n": 2,
+       "er": 0.146
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DgKbqFTILPM/",
+       "f": "reel",
+       "l": 24800,
+       "c": 1292,
+       "v": 376635,
+       "d": "2026-11-25",
+       "cap": "WTF! @francoalvarez_12 with the mother of all curved walla setups out in Buenos Aires, Argentina 🙌 Full commitment. The overhang… The wall ",
+       "th": "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/926649878_18651419788055001_5737186321956744468_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODE2MTY1NTA1NDUxMzEwMDE4NjUxNDE5Nzg1MDU1MDAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=rBl7ToxCVzYQ7kNvwFJkk2E&_nc_oc=Ado9sFiPbxT_xcACL8sL3sA044kF6qLydfG9aITX5_eL8YaFbgoy5FLSzt_guRkyFO8&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=40tXXvoNLCR9a5bpUDFfjA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDCUEAAAA&oh=00_AQULRvDbbu-E2f6pLwQKKYrhI6ofAUED9ZlZrNevHAWZ1Q&oe=6B17FA51"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dd4WzZuoML-/",
+       "f": "reel",
+       "l": 5734,
+       "c": 57,
+       "v": 78315,
+       "d": "2026-09-29",
+       "cap": "Love an insight into the making of video parts? Us too. Now we’ve got more for you, this time from @sasha.cambon ’s recent video to celebrat",
+       "th": "https://scontent-gmp1-1.cdninstagram.com/v/t51.82787-15/828255543_18631008106055001_6824655050535990556_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NzA0NDk1ODYzMzcwNjIzODE4NjMxMDA4MTAzMDU1MDAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=ZLwARlcB8tQQ7kNvwGlgiOB&_nc_oc=AdoCfm73WlQXta3t-_45NKXYf8I6gSA_bX06-eJ_Me9-m7g_Ed6jWk9W4lvFAwCG46o&_nc_zt=23&_nc_ht=scontent-gmp1-1.cdninstagram.com&_nc_gid=eFzUjLinHk8nrtilRCSA0w&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQXM4S64sqtntVBcYxhTxGtm6NCgjDSgGlfNx-_ESb9A2g&oe=6B1802F6"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dd66k9BIbO5/",
+       "f": "reel",
+       "l": 5129,
+       "c": 59,
+       "v": 61076,
+       "d": "2026-09-30",
+       "cap": "@ondra.leo can get techy with the best of them, but he also loves a big setup. Catch a behind-the-scenes look at his latest @bsdforever vide",
+       "th": "https://scontent-cdg4-3.cdninstagram.com/v/t51.82787-15/828598082_18631338052055001_6847004930527331500_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5Nzc2NTI0NTM2MDc4MDIxNzE4NjMxMzM4MDQ5MDU1MDAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=UEKKe_lpwrsQ7kNvwH0dKm_&_nc_oc=AdqA73WtgGisP8E3MyPz-jCPE6k6yJ_mEtFOdt1mZnuNHn_tDkEejXvaRmKDEWDz3pM&_nc_zt=23&_nc_ht=scontent-cdg4-3.cdninstagram.com&_nc_gid=_hBnqO6MhtI_65nMeiqvRg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUmaCUr7prCnhw-A9j_85GzAJAn5Qb_SOfwNtSqT1HrsQ&oe=6B17EC9D"
+      }
+     ],
+     "perMonth": 30.6,
+     "convoIndex": 2,
+     "reachIndex": 1.544,
+     "cadenceIndex": 0.956,
+     "tier": "XL",
+     "expER": 0.6,
+     "rank": 4
+    },
+    {
+     "handle": "escapecollective",
+     "name": "Escape Collective",
+     "type": "Media",
+     "category": "Media",
+     "followers": 54111,
+     "er": 0.47,
+     "score": 58,
+     "grade": "C",
+     "conf": "High",
+     "own": 143,
+     "pic": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-19/829247074_18032044478890301_3793791065307444918_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GGJObTE9Ab2FDBBAALZ2s5-fQKY0bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MDAuQzMifQ%3D%3D&_nc_ohc=Vg7DuyMS11QQ7kNvwHI4j6Y&_nc_oc=AdpPbykz1IeyZUQEScG5gUV0pWyr88BFsKBTenmTGlUmB_NEPY10Z7HZ-q58sN48VHw&_nc_zt=24&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=0yJqBfZXuduQcBA-mZny0A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXda4r6u2NW3t9vT_b_tLeQSzBx0oa215IPrKkqwt3_HA&oe=6B17E531",
+     "deep": true,
+     "seen": 150,
+     "avgLikes": 506.4,
+     "avgComments": 26.9,
+     "avgReelViews": 21685,
+     "posts": 143,
+     "typLikes": 241.9,
+     "typComments": 12.7,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 6,
+       "er": 1.041
+      },
+      "carousel": {
+       "n": 34,
+       "er": 1.441
+      },
+      "image": {
+       "n": 103,
+       "er": 0.832
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/Dey3M-HEelM/",
+       "f": "carousel",
+       "l": 5254,
+       "c": 77,
+       "v": 0,
+       "d": "2026-10-22",
+       "cap": "Cycling knows what it’s doing. Just as the season draws to a close, ASO steps up to keep everyone dreaming over the cold winter months by ta",
+       "th": "https://instagram.fssa32-1.fna.fbcdn.net/v/t51.82787-15/863324907_18035581106890301_7526959299412900116_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMzUxMjM5Mjk5ODA2MTc1NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=TlU_ud09N8oQ7kNvwEyBlir&_nc_oc=AdoIG-0h2KrtV-lMljqExbiby_XoqjB6gp9-82CXwBXJdcjEMemeGkyxMdpzGOOphoxaA7mTWj_-iM7p0Mea0uQn&_nc_zt=23&_nc_ht=instagram.fssa32-1.fna&_nc_gid=-71IKd77SZxKkHmNwAw6JA&_nc_ss=70389&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUFt1H3cPcLlR3V9zcKNAcoAH-y37TykzUbOJcn4r7Enw&oe=6B17FA4E"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeClsO5MKZv/",
+       "f": "image",
+       "l": 2637,
+       "c": 434,
+       "v": 0,
+       "d": "2026-10-03",
+       "cap": "32” wheels are yet to land on shop floors from any of the mainstream brands, and yet Schwalbe has confirmed to industry partners that it is ",
+       "th": "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/831761395_18032839778890301_6342147836050135490_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5OTkyNTE4NjQyODE4NDE3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTM1MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=HbtBnmrWqK8Q7kNvwEzlyff&_nc_oc=AdqzHR3TJFlJkBacMW0H_XbRGc0Y2xXIg67nSfAICvcWIzZHUYOru5HRsiV2e0RFKBY&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=eqh5oRfXX5Qa5sjduheaig&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUWyFjq9z2IhTMF7h5QfXps0GOoPE6BBPIQw1HKzkNbBQ&oe=6B17FEF4"
+      },
+      {
+       "url": "https://www.instagram.com/p/DdYiEXqDDXA/",
+       "f": "carousel",
+       "l": 2953,
+       "c": 47,
+       "v": 0,
+       "d": "2026-09-17",
+       "cap": "Canyon has officially launched the third generation Grail gravel bike. It’s got an Aeroad/Endurace-inspired makeover, but remains conservati",
+       "th": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-15/813582853_18030499091890301_6338111902837107223_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4ODA4NjM4MDIzODU3MTEzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=B9z97U3Q8dIQ7kNvwHNsq2v&_nc_oc=AdpkffnUAl0blXAoU-QOISyHql4hZGhbmyMcMzhVN4uTem0901uvkYZKq475NWqS3gMqAk9DhyH3NV_j91gX2dX6&_nc_zt=23&_nc_ht=scontent-dus1-1.cdninstagram.com&_nc_gid=9eOAMgU6Yqe1v_UTO3oerA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUMDpkO0UdsSLqpVQg9ZZ6V0-_Qgh_9GN3F7uUGajY75w&oe=6B18000A"
+      }
+     ],
+     "perMonth": 48.8,
+     "convoIndex": 2,
+     "reachIndex": 2,
+     "cadenceIndex": 0.974,
+     "tier": "Mid",
+     "expER": 1.3,
+     "rank": 5
+    },
+    {
+     "handle": "bikepackingcom",
+     "name": "Bikepacking.com",
+     "type": "Media",
+     "category": "Media",
+     "followers": 375756,
+     "er": 0.357,
+     "score": 58,
+     "grade": "C",
+     "conf": "High",
+     "own": 84,
+     "pic": "https://scontent-vie1-1.cdninstagram.com/v/t51.82787-19/671812312_18592862743021037_2850872220406037317_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GNgKCyjtxSczHA5CAEW7VA0uVZAnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=qCHdusG5tMoQ7kNvwEeyL76&_nc_oc=AdpZ2OANYJ3ua423e7kQnThmIHAM21u1IY83-4yW-J7XFRGqbXLLkGiUw5RUT_w6S4VljOt0Weh66b2z9lL5YF7m&_nc_zt=24&_nc_ht=scontent-vie1-1.cdninstagram.com&_nc_gid=WQ0ewODGByCI_Hd1q-Ih-g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWx9pkcfp6n7VtqzhrcKJJhH9DBR1ou-x4MeFhJ5HV-hQ&oe=6B181913",
+     "deep": true,
+     "seen": 84,
+     "avgLikes": 1330.2,
+     "avgComments": 11.5,
+     "avgReelViews": 60580,
+     "posts": 84,
+     "typLikes": 1330.2,
+     "typComments": 10.6,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 3,
+       "er": 0.426
+      },
+      "carousel": {
+       "n": 81,
+       "er": 0.355
+      },
+      "image": {
+       "n": 0,
+       "er": 0
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DezDFXVm3IO/",
+       "f": "carousel",
+       "l": 2978,
+       "c": 84,
+       "v": 0,
+       "d": "2026-10-22",
+       "cap": "As a longtime user of the original, Neil was excited to see what the new COROS DURA 2 SOLAR had in store. His latest review dives into his i",
+       "th": "https://instagram.fbfh8-1.fna.fbcdn.net/v/t51.82787-15/859939286_18645323806021037_4430795140547847794_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMzU2NDY1MDAwMzQ5NjQ3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNDAwMC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=N8GzNTL2pVMQ7kNvwHKYxyk&_nc_oc=AdoTTNRDFlQAhDYXE2j2UJqzV95YFGqVfic5cJ9DUVJPzasjLvft6qarpDCbzKQy2yA&_nc_zt=23&_nc_ht=instagram.fbfh8-1.fna&_nc_gid=Qo4JIu_x_D3c6Rd2TGHmHg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWzV5weUIdKjmXKZZPDpKUS2yiKy_g2dy4idqqWS4-Ohw&oe=6B1814F7"
+      },
+      {
+       "url": "https://www.instagram.com/p/DeUMDf3kcJ8/",
+       "f": "carousel",
+       "l": 2977,
+       "c": 37,
+       "v": 0,
+       "d": "2026-10-10",
+       "cap": "Everything we publish on BIKEPACKING.com is free to read, and we want to keep it that way. But most people who rely on this resource aren’t ",
+       "th": "https://scontent-ber1-1.cdninstagram.com/v/t51.82787-15/844757931_18640947340021037_8335753638237802657_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNDg3NzEzOTkzMjY2MDQ5OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjUwMC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=3uDPU4lbGAAQ7kNvwF-eAmo&_nc_oc=AdojbM06XG9-7kEgJoxG1AXAx2QF-AfAK6HqfU8wOIETFeyuWOikYmoX_cEVBNuhj3w&_nc_zt=23&_nc_ht=scontent-ber1-1.cdninstagram.com&_nc_gid=RpwGDqRTmsNPkRGycLcjew&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXOzk__6RCNSSwJXZ6zYXt8q6i1bFMboLX0haEBBsIlCw&oe=6B17F455"
+      },
+      {
+       "url": "https://www.instagram.com/p/DdT4VBQkb1j/",
+       "f": "carousel",
+       "l": 2888,
+       "c": 18,
+       "v": 0,
+       "d": "2026-09-15",
+       "cap": "After decades of #bikepacking, touring, and obsessing over gear, some of the things we once considered essential have become dead weight. In",
+       "th": "https://scontent-mrs2-3.cdninstagram.com/v/t51.82787-15/811303970_18632447122021037_1360652677676066323_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4Njc3NzA1Mjk1MDE0MzQ5Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTY2Ni5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=z_jm8_8aH9IQ7kNvwEMWaJh&_nc_oc=AdoI4_7wa9CaqL958XeyGEG5wJStfgCHMMRJOOD6-pSqxbgEuP22cf7HcQ0n4nEYHvJI8_TnSXRtzMkvxI5ZcHrh&_nc_zt=23&_nc_ht=scontent-mrs2-3.cdninstagram.com&_nc_gid=qfSiJqTtIocSGf_IBBgFeQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVSg-hzDMdxA7dh0KT9P_0GtS5LcsT5b4ORV-ivsD6oLA&oe=6B180A91"
+      }
+     ],
+     "perMonth": 28.9,
+     "convoIndex": 1.57,
+     "reachIndex": 2,
+     "cadenceIndex": 1.083,
+     "tier": "XL",
+     "expER": 0.6,
+     "rank": 6
+    },
+    {
+     "handle": "vitalmtb",
+     "name": "Vital MTB",
+     "type": "Media",
+     "category": "Media",
+     "followers": 625273,
+     "er": 0.16,
+     "score": 58,
+     "grade": "C",
+     "conf": "High",
+     "own": 137,
+     "pic": "https://scontent-man2-1.cdninstagram.com/v/t51.2885-19/11375768_1681460802087786_864366323_a.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GJiUrQBq68_ZR-kFAPMuhTMAAAAAYUULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xNTAuQzMifQ%3D%3D&_nc_ohc=xKnYkC8fQfAQ7kNvwGMEu9P&_nc_oc=Adre_j7sDUHqRilz8R3jZqgihH2g9KoUr_kcbl_nVM5f9c_MrV5d-J3Ft0o9xg9Jr0I&_nc_zt=24&_nc_ht=scontent-man2-1.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQW22OOJY3Vj3bMoSQ8OI72qtGSfwf8KnkgoWUFCBwl_uA&oe=6B17F814",
+     "deep": true,
+     "seen": 200,
+     "avgLikes": 1727.9,
+     "avgComments": 25.7,
+     "avgReelViews": 93123,
+     "posts": 137,
+     "typLikes": 988.9,
+     "typComments": 14.5,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 37,
+       "er": 0.372
+      },
+      "carousel": {
+       "n": 97,
+       "er": 0.235
+      },
+      "image": {
+       "n": 3,
+       "er": 0.615
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/Dd4SaRVmlLy/",
+       "f": "carousel",
+       "l": 17449,
+       "c": 122,
+       "v": 0,
+       "d": "2026-09-29",
+       "cap": "🤤🤤🤤 DANG, @chromagbikes 🔥🔥🔥 🎥 @rickschubert",
+       "th": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/829262996_18629182357004250_7966121711029242298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NzAyNDU2NDE4MzIwMjQ2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=HjFIlM6HtJUQ7kNvwFhwscg&_nc_oc=AdqtYKKugr8uPH3HaoJtUlSnbjuGxsdkPrl5ht4rTxnXuSZhZ7RWWWYI7lIZE5CtiEk&_nc_zt=23&_nc_ht=scontent-muc2-1.cdninstagram.com&_nc_gid=1Pcypbq0idzHYnbUXuyoKw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW9S_4hgInFiiKRPumZSumWBDA_BHIyBn5dcDiwjKSghA&oe=6B1809A7"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dd2afPeT1gR/",
+       "f": "reel",
+       "l": 9811,
+       "c": 42,
+       "v": 687476,
+       "d": "2026-09-28",
+       "cap": "Sniper rock tries to take out @huddo.tarling5 in Whistler!! 🎥 @johnlawlor79",
+       "th": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/825324017_18628952563004250_6378176980371954449_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NjQ5ODIxNTQ2NTYwNTEzNzE4NjI4OTUyNTU0MDA0MjUw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuQSJ9&_nc_ohc=oMF6F7GQeZQQ7kNvwHaKdlt&_nc_oc=AdoJ7IkXhcL_S9nCJhEtFmAjaVqvTSI4fuMS3j1fOv1w2okyVGHw9dSeFYU4CdTpMCc&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=KOu8tx-5ld4oaELKRvMIGQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVBCUEAAAA&oh=00_AQUBuRy4esanOIDe0G0zEt5ga2k2dV3LI_Z5VMNXbq0_7w&oe=6B181ABC"
+      },
+      {
+       "url": "https://www.instagram.com/p/DePNpXlpnad/",
+       "f": "image",
+       "l": 7745,
+       "c": 112,
+       "v": 0,
+       "d": "2026-10-08",
+       "cap": "Sometimes you just gotta grab the bull by the horns.",
+       "th": "https://scontent-itm1-1.cdninstagram.com/v/t51.82787-15/843023392_18632276746004250_3602757428333898191_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMzQ3ODYxMTE4NjU3OTEwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTIwMC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=RLx_YVju0DgQ7kNvwHor_8J&_nc_oc=AdqzhcY0OwQy6BBSL3ZXD9rf-YqlaAPYwa3nR4dZRUMCZ-8OsUe8MXKigNpI_gz-Iubm1Tg-3f0-2566-s_uP3T5&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=zRMypY0p1sqtiVWiQNZ8RA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW1BnHcs15qiyve157FSwDtrTy-w_VulMTwulV8zI-Rrg&oe=6B17E878"
+      }
+     ],
+     "perMonth": 59.6,
+     "convoIndex": 2,
+     "reachIndex": 2,
+     "cadenceIndex": 1.034,
+     "tier": "Mega",
+     "expER": 0.45,
+     "rank": 7
+    },
+    {
+     "handle": "theradavist",
+     "name": "The Radavist",
+     "type": "Media",
+     "category": "Media",
+     "followers": 245385,
+     "er": 0.287,
+     "score": 50,
+     "grade": "C",
+     "conf": "High",
+     "own": 97,
+     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/80804978_805341779928752_592531819845386240_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&ig_cache_key=GHL80ASwJrc_dNwCAAAAAACNGDkIbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40MDAuQzMifQ%3D%3D&_nc_ohc=CAFuNAPzc9cQ7kNvwGeux0r&_nc_oc=Adr4sPFmMSBz3vpHa8SHkN20jYimbbqtxaIDLItw7Vh7ZCdEVi7OS7hVbF4I_kYw8RY&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQV1cN1J8RbLLvd4GMDzDRAruLVYXokwln1sou19ILZlTw&oe=6B180612",
+     "deep": true,
+     "seen": 108,
+     "avgLikes": 937.6,
+     "avgComments": 13.6,
+     "avgReelViews": 27991,
+     "posts": 97,
+     "typLikes": 692.6,
+     "typComments": 11,
+     "hidden": 0,
+     "fmt": {
+      "reel": {
+       "n": 6,
+       "er": 0.191
+      },
+      "carousel": {
+       "n": 90,
+       "er": 0.391
+      },
+      "image": {
+       "n": 1,
+       "er": 1.292
+      }
+     },
+     "top": [
+      {
+       "url": "https://www.instagram.com/p/DdBvqtpD6sW/",
+       "f": "carousel",
+       "l": 5141,
+       "c": 98,
+       "v": 0,
+       "d": "2026-09-08",
+       "cap": "Following the momentum of last year’s sultry and sleezy CR1 bike shoot with @ultraromance , the Fast Fashionista (thanks, Morgan!) and @john",
+       "th": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/799948875_18619190485003845_9092489822780163853_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4MTI4NDA1NzMxMjg4MzE4Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTM2OC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=PNAlq6ZdKrUQ7kNvwG0M9qJ&_nc_oc=AdqHsAap71ocsQxu6LfYUHPhXFbQj2AnvAWtrg6Gp7v0THLZz4mLGLiaK2HQFspCgGM&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=AHfoFZwQ7vpxZLBx4EHTMA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWuIkrrMEEXRN9BXU0DBGCqT-ek01JVBK8dGohHSgGihA&oe=6B17FF8D"
+      },
+      {
+       "url": "https://www.instagram.com/p/De9VxAam6l2/",
+       "f": "carousel",
+       "l": 4013,
+       "c": 15,
+       "v": 0,
+       "d": "2026-10-26",
+       "cap": "Maido from Osaka! Cari and John were in attendance at the 2026 @bespoked.cc Osaka event, where they documented a variety of bikes from the g",
+       "th": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-15/864786182_18635544901003845_6400226147241575799_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAxNjE2MTEyMDc2NzkzNTMyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjAwMC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=M8-tcSdYGpgQ7kNvwHTHbkU&_nc_oc=AdoghnWOpj9Na62MGlzeUfBsKf8hIJuAE9ZDl4kmSWXAsdNkHEKnkes1nnbSZJg4Fp9ohqUrSFiD6B2Rq_e3bDCa&_nc_zt=23&_nc_ht=scontent-dus1-1.cdninstagram.com&_nc_gid=ovbWxyOahAxmBoXxYB9kig&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWs8seZtVKchDAbt3m2sxocOQ4G31v5FLd4ywK_U7-boQ&oe=6B180A1D"
+      },
+      {
+       "url": "https://www.instagram.com/p/Dd6eP8Rkd10/",
+       "f": "carousel",
+       "l": 3966,
+       "c": 11,
+       "v": 0,
+       "d": "2026-09-30",
+       "cap": "@lachlanmorton , @chrisburkard , Mateo Páez, @kartermachen , and Nate Sorenson experience the BDR together and recount the story from their ",
+       "th": "https://instagram.fbri7-1.fna.fbcdn.net/v/t51.82787-15/831492689_18626517853003845_6046641308874077840_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NzYzOTcxMTY2NDc3NzMyMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTk5OC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=JpEcO3T0XAAQ7kNvwEvQxd0&_nc_oc=AdozrHlmHio2hkLi9KutEMVwYU0HDtF34jlp_MsMLfLxbOUYc4G9ZT1ZDi9ieoCxJso&_nc_zt=23&_nc_ht=instagram.fbri7-1.fna&_nc_gid=qisAoLRv9VPxwRFa06mTmA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUuhj0Z2CVQhn0ufF46VQGBCaOGrguFafCoofnLLoyUKQ&oe=6B18161E"
+      }
+     ],
+     "perMonth": 32.7,
+     "convoIndex": 2,
+     "reachIndex": 1.267,
+     "cadenceIndex": 1.024,
+     "tier": "Large",
+     "expER": 0.85,
+     "rank": 8
+    }
+   ]
+  },
+  {
    "key": "creator|Lifestyle",
    "benchmarkType": "creator",
    "discipline": "Lifestyle",
@@ -30595,539 +31276,6 @@
      "pic": "https://scontent-dus1-1.cdninstagram.com/v/t51.2885-19/119469429_2811710892392231_866225896851252727_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GHX1Hgcnv-N0PP0JAPclEB3dcwUMbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=8rzRxj9an60Q7kNvwHApuZO&_nc_oc=AdrTvz6dPwz5hXZsn0-DGSmkEC-ol1AxYiCUPz9iM_U3Kdy0Q3-Vd1Rw0HVAvshEMzGFQSQQ-T7gyalX-wRMII3f&_nc_zt=24&_nc_ht=scontent-dus1-1.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXvb1Zgd7AI03RKqf33BRzAiDbRmRGobHsqyXaks_DtXg&oe=6B1807EB",
      "own": 0,
      "tracked": "Inactive. Last post 2026-08-13"
-    }
-   ]
-  },
-  {
-   "key": "brand|Bike",
-   "benchmarkType": "brand",
-   "discipline": "Bike",
-   "n": 7,
-   "rows": [
-    {
-     "handle": "pinkbike",
-     "name": "Pinkbike",
-     "type": "Media",
-     "category": "Media",
-     "followers": 1890500,
-     "er": 0.263,
-     "score": 63,
-     "grade": "C",
-     "conf": "High",
-     "own": 157,
-     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/11373886_1674793619402138_1420847777_a.jpg?_nc_cat=1&ig_cache_key=GD6NrQCarcFGN-MFAKFqsFQAAAAAYUULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xNTAuQzMifQ%3D%3D&_nc_ohc=xnfmXnmubc0Q7kNvwHVsL34&_nc_oc=Ado8Oz8ApYx7HZ9wAg5r2xMl7KKrU1c7Ot5YvMVLEV8k5g9yJn0v3nBiAeIxJTOjB58&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVN6_JWqTuZU3GU724pqfvfbGc63mOHb9I2dzRkbBp6VQ&oe=6B17E8F8",
-     "deep": true,
-     "seen": 200,
-     "avgLikes": 7045.1,
-     "avgComments": 80.7,
-     "avgReelViews": 212042,
-     "posts": 169,
-     "typLikes": 4942.6,
-     "typComments": 38.2,
-     "hidden": 12,
-     "fmt": {
-      "reel": {
-       "n": 82,
-       "er": 0.534
-      },
-      "carousel": {
-       "n": 70,
-       "er": 0.228
-      },
-      "image": {
-       "n": 17,
-       "er": 0.237
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/Def2y2aNpIK/",
-       "f": "reel",
-       "l": 73184,
-       "c": 453,
-       "v": 878446,
-       "d": "2026-10-15",
-       "cap": "@brandonsemenuk presented @asavermette with a Gold Red Bull helmet to celebrate winning the World Cup overall title this year. Winning the o",
-       "th": "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/849319895_18635992888059022_5726563970048172953_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAwODE2MzE4MjI5MDMwOTY0MjE4NjM1OTkyODg1MDU5MDIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTUuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&_nc_ohc=d8F_iHekQh4Q7kNvwHjzhjh&_nc_oc=AdpNq2oTXpAcZICjk0ZoLu1tvTsfjuosGE82F0LsGj72Vs49Tq3MB0Gw8Cg-dA3Vsx7PHNwIOXolqO05g9_Z3FNo&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=LpaO7yhTuU9Xr--NP1yrhw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVDCUEAAAA&oh=00_AQX36lcFJlrSnUVtv6_ZmhGMCoZQ9sAQceQRXy4nATymnQ&oe=6B181DBA"
-      },
-      {
-       "url": "https://www.instagram.com/p/DeU7quyIwAy/",
-       "f": "reel",
-       "l": 33509,
-       "c": 311,
-       "v": 754408,
-       "d": "2026-10-10",
-       "cap": "@carsonstorch was presented with the Kelly McGarry Spirit Award after going down hard in his first run. Storch was rushed to hospital but wa",
-       "th": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/842785891_18634385473059022_783786528708844137_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNTA4ODM4OTgzNDY3MDEzMDE4NjM0Mzg1NDcwMDU5MDIy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=7hGGYDr8pDcQ7kNvwFQYXgB&_nc_oc=AdqS7k8nkhhbAlzrVFMdAgQLg-9RLB3niUD5omEYtx-xjZ2xEtX78X_Z4kkBKyQmd0M&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=qd9OKpD11kLzTQvV3wqUuA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUaU3OhSlK6ZWIsQAoenAUPF5CP2TGTN5gA3hwD-9rGlQ&oe=6B17F207"
-      },
-      {
-       "url": "https://www.instagram.com/p/DeTWrnMDqea/",
-       "f": "carousel",
-       "l": 25365,
-       "c": 65,
-       "v": 0,
-       "d": "2026-10-10",
-       "cap": "Red Bull Rampage Randoms… no words for this first one 😅 Head to the homepage for more. 📸 @joewakefield #RedBullRampage Another angle of TH",
-       "th": "https://instagram.fbri7-1.fna.fbcdn.net/v/t51.82787-15/841449661_18634023271059022_1038933274930469708_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNDQ1MzM5OTA1MTI5MTYwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjE2MC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=DIn4xarJGzgQ7kNvwGQqoSE&_nc_oc=AdqM5vFrglagM6GPxojhATYRclFTfnpz4CRufgcf3ow9W81b2jkgdLIXWwhhbwmRepI&_nc_zt=23&_nc_ht=instagram.fbri7-1.fna&_nc_gid=K0UjN5tNHcndnGH4DxK3ZA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVTJl-AQYbrE10zbwfmcn4YEdM9qlvONUA0wubqnte5xg&oe=6B17FE19"
-      }
-     ],
-     "perMonth": 91.1,
-     "convoIndex": 2,
-     "reachIndex": 2,
-     "cadenceIndex": 0.89,
-     "tier": "Mega",
-     "expER": 0.45,
-     "rank": 1
-    },
-    {
-     "handle": "freehubmag",
-     "name": "Freehub Magazine",
-     "type": "Media",
-     "category": "Media",
-     "followers": 42619,
-     "er": 0.491,
-     "score": 59,
-     "grade": "C",
-     "conf": "Medium",
-     "own": 33,
-     "pic": "https://scontent-fra3-2.cdninstagram.com/v/t51.82787-19/927202679_18722589355001153_7583937846374283896_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GHf9QzdBxceHGIRCAHi6xzNKjz9pbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MDAuQzMifQ%3D%3D&_nc_ohc=PYVFWFvGkVMQ7kNvwHIqox4&_nc_oc=AdpmlLK9Gm4DsFRnt-Xia2O97aZSqHtBnPKcW1Kh4m3mQ9NfR90yuNzgmbk14Dl9hl4&_nc_zt=24&_nc_ht=scontent-fra3-2.cdninstagram.com&_nc_gid=5OwGcJkUM-8K5j13iuWzeg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUzXyehnbPXlPCkgy0OmCorXKIlO5_o6CHS_EIujkpXVQ&oe=6B17E52F",
-     "deep": true,
-     "seen": 43,
-     "avgLikes": 498.8,
-     "avgComments": 9.8,
-     "avgReelViews": 14370,
-     "posts": 40,
-     "typLikes": 201.9,
-     "typComments": 7.2,
-     "hidden": 7,
-     "fmt": {
-      "reel": {
-       "n": 4,
-       "er": 1.285
-      },
-      "carousel": {
-       "n": 20,
-       "er": 1.76
-      },
-      "image": {
-       "n": 16,
-       "er": 0.56
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/DdjjMBQEwXy/",
-       "f": "carousel",
-       "l": 3785,
-       "c": 47,
-       "v": 0,
-       "d": "2026-09-21",
-       "cap": "Last call to enter the Freehub x Trek Bikes Golden Ticket Giveaway for a chance to win a Trek *Fuel EX 9.8 build! Committed to supporting lo",
-       "th": "https://scontent-sjc6-1.cdninstagram.com/v/t39.30808-6/794991879_1604954511641732_7746689246715379572_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5MTE4ODQzMzgyOTg0MzA4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BRCJ9&_nc_ohc=Zm8qkMYq9jMQ7kNvwH9eA5Q&_nc_oc=AdoZzR2jmmDwEuZOJUkmWdRixv1slM5jJffcQ4V1grF3K_04LBijZmxrijEqXu3P4Ak&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=F7ZxW5RgwDddx6hPEjcdrQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVDewLXlBeG6yvOO6j7_fK_Bvk5aEDHmj8Q6qS4dIq6cQ&oe=6B1808AF"
-      },
-      {
-       "url": "https://www.instagram.com/p/DehyywJEu3X/",
-       "f": "carousel",
-       "l": 3536,
-       "c": 92,
-       "v": 0,
-       "d": "2026-10-15",
-       "cap": "This week’s staff pick, “The Living Present,” spotlights Matt Hunter (@mattyhunter) and his impact on the freeriding scene and mountain biki",
-       "th": "https://instagram.fpoz5-1.fna.fbcdn.net/v/t39.30808-6/849979048_1630123879124795_3061578499253481632_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAwODcwODUxNDU3OTE0MjQxMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjA0OC5zZHIucmVndWxhcl9waG90by5DMy5BYSJ9&_nc_ohc=kmt3PWrlwkAQ7kNvwG2A3Ru&_nc_oc=AdoFGY-qgrugynTiFSzd00Q20TOmMos1c87Kgjac-L9ndtHL3rdvD9KL3FQ4flf-NVY&_nc_zt=23&_nc_ht=instagram.fpoz5-1.fna&_nc_gid=i0wCRT3Q6I8BmlHRJqs07g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUKnWn5tF0KIZuOTy4l1Kf4Tvxo0_8YtGQJNPtZfq6arw&oe=6B18072E"
-      },
-      {
-       "url": "https://www.instagram.com/p/Dee42prGOkb/",
-       "f": "carousel",
-       "l": 1486,
-       "c": 1,
-       "v": 0,
-       "d": "2026-10-14",
-       "cap": "Our gear editor has been massively impressed with the latest iteration of RockShox suspension after a season of testing. But he wondered how",
-       "th": "https://instagram.fbcn15-1.fna.fbcdn.net/v/t39.30808-6/848469615_1628932009243982_4212767022464075433_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNzg5MDc0NjYxNTUzMzYwNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjA0OC5zZHIucmVndWxhcl9waG90by5DMy5BYSJ9&_nc_ohc=YYWCfmzqslsQ7kNvwFyfiaT&_nc_oc=AdpGVG4n9nd8LLZ-0XG3B8nFDRcQFeGKUtsj5uTBEvZODx72aeHdjwNE5VnnImWiCLA&_nc_zt=23&_nc_ht=instagram.fbcn15-1.fna&_nc_gid=eYqSfsAze3NoMJg_dPzO5g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU9ZdsV_9YPV_UI-HXuPNjiGwyqM9w8uh5e-8E_lCXsqA&oe=6B17F3A7"
-      }
-     ],
-     "perMonth": 14.3,
-     "convoIndex": 2,
-     "reachIndex": 2,
-     "cadenceIndex": 1.07,
-     "tier": "Mid",
-     "expER": 1.3,
-     "rank": 2
-    },
-    {
-     "handle": "digbmx",
-     "name": "DIG BMX",
-     "type": "Media",
-     "category": "Media",
-     "followers": 363009,
-     "er": 0.366,
-     "score": 59,
-     "grade": "C",
-     "conf": "High",
-     "own": 79,
-     "pic": "https://scontent-lga3-1.cdninstagram.com/v/t51.2885-19/232956420_803017773741566_705147972180223630_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GASi4g3_9SYlV9oCAI6m4ztYMMkJbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDAwLkMzIn0%3D&_nc_ohc=DglMa9HYfeYQ7kNvwHDV1p1&_nc_oc=Adrr_WfdF7UsDrfd_nDRZCqb2u2wK6l1bFICeq6yNY2Eap9xqGT5fD-xzH4wkixQAfs&_nc_zt=24&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQU0cAIET-GdEUvjg7aeWkX2ZaTiDTDn8QiLQNS2Nob7rQ&oe=6B17FC6D",
-     "deep": true,
-     "seen": 170,
-     "avgLikes": 1832.5,
-     "avgComments": 41.9,
-     "avgReelViews": 33639,
-     "posts": 88,
-     "typLikes": 1304.2,
-     "typComments": 22.9,
-     "hidden": 9,
-     "fmt": {
-      "reel": {
-       "n": 74,
-       "er": 0.566
-      },
-      "carousel": {
-       "n": 12,
-       "er": 0.223
-      },
-      "image": {
-       "n": 2,
-       "er": 0.146
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/DgKbqFTILPM/",
-       "f": "reel",
-       "l": 24800,
-       "c": 1292,
-       "v": 376635,
-       "d": "2026-11-25",
-       "cap": "WTF! @francoalvarez_12 with the mother of all curved walla setups out in Buenos Aires, Argentina 🙌 Full commitment. The overhang… The wall ",
-       "th": "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/926649878_18651419788055001_5737186321956744468_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODE2MTY1NTA1NDUxMzEwMDE4NjUxNDE5Nzg1MDU1MDAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=rBl7ToxCVzYQ7kNvwFJkk2E&_nc_oc=Ado9sFiPbxT_xcACL8sL3sA044kF6qLydfG9aITX5_eL8YaFbgoy5FLSzt_guRkyFO8&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=40tXXvoNLCR9a5bpUDFfjA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDCUEAAAA&oh=00_AQULRvDbbu-E2f6pLwQKKYrhI6ofAUED9ZlZrNevHAWZ1Q&oe=6B17FA51"
-      },
-      {
-       "url": "https://www.instagram.com/p/Dd4WzZuoML-/",
-       "f": "reel",
-       "l": 5734,
-       "c": 57,
-       "v": 78315,
-       "d": "2026-09-29",
-       "cap": "Love an insight into the making of video parts? Us too. Now we’ve got more for you, this time from @sasha.cambon ’s recent video to celebrat",
-       "th": "https://scontent-gmp1-1.cdninstagram.com/v/t51.82787-15/828255543_18631008106055001_6824655050535990556_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NzA0NDk1ODYzMzcwNjIzODE4NjMxMDA4MTAzMDU1MDAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=ZLwARlcB8tQQ7kNvwGlgiOB&_nc_oc=AdoCfm73WlQXta3t-_45NKXYf8I6gSA_bX06-eJ_Me9-m7g_Ed6jWk9W4lvFAwCG46o&_nc_zt=23&_nc_ht=scontent-gmp1-1.cdninstagram.com&_nc_gid=eFzUjLinHk8nrtilRCSA0w&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQXM4S64sqtntVBcYxhTxGtm6NCgjDSgGlfNx-_ESb9A2g&oe=6B1802F6"
-      },
-      {
-       "url": "https://www.instagram.com/p/Dd66k9BIbO5/",
-       "f": "reel",
-       "l": 5129,
-       "c": 59,
-       "v": 61076,
-       "d": "2026-09-30",
-       "cap": "@ondra.leo can get techy with the best of them, but he also loves a big setup. Catch a behind-the-scenes look at his latest @bsdforever vide",
-       "th": "https://scontent-cdg4-3.cdninstagram.com/v/t51.82787-15/828598082_18631338052055001_6847004930527331500_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5Nzc2NTI0NTM2MDc4MDIxNzE4NjMxMzM4MDQ5MDU1MDAx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&_nc_ohc=UEKKe_lpwrsQ7kNvwH0dKm_&_nc_oc=AdqA73WtgGisP8E3MyPz-jCPE6k6yJ_mEtFOdt1mZnuNHn_tDkEejXvaRmKDEWDz3pM&_nc_zt=23&_nc_ht=scontent-cdg4-3.cdninstagram.com&_nc_gid=_hBnqO6MhtI_65nMeiqvRg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVDiUEAAAA&oh=00_AQUmaCUr7prCnhw-A9j_85GzAJAn5Qb_SOfwNtSqT1HrsQ&oe=6B17EC9D"
-      }
-     ],
-     "perMonth": 30.6,
-     "convoIndex": 2,
-     "reachIndex": 1.544,
-     "cadenceIndex": 0.956,
-     "tier": "XL",
-     "expER": 0.6,
-     "rank": 3
-    },
-    {
-     "handle": "escapecollective",
-     "name": "Escape Collective",
-     "type": "Media",
-     "category": "Media",
-     "followers": 54111,
-     "er": 0.47,
-     "score": 58,
-     "grade": "C",
-     "conf": "High",
-     "own": 143,
-     "pic": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-19/829247074_18032044478890301_3793791065307444918_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GGJObTE9Ab2FDBBAALZ2s5-fQKY0bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44MDAuQzMifQ%3D%3D&_nc_ohc=Vg7DuyMS11QQ7kNvwHI4j6Y&_nc_oc=AdpPbykz1IeyZUQEScG5gUV0pWyr88BFsKBTenmTGlUmB_NEPY10Z7HZ-q58sN48VHw&_nc_zt=24&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=0yJqBfZXuduQcBA-mZny0A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXda4r6u2NW3t9vT_b_tLeQSzBx0oa215IPrKkqwt3_HA&oe=6B17E531",
-     "deep": true,
-     "seen": 150,
-     "avgLikes": 506.4,
-     "avgComments": 26.9,
-     "avgReelViews": 21685,
-     "posts": 143,
-     "typLikes": 241.9,
-     "typComments": 12.7,
-     "hidden": 0,
-     "fmt": {
-      "reel": {
-       "n": 6,
-       "er": 1.041
-      },
-      "carousel": {
-       "n": 34,
-       "er": 1.441
-      },
-      "image": {
-       "n": 103,
-       "er": 0.832
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/Dey3M-HEelM/",
-       "f": "carousel",
-       "l": 5254,
-       "c": 77,
-       "v": 0,
-       "d": "2026-10-22",
-       "cap": "Cycling knows what it’s doing. Just as the season draws to a close, ASO steps up to keep everyone dreaming over the cold winter months by ta",
-       "th": "https://instagram.fssa32-1.fna.fbcdn.net/v/t51.82787-15/863324907_18035581106890301_7526959299412900116_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMzUxMjM5Mjk5ODA2MTc1NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=TlU_ud09N8oQ7kNvwEyBlir&_nc_oc=AdoIG-0h2KrtV-lMljqExbiby_XoqjB6gp9-82CXwBXJdcjEMemeGkyxMdpzGOOphoxaA7mTWj_-iM7p0Mea0uQn&_nc_zt=23&_nc_ht=instagram.fssa32-1.fna&_nc_gid=-71IKd77SZxKkHmNwAw6JA&_nc_ss=70389&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUFt1H3cPcLlR3V9zcKNAcoAH-y37TykzUbOJcn4r7Enw&oe=6B17FA4E"
-      },
-      {
-       "url": "https://www.instagram.com/p/DeClsO5MKZv/",
-       "f": "image",
-       "l": 2637,
-       "c": 434,
-       "v": 0,
-       "d": "2026-10-03",
-       "cap": "32” wheels are yet to land on shop floors from any of the mainstream brands, and yet Schwalbe has confirmed to industry partners that it is ",
-       "th": "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/831761395_18032839778890301_6342147836050135490_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5OTkyNTE4NjQyODE4NDE3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTM1MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=HbtBnmrWqK8Q7kNvwEzlyff&_nc_oc=AdqzHR3TJFlJkBacMW0H_XbRGc0Y2xXIg67nSfAICvcWIzZHUYOru5HRsiV2e0RFKBY&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=eqh5oRfXX5Qa5sjduheaig&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUWyFjq9z2IhTMF7h5QfXps0GOoPE6BBPIQw1HKzkNbBQ&oe=6B17FEF4"
-      },
-      {
-       "url": "https://www.instagram.com/p/DdYiEXqDDXA/",
-       "f": "carousel",
-       "l": 2953,
-       "c": 47,
-       "v": 0,
-       "d": "2026-09-17",
-       "cap": "Canyon has officially launched the third generation Grail gravel bike. It’s got an Aeroad/Endurace-inspired makeover, but remains conservati",
-       "th": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-15/813582853_18030499091890301_6338111902837107223_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4ODA4NjM4MDIzODU3MTEzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=B9z97U3Q8dIQ7kNvwHNsq2v&_nc_oc=AdpkffnUAl0blXAoU-QOISyHql4hZGhbmyMcMzhVN4uTem0901uvkYZKq475NWqS3gMqAk9DhyH3NV_j91gX2dX6&_nc_zt=23&_nc_ht=scontent-dus1-1.cdninstagram.com&_nc_gid=9eOAMgU6Yqe1v_UTO3oerA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUMDpkO0UdsSLqpVQg9ZZ6V0-_Qgh_9GN3F7uUGajY75w&oe=6B18000A"
-      }
-     ],
-     "perMonth": 48.8,
-     "convoIndex": 2,
-     "reachIndex": 2,
-     "cadenceIndex": 0.974,
-     "tier": "Mid",
-     "expER": 1.3,
-     "rank": 4
-    },
-    {
-     "handle": "bikepackingcom",
-     "name": "Bikepacking.com",
-     "type": "Media",
-     "category": "Media",
-     "followers": 375756,
-     "er": 0.357,
-     "score": 58,
-     "grade": "C",
-     "conf": "High",
-     "own": 84,
-     "pic": "https://scontent-vie1-1.cdninstagram.com/v/t51.82787-19/671812312_18592862743021037_2850872220406037317_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GNgKCyjtxSczHA5CAEW7VA0uVZAnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=qCHdusG5tMoQ7kNvwEeyL76&_nc_oc=AdpZ2OANYJ3ua423e7kQnThmIHAM21u1IY83-4yW-J7XFRGqbXLLkGiUw5RUT_w6S4VljOt0Weh66b2z9lL5YF7m&_nc_zt=24&_nc_ht=scontent-vie1-1.cdninstagram.com&_nc_gid=WQ0ewODGByCI_Hd1q-Ih-g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWx9pkcfp6n7VtqzhrcKJJhH9DBR1ou-x4MeFhJ5HV-hQ&oe=6B181913",
-     "deep": true,
-     "seen": 84,
-     "avgLikes": 1330.2,
-     "avgComments": 11.5,
-     "avgReelViews": 60580,
-     "posts": 84,
-     "typLikes": 1330.2,
-     "typComments": 10.6,
-     "hidden": 0,
-     "fmt": {
-      "reel": {
-       "n": 3,
-       "er": 0.426
-      },
-      "carousel": {
-       "n": 81,
-       "er": 0.355
-      },
-      "image": {
-       "n": 0,
-       "er": 0
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/DezDFXVm3IO/",
-       "f": "carousel",
-       "l": 2978,
-       "c": 84,
-       "v": 0,
-       "d": "2026-10-22",
-       "cap": "As a longtime user of the original, Neil was excited to see what the new COROS DURA 2 SOLAR had in store. His latest review dives into his i",
-       "th": "https://instagram.fbfh8-1.fna.fbcdn.net/v/t51.82787-15/859939286_18645323806021037_4430795140547847794_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMzU2NDY1MDAwMzQ5NjQ3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNDAwMC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=N8GzNTL2pVMQ7kNvwHKYxyk&_nc_oc=AdoTTNRDFlQAhDYXE2j2UJqzV95YFGqVfic5cJ9DUVJPzasjLvft6qarpDCbzKQy2yA&_nc_zt=23&_nc_ht=instagram.fbfh8-1.fna&_nc_gid=Qo4JIu_x_D3c6Rd2TGHmHg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWzV5weUIdKjmXKZZPDpKUS2yiKy_g2dy4idqqWS4-Ohw&oe=6B1814F7"
-      },
-      {
-       "url": "https://www.instagram.com/p/DeUMDf3kcJ8/",
-       "f": "carousel",
-       "l": 2977,
-       "c": 37,
-       "v": 0,
-       "d": "2026-10-10",
-       "cap": "Everything we publish on BIKEPACKING.com is free to read, and we want to keep it that way. But most people who rely on this resource aren’t ",
-       "th": "https://scontent-ber1-1.cdninstagram.com/v/t51.82787-15/844757931_18640947340021037_8335753638237802657_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNDg3NzEzOTkzMjY2MDQ5OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjUwMC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=3uDPU4lbGAAQ7kNvwF-eAmo&_nc_oc=AdojbM06XG9-7kEgJoxG1AXAx2QF-AfAK6HqfU8wOIETFeyuWOikYmoX_cEVBNuhj3w&_nc_zt=23&_nc_ht=scontent-ber1-1.cdninstagram.com&_nc_gid=RpwGDqRTmsNPkRGycLcjew&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXOzk__6RCNSSwJXZ6zYXt8q6i1bFMboLX0haEBBsIlCw&oe=6B17F455"
-      },
-      {
-       "url": "https://www.instagram.com/p/DdT4VBQkb1j/",
-       "f": "carousel",
-       "l": 2888,
-       "c": 18,
-       "v": 0,
-       "d": "2026-09-15",
-       "cap": "After decades of #bikepacking, touring, and obsessing over gear, some of the things we once considered essential have become dead weight. In",
-       "th": "https://scontent-mrs2-3.cdninstagram.com/v/t51.82787-15/811303970_18632447122021037_1360652677676066323_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4Njc3NzA1Mjk1MDE0MzQ5Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTY2Ni5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=z_jm8_8aH9IQ7kNvwEMWaJh&_nc_oc=AdoI4_7wa9CaqL958XeyGEG5wJStfgCHMMRJOOD6-pSqxbgEuP22cf7HcQ0n4nEYHvJI8_TnSXRtzMkvxI5ZcHrh&_nc_zt=23&_nc_ht=scontent-mrs2-3.cdninstagram.com&_nc_gid=qfSiJqTtIocSGf_IBBgFeQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVSg-hzDMdxA7dh0KT9P_0GtS5LcsT5b4ORV-ivsD6oLA&oe=6B180A91"
-      }
-     ],
-     "perMonth": 28.9,
-     "convoIndex": 1.57,
-     "reachIndex": 2,
-     "cadenceIndex": 1.083,
-     "tier": "XL",
-     "expER": 0.6,
-     "rank": 5
-    },
-    {
-     "handle": "vitalmtb",
-     "name": "Vital MTB",
-     "type": "Media",
-     "category": "Media",
-     "followers": 625273,
-     "er": 0.16,
-     "score": 58,
-     "grade": "C",
-     "conf": "High",
-     "own": 137,
-     "pic": "https://scontent-man2-1.cdninstagram.com/v/t51.2885-19/11375768_1681460802087786_864366323_a.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GJiUrQBq68_ZR-kFAPMuhTMAAAAAYUULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xNTAuQzMifQ%3D%3D&_nc_ohc=xKnYkC8fQfAQ7kNvwGMEu9P&_nc_oc=Adre_j7sDUHqRilz8R3jZqgihH2g9KoUr_kcbl_nVM5f9c_MrV5d-J3Ft0o9xg9Jr0I&_nc_zt=24&_nc_ht=scontent-man2-1.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQW22OOJY3Vj3bMoSQ8OI72qtGSfwf8KnkgoWUFCBwl_uA&oe=6B17F814",
-     "deep": true,
-     "seen": 200,
-     "avgLikes": 1727.9,
-     "avgComments": 25.7,
-     "avgReelViews": 93123,
-     "posts": 137,
-     "typLikes": 988.9,
-     "typComments": 14.5,
-     "hidden": 0,
-     "fmt": {
-      "reel": {
-       "n": 37,
-       "er": 0.372
-      },
-      "carousel": {
-       "n": 97,
-       "er": 0.235
-      },
-      "image": {
-       "n": 3,
-       "er": 0.615
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/Dd4SaRVmlLy/",
-       "f": "carousel",
-       "l": 17449,
-       "c": 122,
-       "v": 0,
-       "d": "2026-09-29",
-       "cap": "🤤🤤🤤 DANG, @chromagbikes 🔥🔥🔥 🎥 @rickschubert",
-       "th": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/829262996_18629182357004250_7966121711029242298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NzAyNDU2NDE4MzIwMjQ2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=HjFIlM6HtJUQ7kNvwFhwscg&_nc_oc=AdqtYKKugr8uPH3HaoJtUlSnbjuGxsdkPrl5ht4rTxnXuSZhZ7RWWWYI7lIZE5CtiEk&_nc_zt=23&_nc_ht=scontent-muc2-1.cdninstagram.com&_nc_gid=1Pcypbq0idzHYnbUXuyoKw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW9S_4hgInFiiKRPumZSumWBDA_BHIyBn5dcDiwjKSghA&oe=6B1809A7"
-      },
-      {
-       "url": "https://www.instagram.com/p/Dd2afPeT1gR/",
-       "f": "reel",
-       "l": 9811,
-       "c": 42,
-       "v": 687476,
-       "d": "2026-09-28",
-       "cap": "Sniper rock tries to take out @huddo.tarling5 in Whistler!! 🎥 @johnlawlor79",
-       "th": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/825324017_18628952563004250_6378176980371954449_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NjQ5ODIxNTQ2NTYwNTEzNzE4NjI4OTUyNTU0MDA0MjUw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuQSJ9&_nc_ohc=oMF6F7GQeZQQ7kNvwHaKdlt&_nc_oc=AdoJ7IkXhcL_S9nCJhEtFmAjaVqvTSI4fuMS3j1fOv1w2okyVGHw9dSeFYU4CdTpMCc&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=KOu8tx-5ld4oaELKRvMIGQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVBCUEAAAA&oh=00_AQUBuRy4esanOIDe0G0zEt5ga2k2dV3LI_Z5VMNXbq0_7w&oe=6B181ABC"
-      },
-      {
-       "url": "https://www.instagram.com/p/DePNpXlpnad/",
-       "f": "image",
-       "l": 7745,
-       "c": 112,
-       "v": 0,
-       "d": "2026-10-08",
-       "cap": "Sometimes you just gotta grab the bull by the horns.",
-       "th": "https://scontent-itm1-1.cdninstagram.com/v/t51.82787-15/843023392_18632276746004250_3602757428333898191_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMzQ3ODYxMTE4NjU3OTEwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTIwMC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=RLx_YVju0DgQ7kNvwHor_8J&_nc_oc=AdqzhcY0OwQy6BBSL3ZXD9rf-YqlaAPYwa3nR4dZRUMCZ-8OsUe8MXKigNpI_gz-Iubm1Tg-3f0-2566-s_uP3T5&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=zRMypY0p1sqtiVWiQNZ8RA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW1BnHcs15qiyve157FSwDtrTy-w_VulMTwulV8zI-Rrg&oe=6B17E878"
-      }
-     ],
-     "perMonth": 59.6,
-     "convoIndex": 2,
-     "reachIndex": 2,
-     "cadenceIndex": 1.034,
-     "tier": "Mega",
-     "expER": 0.45,
-     "rank": 6
-    },
-    {
-     "handle": "theradavist",
-     "name": "The Radavist",
-     "type": "Media",
-     "category": "Media",
-     "followers": 245385,
-     "er": 0.287,
-     "score": 50,
-     "grade": "C",
-     "conf": "High",
-     "own": 97,
-     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/80804978_805341779928752_592531819845386240_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&ig_cache_key=GHL80ASwJrc_dNwCAAAAAACNGDkIbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40MDAuQzMifQ%3D%3D&_nc_ohc=CAFuNAPzc9cQ7kNvwGeux0r&_nc_oc=Adr4sPFmMSBz3vpHa8SHkN20jYimbbqtxaIDLItw7Vh7ZCdEVi7OS7hVbF4I_kYw8RY&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQV1cN1J8RbLLvd4GMDzDRAruLVYXokwln1sou19ILZlTw&oe=6B180612",
-     "deep": true,
-     "seen": 108,
-     "avgLikes": 937.6,
-     "avgComments": 13.6,
-     "avgReelViews": 27991,
-     "posts": 97,
-     "typLikes": 692.6,
-     "typComments": 11,
-     "hidden": 0,
-     "fmt": {
-      "reel": {
-       "n": 6,
-       "er": 0.191
-      },
-      "carousel": {
-       "n": 90,
-       "er": 0.391
-      },
-      "image": {
-       "n": 1,
-       "er": 1.292
-      }
-     },
-     "top": [
-      {
-       "url": "https://www.instagram.com/p/DdBvqtpD6sW/",
-       "f": "carousel",
-       "l": 5141,
-       "c": 98,
-       "v": 0,
-       "d": "2026-09-08",
-       "cap": "Following the momentum of last year’s sultry and sleezy CR1 bike shoot with @ultraromance , the Fast Fashionista (thanks, Morgan!) and @john",
-       "th": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/799948875_18619190485003845_9092489822780163853_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4MTI4NDA1NzMxMjg4MzE4Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTM2OC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=PNAlq6ZdKrUQ7kNvwG0M9qJ&_nc_oc=AdqHsAap71ocsQxu6LfYUHPhXFbQj2AnvAWtrg6Gp7v0THLZz4mLGLiaK2HQFspCgGM&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=AHfoFZwQ7vpxZLBx4EHTMA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWuIkrrMEEXRN9BXU0DBGCqT-ek01JVBK8dGohHSgGihA&oe=6B17FF8D"
-      },
-      {
-       "url": "https://www.instagram.com/p/De9VxAam6l2/",
-       "f": "carousel",
-       "l": 4013,
-       "c": 15,
-       "v": 0,
-       "d": "2026-10-26",
-       "cap": "Maido from Osaka! Cari and John were in attendance at the 2026 @bespoked.cc Osaka event, where they documented a variety of bikes from the g",
-       "th": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-15/864786182_18635544901003845_6400226147241575799_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAxNjE2MTEyMDc2NzkzNTMyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjAwMC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=M8-tcSdYGpgQ7kNvwHTHbkU&_nc_oc=AdoghnWOpj9Na62MGlzeUfBsKf8hIJuAE9ZDl4kmSWXAsdNkHEKnkes1nnbSZJg4Fp9ohqUrSFiD6B2Rq_e3bDCa&_nc_zt=23&_nc_ht=scontent-dus1-1.cdninstagram.com&_nc_gid=ovbWxyOahAxmBoXxYB9kig&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWs8seZtVKchDAbt3m2sxocOQ4G31v5FLd4ywK_U7-boQ&oe=6B180A1D"
-      },
-      {
-       "url": "https://www.instagram.com/p/Dd6eP8Rkd10/",
-       "f": "carousel",
-       "l": 3966,
-       "c": 11,
-       "v": 0,
-       "d": "2026-09-30",
-       "cap": "@lachlanmorton , @chrisburkard , Mateo Páez, @kartermachen , and Nate Sorenson experience the BDR together and recount the story from their ",
-       "th": "https://instagram.fbri7-1.fna.fbcdn.net/v/t51.82787-15/831492689_18626517853003845_6046641308874077840_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NzYzOTcxMTY2NDc3NzMyMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTk5OC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&_nc_ohc=JpEcO3T0XAAQ7kNvwEvQxd0&_nc_oc=AdozrHlmHio2hkLi9KutEMVwYU0HDtF34jlp_MsMLfLxbOUYc4G9ZT1ZDi9ieoCxJso&_nc_zt=23&_nc_ht=instagram.fbri7-1.fna&_nc_gid=qisAoLRv9VPxwRFa06mTmA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUuhj0Z2CVQhn0ufF46VQGBCaOGrguFafCoofnLLoyUKQ&oe=6B18161E"
-      }
-     ],
-     "perMonth": 32.7,
-     "convoIndex": 2,
-     "reachIndex": 1.267,
-     "cadenceIndex": 1.024,
-     "tier": "Large",
-     "expER": 0.85,
-     "rank": 7
     }
    ]
   },
@@ -33447,6 +33595,16 @@
      "pic": "https://scontent-waw2-2.cdninstagram.com/v/t51.2885-19/275739775_1373154859797679_4672448726074024167_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GH90bxCvzKOH4OAEAOdg3lRc39dAbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy44NDkuQzMifQ%3D%3D&_nc_ohc=cDJmwEi2GKYQ7kNvwFXhp-a&_nc_oc=Adq-adCV4UpLjac6P4iErmf6Rkuy_-KDpRhUWc4a5yjEK3Uq1NI_2IGuWdHlLA1-SiM&_nc_zt=24&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWqcKAXGUBLjYaH9n-aygBHNRNIz-3ZV8zoTnWvanI04A&oe=6B17EAA7",
      "own": 0,
      "tracked": "Inactive. Last post 2026-03-23"
+    },
+    {
+     "handle": "movement.magazine",
+     "name": "Movement Magazine",
+     "type": "Media",
+     "category": "Media",
+     "followers": 40360,
+     "pic": "https://scontent.cdninstagram.com/v/t51.2885-19/10311235_872040429495605_668012402_a.jpg?_nc_cat=100&ig_cache_key=GENWnQA1pQe8HRkDAHIP0ScAAAAAYUULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xNTAuQzIifQ%3D%3D&_nc_ohc=KH2Xybzr8nkQ7kNvwHVy7Yg&_nc_oc=AdqOl0HI-sPH6cpzdlLrX9l4IkP0tSqzLjxea30jygYw9s4KWha0JCiPcwkENgA7YAh4ftszx0U__MFjApZkWoV3&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ss=70789&_nc_ct=FQQ1CCw8FQIVAgAAAA&oh=00_AQW2ZXT3_CUWW0NKjFdwLQa1Anf715BRjMaRq87WpVvWjA&oe=6B18390B",
+     "own": 0,
+     "tracked": "Inactive. Last post 2022-07-18"
     }
    ]
   }
@@ -33454,10 +33612,6 @@
  "failed": [
   {
    "handle": "oliver.martin",
-   "reason": "no recent own posts"
-  },
-  {
-   "handle": "griffin_cola",
    "reason": "no recent own posts"
   },
   {
@@ -33471,30 +33625,6 @@
   {
    "handle": "gearpatrol",
    "reason": "no recent own posts"
-  },
-  {
-   "handle": "transfer_snowboard_mag",
-   "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "outdoorsportswire",
-   "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "boardriding",
-   "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "ourbmx",
-   "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "movementmagazine",
-   "reason": "no profile / rate-limited"
-  },
-  {
-   "handle": "vertmagazine",
-   "reason": "no profile / rate-limited"
   }
  ]
 }
