@@ -3,3 +3,4 @@ delete/
 .env
 __pycache__/
 sheet.csv
+*.rejected.json

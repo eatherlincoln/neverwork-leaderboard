@@ -1,4 +1,4 @@
-# Brand Heat leaderboard: handover (4 Dec 2026)
+# Brand Heat leaderboard: handover (29 Dec 2026)
 
 This file lives in two places and they must match: `docs/HANDOVER.md` in the repo and `claude/HANDOVER.md` in the Claude Project. They drifted apart between 22 Oct and 13 Nov. Update both at the end of a session.
 
@@ -12,8 +12,24 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 ## Workflow rules
 - Code or layout change: scan unticked, `only` empty (free rebuild).
 - New accounts: scan ticked, `only` = handles.
-- Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form still defaults to scan ticked (see open decisions).
+- Never leave `only` empty with scan ticked. Full scan costs about $15-25. The live form still defaults to scan ticked (fixed on `preview/boss-report`).
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
+
+## 29 Dec 2026: scan paused, Reel fix, rivals and one-page report
+**Automatic scan is PAUSED** (Lincoln, 29 Dec; on `main`). The schedule in `monthly-refresh.yml` is commented out. Uncomment two lines to resume. Manual runs still work.
+
+Everything else is on branch `preview/boss-report`, NOT live. Waiting on Lincoln's sign-off. Tim to check the copy.
+- Reel views: plays only (`videoPlayCount`), never `videoViewCount`. Every account now goes through the post scraper, because the profile scraper returns no plays (that is why 68 accounts showed 0). Live test 29 Dec on 3 of them: 8 of 8 Reels had plays. A full scan stops and publishes nothing if over 3% of accounts with Reels have no plays; the rejected results are kept as a GitHub artifact for 14 days. Rows carry `reels`, `reelsPlays`, `scannedAt`; the file carries `views: 'plays'`.
+- The published data is still the 4 Dec scan. The 68 blanks only fill in on the next scan.
+- Climber: places gained on accounts ranked in both months, only if Heat didn't fall, never when the two months used different Reel figures. 77 cards down to 63. After the first plays-only scan there are no Climber cards that month, on purpose.
+- Rivals: `RIVAL_SETS` in `pipeline/insights.js` (Claude's picks, Lincoln to check). Anyone not listed gets the closest by size. Visitors can edit theirs (localStorage `nw-rivals`).
+- Stock advice removed. `advice()` in `insights.js` only uses the account's and its rivals' own numbers.
+- One-page report: `pipeline/report.js`, a 1920x1080 PNG plus copy-as-text. No Reel reach on it until a plays-only scan has run. Downloads log as `/report/<handle>/<png|text>`.
+- Change in likes only shows when both scans hold 12+ posts and neither has more than twice the other. Billabong's Nov scan had 6 posts, so its change is n/a.
+- "Big but quiet" replaced by "On the up". Conversation is judged for size everywhere, matching the score. "Rolling 90 days" now says "Data to 4 Dec 2026". The worked example shows the few-posts adjustment.
+- Workflow form now defaults to scan unticked (on the branch).
+- Heat scores and ranks are identical to the live site for all 382 accounts.
+- Still open: 200-post cap (WSL, Street League, Surfline, Stab), hidden-likes wording, posts a month formula, freezing peer benchmarks, the simpler Heat formula proposed 22 Dec.
 
 ## 4 Dec 2026: Media is now a Type
 Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Media outlets were Type Brand before.
@@ -167,7 +183,7 @@ Known problems to resolve:
 ## Scheduled tasks for this project
 - Weekly "IG Leaderboard Directory Weekly Build" (trig_01P2CGoHKgHzQL53cJhHxoWH): DELETED 22 Oct 2026.
 - Monthly "Brand Heat monthly: new brand requests" (trig_019APYC5UEzf3nmSApTorhuo): 1st of the month 7:52am Brisbane. Reports the Requests tab only, read-only. It ran on 1-3 Dec and Lincoln used that chat for the intake above; project work belongs in the Project chat, not there.
-- The monthly GitHub Actions "Monthly leaderboard refresh" does the full scan on the 1st (10am Brisbane). Next: 1 Dec.
+- The monthly GitHub Actions "Monthly leaderboard refresh" did the full scan on the 1st (10am Brisbane). PAUSED since 29 Dec 2026.
 
 ## Session 13 Nov 2026
 - 1 Nov refresh: 291/301 scored (274 last run), 8 inactive, 2 failed (686, iambrittmathews).

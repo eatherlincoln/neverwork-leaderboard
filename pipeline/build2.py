@@ -13,8 +13,8 @@ logo_line = open(logo_path, encoding='utf-8').read().strip()
 tpl = open(tpl_path, encoding='utf-8').read()
 app = open(app_path, encoding='utf-8').read()
 
-KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','posts','typLikes','typComments','hidden','fmt','top','tracked']
-LB = {'generatedAt': lb['generatedAt'], 'days': lb['days'], 'scanned': lb['scanned'], 'ok': lb['ok'],
+KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','posts','typLikes','typComments','hidden','fmt','top','tracked','reels','reelsPlays','scannedAt']
+LB = {'generatedAt': lb['generatedAt'], 'days': lb['days'], 'scanned': lb['scanned'], 'ok': lb['ok'], **({'views': lb['views']} if lb.get('views') else {}),
       'buckets': [{'discipline': b['discipline'], 'type': b['benchmarkType'], 'rows': [{k: r.get(k) for k in KEEP if r.get(k) is not None} for r in b['rows']]} for b in lb['buckets']]}
 
 # ── model block from the live page ──────────────────────────────
@@ -82,6 +82,8 @@ json.dump(LB, open(os.path.join(hist, month + '.json'), 'w', encoding='utf-8'), 
 older = sorted(f[:7] for f in os.listdir(hist) if f.endswith('.json') and f[:7] < month)
 PREV = json.load(open(os.path.join(hist, older[-1] + '.json'), encoding='utf-8')) if older else None
 cards = open(os.path.join(here, 'cards.js'), encoding='utf-8').read()
+insights = open(os.path.join(here, 'insights.js'), encoding='utf-8').read()   # before app.js: it needs these at first render
+report = open(os.path.join(here, 'report.js'), encoding='utf-8').read()
 # Page weight. The history file above keeps everything; the page only gets what it reads.
 #   - top-post thumbnail links (`th`) are only for cache_card_media.py and expire within days
 #   - last month is only used to work out last month's ranks (Climber card)
@@ -96,6 +98,6 @@ print('media:', len(MEDIA['logos']), 'logos,', len(MEDIA['thumbs']), 'thumbs · 
 out = (tpl.replace('/*__LB__*/', 'const LB = ' + json.dumps(PAGE_LB, separators=(',', ':')) + ';\nconst PREV_LB = ' + json.dumps(PAGE_PREV, separators=(',', ':')) + ';\nconst MEDIA = ' + json.dumps(MEDIA, separators=(',', ':')) + ';')
           .replace('/*__MODEL__*/', model)
           .replace('/*__LOGO__*/', logo_line)
-          .replace('/*__APP__*/', app + '\n' + cards))
+          .replace('/*__APP__*/', insights + '\n' + app + '\n' + cards + '\n' + report))
 open(out_path, 'w', encoding='utf-8').write(out)
 print('wrote', out_path, len(out))

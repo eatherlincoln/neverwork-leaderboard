@@ -1,6 +1,6 @@
 # How this site updates itself
 
-`.github/workflows/monthly-refresh.yml` runs at 10am Brisbane on the 1st of every month:
+`.github/workflows/monthly-refresh.yml` is built to run at 10am Brisbane on the 1st of every month. **Paused since 29 Dec 2026**, see the workflow file. Each run:
 
 1. Reads new accounts from the account-directory-taxonomy sheet (Master tab). If the sheet can't be read, it keeps last month's list.
 2. Rescans every account straight from Apify (full 90 days of posts, roughly $15-25). If fewer than 85% of last month's accounts come back, it stops and changes nothing.
@@ -14,6 +14,6 @@ To run it by hand, go to GitHub > Actions > Monthly leaderboard refresh > Run wo
 - Never tick "scan" with `only` empty. That is the full scan (about $15-25).
 
 Logos live in `brand-logos/<handle>.png|jpg`. A brand without one shows its Instagram avatar.
-Site code lives in `pipeline/` (`v2.html`, `app.js`, `cards.js`). The scoring model is cut out of `base-live.html` and patched by `build2.py`, so don't delete `base-live.html`.
+Site code lives in `pipeline/` (`v2.html`, `insights.js`, `app.js`, `cards.js`, `report.js`). The scoring model is cut out of `base-live.html` and patched by `build2.py`, so don't delete `base-live.html`.
 
 Not used by the live site: `classifier.js` and `baselines.js` (old IG-Analysis; `engine.js` still loads them during a scan, so leave them until the engine is trimmed).

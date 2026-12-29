@@ -13,7 +13,7 @@ on:
       scan:
         description: 'Rescan Instagram incl. deep scan of every post in the 90 days (roughly $15-25 of Apify). Untick to only rebuild the site and refresh card images.'
         type: boolean
-        default: true
+        default: false
       only:
         description: 'Test run: rescan ONLY these handles (comma-separated, e.g. berrics,salomon). Everyone else keeps last result. Leave empty for the full scan.'
         type: string
@@ -83,6 +83,16 @@ jobs:
               shutil.copy('/tmp/leaderboard.prev.json', 'pipeline/leaderboard.json')
               print("::error::Scan came back short. Kept last month's data and stopped."); sys.exit(1)
           EOF
+
+      # A scan that fails the coverage check is kept for 14 days, so a paid run is never thrown away.
+      - name: Keep a rejected scan
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rejected-scan
+          path: pipeline/*.rejected.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Cache report-card thumbnails and missing avatars
         run: python3 pipeline/cache_card_media.py pipeline/leaderboard.json "" .

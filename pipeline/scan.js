@@ -2,10 +2,10 @@
    scan.js — talks to Apify directly (no Vercel middleman, no 60s limit).
    Needs APIFY_TOKEN in the environment (GitHub Actions secret, or your shell).
 
-   scanProfiles(handles, days)       profile scraper: followers + latest ~12 posts per account.
-                                     Sets `truncated` when every post it saw is inside the window,
-                                     meaning the account may have posted more than we were shown.
-   deepScan(rows, days)              post scraper: EVERY post inside the window for those accounts.
+   scanProfiles(handles, days)       profile scraper: followers + latest ~12 posts per account. It returns NO Reel plays,
+                                     so its posts only decide who gets a deep scan.
+   deepScan(rows, days)              post scraper: EVERY post inside the window. Runs for every account, because it is
+                                     the only source of Reel plays.
    postsCheck(handles, days)         post scraper: why an account has no scorable posts
                                      (likes hidden / inactive / grid is other people's collabs).
    ========================================================================== */
@@ -64,6 +64,7 @@ function rowFrom(h, m, profile) {
     pic: (profile && profile.profilePicUrl) || '',
     avgLikes: +m.avgLikes.toFixed(1), avgComments: +m.avgComments.toFixed(1),
     avgReelViews: +(m.avgReelViews || 0).toFixed(0), posts: m.postCount,
+    reels: (m.byFmt && m.byFmt.reel && m.byFmt.reel.count) || 0, reelsPlays: m.reelsPlays || 0,   // coverage: Reels seen, and how many came with a play count
     perMonth: +m.perMonth.toFixed(1), convoIndex: +m.convoIndex.toFixed(3),
     reachIndex: m.reachIndex == null ? null : +m.reachIndex.toFixed(3),
     cadenceIndex: +m.cadenceIndex.toFixed(3), tier: m.tier, expER: +(m.expER || 0).toFixed(3),
@@ -107,7 +108,7 @@ async function deepScan(rows, days) {
     onlyPostsNewerThan: days + ' days', dataDetailLevel: 'detailedData' });
   const done = await waitRun(run.id, 1500);
   if (!done || done.status !== 'SUCCEEDED') throw new Error('deep scrape ' + (done ? done.status : 'timed out'));
-  const items = await dataset(done.defaultDatasetId, ['ownerUsername', 'timestamp', 'likesCount', 'commentsCount', 'videoViewCount',
+  const items = await dataset(done.defaultDatasetId, ['ownerUsername', 'timestamp', 'likesCount', 'commentsCount',
     'videoPlayCount', 'type', 'productType', 'displayUrl', 'url', 'shortCode', 'caption', 'isPinned', 'paidPartnership',
     'coauthorProducers', 'taggedUsers', 'mentions', 'inputUrl']);
   return handles.map(h => {
@@ -124,7 +125,7 @@ async function postsCheck(handles, days) {
   const run = await startActor('apify~instagram-post-scraper', { username: handles, resultsLimit: 12 });
   const done = await waitRun(run.id, 600);
   const items = done && done.defaultDatasetId ? await dataset(done.defaultDatasetId,
-    ['ownerUsername', 'timestamp', 'likesCount', 'commentsCount', 'videoViewCount', 'type', 'inputUrl']) : [];
+    ['ownerUsername', 'timestamp', 'likesCount', 'commentsCount', 'videoPlayCount', 'type', 'inputUrl']) : [];
   const cutoff = Date.now() - days * 864e5;
   return handles.map(h => {
     const own = items.filter(p => (p.ownerUsername || '').toLowerCase() === h && p.timestamp);
@@ -144,11 +145,11 @@ async function postsCheck(handles, days) {
       return { handle: h, ok: false, tracked: `Inactive. Last post ${last}` };
     }
     const hid = recent.filter(p => (p.likesCount || 0) < 0).length;
-    const vids = recent.filter(p => p.videoViewCount > 0);
+    const vids = recent.filter(p => p.videoPlayCount > 0);
     const span = Math.max(14, (Date.now() - Math.min(...recent.map(p => new Date(p.timestamp).getTime()))) / 864e5);
     const base = { handle: h, ok: false, own: recent.length,
       avgComments: +(recent.reduce((t, p) => t + (p.commentsCount || 0), 0) / recent.length).toFixed(1),
-      avgReelViews: vids.length ? Math.round(vids.reduce((t, p) => t + p.videoViewCount, 0) / vids.length) : 0,
+      avgReelViews: vids.length ? Math.round(vids.reduce((t, p) => t + p.videoPlayCount, 0) / vids.length) : 0,
       perMonth: +(recent.length / span * 30).toFixed(1) };
     if (hid / recent.length >= 0.5) return { ...base, tracked: 'Likes hidden, so engagement cannot be measured' };
     return { ...base, reason: 'post scraper found posts but profile scraper did not' };

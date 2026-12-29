@@ -3,7 +3,7 @@
 // Three true angles on one account, built in the browser from the month's data.
 // Nobody makes these by hand: every number below comes from LB (this month) and PREV_LB (last month).
 //   Engagement : multiple of the engagement expected for its size (falls back to rank)
-//   Climber    : places gained in its group since last month (only if it climbed)
+//   Climber    : places gained since last month on accounts ranked in both months (only if Heat didn't fall)
 //   Best post  : best post's likes as a multiple of its typical post
 // Status (Ahead / In the pack / Chasing) and rank sit on every card, so no card can oversell.
 const CARD_SANS = '"helvetica-neue-lt-pro","Helvetica Neue LT Pro","Helvetica Neue",Helvetica,Arial,sans-serif';
@@ -22,18 +22,7 @@ function cardFonts() {
 const loadImg = src => new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 const logoImg = () => new Promise(res => logoImage(res));
 
-// ── last month's ranks (for the Climber card) ──────────────────
-let PREV_RANK = null;
-function prevRanks() {
-  if (PREV_RANK) return PREV_RANK;
-  PREV_RANK = {};
-  if (typeof PREV_LB === 'undefined' || !PREV_LB) return PREV_RANK;
-  // same groups and same ranking steps as this month, or the places gained are wrong
-  Object.entries(rankGroups(buildGroups(PREV_LB.buckets))).forEach(([key, r]) => {
-    r.filter(b => !b.isMicro).forEach(b => { PREV_RANK[b.handle.slice(1)] = { rank: b.rank, ladder: key }; });
-  });
-  return PREV_RANK;
-}
+// Climber places come from climbed() in insights.js: gained on accounts ranked in both months, and only if Heat held up.
 const PREV_MONTH = () => (typeof PREV_LB !== 'undefined' && PREV_LB) ? new Date(PREV_LB.generatedAt).toLocaleDateString('en-AU', { month: 'long' }) : '';
 
 // ── facts for one account ─────────────────────────────────────
@@ -47,22 +36,23 @@ function badgesFor(b, card) {
   const reels = sc.filter(a => a.hasReels && a.reachSz != null);
   const conv = sc.filter(a => a.commentDepthRatio <= 0.15);
   const cand = [{ k: 'eng', r: rankIn(sc, vsSize, b), n: sc.length, label: 'Engagement for its size', x: vsSize(b), xl: 'engagement for its size' }];
-  if (b.hasReels && b.reachSz != null && reels.length >= 5) cand.push({ k: 'reach', r: rankIn(reels, a => a.reachSz, b), n: reels.length, label: 'Reel reach in ' + groupNoun(b), x: b.med.reachSz && b.reachSz != null ? b.reachSz / b.med.reachSz : 0, xl: 'median Reel reach for its size' });
-  if (b.commentDepthRatio <= 0.15 && conv.length >= 5) cand.push({ k: 'conv', r: rankIn(conv, a => a.commentDepthRatio, b), n: conv.length, label: 'Conversation in ' + groupNoun(b), x: b.commentDepthRatio / (medCtl(sc) || 1), xl: 'median conversation' });
+  if (b.hasReels && b.reachSz != null && reels.length >= 5) cand.push({ k: 'reach', r: rankIn(reels, a => a.reachSz, b), n: reels.length, label: 'Reel reach in ' + groupNoun(b), x: b.med.reachSz && b.reachSz != null ? b.reachSz / b.med.reachSz : 0, xl: 'the Reel reach for its size' });
+  if (b.commentDepthRatio <= 0.15 && conv.length >= 5) cand.push({ k: 'conv', r: rankIn(conv, convX, b), n: conv.length, label: 'Conversation in ' + groupNoun(b), x: convX(b), xl: 'the conversation for its size' });
   if (card && card.id === 'engagement' && card.title === 'Engagement') cand.shift();
   if (firm) cand.filter(c => c.r <= 3).sort((p, q) => p.r - q.r).forEach(c => out.push({ big: '#' + c.r, label: c.label, on: true }));
   cand.filter(c => !out.some(o => o.label === c.label) && c.x >= 1.2).sort((p, q) => q.x - p.x)
       .forEach(c => out.push({ big: ratioTxt(c.x), label: c.xl, on: true }));
-  if (out.length < 2 && b.top && b.top[0]) out.push({ big: fmtK(b.top[0].l), label: 'likes on its best post', on: false });
+  if (out.length < 2 && card && card.id === 'best-post') out.push({ big: fmtN(b.avgLikes), label: 'likes on its usual post', on: false });
+  else if (out.length < 2 && b.top && b.top[0]) out.push({ big: fmtK(b.top[0].l), label: 'likes on its best post', on: false });
   if (out.length < 2) out.push({ big: P(b.posts30d), label: 'posts a month', on: false });
   return out.slice(0, 2).map(o => ({ ...o, label: their(b, o.label) }));
 }
 function cardsFor(b) {
   const cards = [], x = vsSize(b), top = b.top && b.top[0];
   if (x >= 1.1) cards.push({ id: 'engagement', title: 'Engagement', hero: { num: ratioTxt(x).replace('×', ''), post: 'x' }, sub: 'the engagement of ' + kindNoun(b) + ' its size.' });
-  const pr = prevRanks()[b.hd];
-  if (pr && pr.ladder === b.ladder && pr.rank > b.rank)
-    cards.push({ id: 'climber', title: 'Climber', hero: { pre: 'up', num: String(pr.rank - b.rank) }, sub: (pr.rank - b.rank === 1 ? 'place' : 'places') + ' up the ' + groupNoun(b) + ' ranks since ' + PREV_MONTH() + '.' });
+  const up = climbed(b);
+  if (up > 0)
+    cards.push({ id: 'climber', title: 'Climber', hero: { pre: 'up', num: String(up) }, sub: (up === 1 ? 'place' : 'places') + ' up the ' + groupNoun(b) + ' ranks since ' + PREV_MONTH() + '.' });
   if (top && b.avgLikes > 0 && top.l / b.avgLikes >= 1.5)
     cards.push({ id: 'best-post', title: 'Best post', hero: { num: ratioTxt(top.l / b.avgLikes).replace('×', ''), post: 'x' }, sub: 'its usual likes, on its best post.', postLabel: 'THE ONE THAT WORKED' });
   // Nothing worth bragging about this month: a plain rank card, so the button still gives them something honest.
@@ -218,7 +208,7 @@ function renderCard(b, card, media) {
   }
   // footer
   x.fillStyle = DIM; x.font = '400 19px ' + CARD_SANS;
-  x.fillText('Ranked against ' + b.pn + ' ' + groupNoun(b) + ' on public posts, ' + LB.days + ' days to ' + dateLabel + '.', M, H - 84);
+  x.fillText('Ranked against ' + b.pn + ' ' + groupNoun(b) + ' on public posts, ' + LB.days + ' days to ' + dateLabel + '.' + (card.id === 'climber' ? ' Places count accounts ranked both months.' : ''), M, H - 84);
   x.fillStyle = CREAM; x.font = '700 19px ' + CARD_SANS; x.fillText('leaderboard.thisisneverwork.com', M, H - 54);
   return c;
 }

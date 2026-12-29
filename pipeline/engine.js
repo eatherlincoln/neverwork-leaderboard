@@ -153,7 +153,9 @@
     else if (t === 'sidecar' || pt.includes('carousel')) format = 'carousel';
     const rawLikes = (p.likesCount == null ? -1 : p.likesCount);
     const comments = p.commentsCount || 0;
-    const views = p.videoViewCount || p.videoPlayCount || 0;
+    // Plays only, for every account. Never fall back to videoViewCount: it counts something else and runs 2-17x lower,
+    // so a mix makes accounts incomparable. A missing figure stays 0 and is reported by the scan's coverage check.
+    const views = p.videoPlayCount || 0;
     // Instagram lets accounts hide like counts; the scraper then returns a
     // sentinel (null / -1 / a tiny constant). Detect so it can't wreck averages.
     const likesHidden = rawLikes < 0 || (rawLikes <= 5 && (comments > rawLikes * 2 || views > 1000));
@@ -298,6 +300,7 @@
       followers, following: profile.followsCount || 0, totalPosts: profile.postsCount || 0,
       verified: !!profile.verified, biography: profile.biography || '', profilePic: profile.profilePicUrl || '',
       windowDays, postCount: posts.length, erCount: erPosts.length,
+      reelsPlays: reelViews.length,   // Reels that came with a play count
       hiddenCount, earned, confidence, confRelSE: relSE,
       tier: tier.name, tierER: tier.er, tierCR: tier.cr, tierRV: tier.rv,
       expER: exp.er, benchBasis: exp.basis, benchN: exp.n,

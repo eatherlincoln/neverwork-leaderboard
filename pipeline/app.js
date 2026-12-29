@@ -108,7 +108,6 @@ const DISCS = DISC_ORDER.filter(d => TYPES.some(t => hasLadder(d, t)));
 // ── stats helpers ─────────────────────────────────────────────
 const scored = k => ALLRANKED[k].filter(b => !b.isMicro);
 const unranked = k => ALLRANKED[k].filter(b => b.isMicro);
-const medCtl = sc => median(sc.map(b => b.commentDepthRatio));
 function spearman(a, b) {
   const rk = v => { const o = v.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]); const r = Array(v.length); o.forEach((p,i)=>r[p[1]]=i); return r; };
   const ra = rk(a), rb = rk(b), n = a.length, ma = (n-1)/2;
@@ -124,10 +123,10 @@ function engMul(b) {
 }
 function ctlMul(b, sc) {
   if (b.commentDepthRatio > 0.15) return { c: 'eq', t: 'Giveaway-level' };
-  const m = medCtl(sc) || 1, x = b.commentDepthRatio / m;
-  if (x >= 1.15) return { c: 'up', t: '▲ ' + ratioTxt(x) + ' median' };
-  if (x <= 0.85) return { c: 'dn', t: '▼ ' + ratioTxt(x) + ' median' };
-  return { c: 'eq', t: '≈ median' };
+  const x = convX(b);   // judged for size, the same way the score does it
+  if (x >= 1.15) return { c: 'up', t: '▲ ' + ratioTxt(x) + ' for its size' };
+  if (x <= 0.85) return { c: 'dn', t: '▼ ' + ratioTxt(x) + ' for its size' };
+  return { c: 'eq', t: '≈ typical for size' };
 }
 const tierShort = b => b.tierName.replace(/-tier$/, '');
 
@@ -143,14 +142,14 @@ const saveShort = () => { try { localStorage.setItem('nw-short', JSON.stringify(
 let modalMode = '';
 const SIZES = [['any', 'Any size', 0, Infinity], ['s', 'Under 25K', 0, 25e3], ['m', '25K to 100K', 25e3, 1e5], ['l', '100K to 500K', 1e5, 5e5], ['xl', '500K and up', 5e5, Infinity]];
 const SORTS = [['heat', 'Heat'], ['eng', 'Engagement for its size'], ['fol', 'Followers'], ['act', 'Posts a month'], ['conv', 'Conversation']];
-const sortVal = { heat: b => b.heatScore, eng: b => vsSize(b), fol: b => b.followers, act: b => b.posts30d || 0, conv: b => b.commentDepthRatio > 0.15 ? 0 : b.commentDepthRatio };
+const sortVal = { heat: b => b.heatScore, eng: b => vsSize(b), fol: b => b.followers, act: b => b.posts30d || 0, conv: b => b.commentDepthRatio > 0.15 ? 0 : convX(b) };
 
 // ── rendering ─────────────────────────────────────────────────
 function render() {
   const k = key(), sc = scored(k), um = unranked(k), label = INDUSTRY_DATA[k].label;
   $('#typeSeg').innerHTML = TYPES.filter(t => DISCS.some(d => hasLadder(d, t))).map(t => `<button class="${st.type===t?'on':''}" data-type="${t}">${TYPE_TAB[t]}</button>`).join('');
   const onRank = st.view === 'rank';
-  $('#pillWin').textContent = `Rolling ${LB.days} days · ${(() => { const f2 = new Date(GEN); f2.setDate(f2.getDate() - LB.days); const q = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); return q(f2) + ' – ' + q(GEN) + ' ' + GEN.getFullYear(); })()}`;
+  $('#pillWin').textContent = `Data to ${dateLabel} · last ${LB.days} days`;
   $('#disc').innerHTML = DISCS.filter(d => hasLadder(d, st.type)).map(d => `<button data-disc="${d}" class="${onRank && st.disc===d?'on':''}">${esc(d)}</button>`).join('') + `<button data-how class="howtab ${onRank?'':'on'}">How the score works</button>`;
   document.body.classList.toggle('howview', !onRank);
   const from = new Date(GEN); from.setDate(from.getDate() - LB.days);
@@ -292,7 +291,7 @@ function renderHow() {
       <p>We take the typical post's likes plus comments and divide by followers. Then we compare it with what accounts of the same size normally get. Big accounts always get a lower rate, so a small account is held to a higher bar than a huge one.</p>
       <div class="ex"><span class="lb">Example</span>An account with 20K followers gets 2.4% engagement. Accounts that size typically get 1.2%. That is <b>2.0× for its size</b>, so this part scores the maximum.</div></div>
     <div class="mcard"><div class="top"><h3>Reach</h3><span class="wt">25%</span></div><div class="q">How many followers actually watch?</div>
-      <p>Average Reel views divided by followers, compared with what accounts of the same size normally get. Small accounts usually reach a bigger share of their followers than huge ones, so size is taken out. It shows if content travels past the people who already follow. Accounts with no Reels get a neutral 1.0 here, so they are not punished or rewarded.</p>
+      <p>Average Reel views divided by followers, compared with what accounts of the same size normally get. Small accounts usually reach a bigger share of their followers than huge ones, so size is taken out. It shows if content travels past the people who already follow. Views count every play, the same figure Instagram shows on a Reel. Accounts with no Reels, or where Instagram didn’t give us a view count, get a neutral 1.0 here, so they are not punished or rewarded.</p>
       <div class="ex"><span class="lb">Example</span>10K followers, Reels average 15K views. Reach is <b>1.5× followers</b>. Accounts that size typically get 0.6×, and the group's middle is 1.0× on that scale. That is <b>2.5× for its size</b>, so this part scores the maximum.</div></div>
     <div class="mcard"><div class="top"><h3>Community</h3><span class="wt">25%</span></div><div class="q">Do people talk, and does the account keep showing up?</div>
       <p>Comments per like, adjusted for size, then lifted or trimmed by how often the account posts (up to about 12 posts a month). Comments take more effort than a like, so they say more about a real audience. Accounts where comments are over 15% of likes are left unranked, because giveaways inflate that.</p>
@@ -306,7 +305,7 @@ function renderHow() {
   <p>This is <b>${esc(ex.name)}</b>, the top-ranked account in ${esc(exLabel)} that isn't giveaway-driven. Every number below comes from the live data, so it will change when the data does.</p>
   <table class="wt2"><thead><tr><th>Part</th><th class="n">vs group median</th><th class="n">Weight</th><th class="n">Points</th></tr></thead>
   <tbody>${W.map((r, i) => `<tr><td><b>${r[0]}</b></td><td class="n">${idxTxt(r[2])}</td><td class="n">${Math.round(r[1] * 100)}%</td><td class="n">${pts[i].toFixed(1)}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><td colspan="3">Heat</td><td class="n">${ex.heatScore}</td></tr></tfoot></table>
+  ${ex.heatRaw !== ex.heatScore ? `<tbody><tr><td colspan="3">Nudged towards 50, because this is based on ${ex.own} posts</td><td class="n">${(ex.heatScore - sum).toFixed(1)}</td></tr></tbody>` : ''}<tfoot><tr><td colspan="3">Heat</td><td class="n">${ex.heatScore}</td></tr></tfoot></table>
   <p class="hp">Points = index × weight × 50. Add them up and round. ${esc(ex.name)} has ${fmtK(ex.followers)} followers and a typical engagement of ${pct(ex.engDepthRate, 2)}, against ${pct(expectedER(ex), 2)} typical at that size.</p>
 
   <h2>Why the group median, and why a 2× cap</h2>
@@ -393,13 +392,13 @@ function lookCards(sc) {
   const over = pool.filter(b => b.followers <= medF && b.engIdx >= 1.2).sort((a, b) => b.engIdx - a.engIdx)[0];
   if (over) cards.push({ cls: 'a', tag: 'Punching above its size', b: over,
     text: `${pct(over.engDepthRate, 2)} engagement at ${fmtK(over.followers)} followers, ${ratioTxt(vsSize(over))} what is typical at that size.` });
-  const top3 = [...pool].sort((a, b) => b.followers - a.followers).slice(0, Math.max(3, Math.round(pool.length / 3)));
-  const quiet = top3.filter(b => b.heatScore < 50).sort((a, b) => b.followers - a.followers)[0];
-  if (quiet) cards.push({ cls: 'b', tag: 'Big but quiet', b: quiet,
-    text: `${fmtK(quiet.followers)} followers but Heat ${quiet.heatScore}. Engagement is ${pct(quiet.engDepthRate, 2)}, against ${pct(expectedER(quiet), 2)} typical at that size.` });
-  const talk = pool.filter(b => b.commentDepthRatio <= 0.15).sort((a, b) => b.commentDepthIdx - a.commentDepthIdx)[0];
+  // Who is gaining, not who is struggling: nobody shares a page that calls them out.
+  const up = pool.filter(b => b !== over).map(b => [b, change(b)]).filter(([, c]) => c.likes >= 10).sort((a, b) => b[1].likes - a[1].likes)[0];
+  if (up) cards.push({ cls: 'a', tag: 'On the up', b: up[0],
+    text: `A typical post earns ${fmtN(up[0].avgLikes)} likes, up ${up[1].likes.toFixed(0)}% from ${fmtN(up[1].wasLikes)} at the ${prevDate()} scan.` });
+  const talk = pool.filter(b => b.commentDepthRatio <= 0.15 && !cards.some(c => c.b === b)).sort((a, b) => b.commentDepthIdx - a.commentDepthIdx)[0];
   if (talk) cards.push({ cls: 'n', tag: 'Starts conversations', b: talk,
-    text: `${pct(talk.commentDepthRatio * 100)} of its likes turn into comments. Group median is ${pct(medCtl(sc) * 100)}.` });
+    text: `${pct(talk.commentDepthRatio * 100)} of its likes turn into comments. That’s ${ratioTxt(convX(talk))} the group, allowing for size.` });
   return cards;
 }
 function renderLook(sc) {
@@ -408,52 +407,7 @@ function renderLook(sc) {
     <div class="cards">${cs.map(c => `<button class="card" data-open="${c.b.hd}"><span class="tag ${c.cls}">${c.tag}</span><h3>${esc(c.b.name)}</h3><p>${c.text}</p></button>`).join('')}</div>` : '';
 }
 
-// advice: every line is computed from the numbers shown, nothing is generic filler
-function advice(b, sc) {
-  const out = [], lead = sc[0], rank = b.rank, above = rank > 1 ? sc[rank - 2] : null;
-  const comps = [{ k: 'eng', name: 'engagement for your size', v: b.engIdx }, { k: 'conv', name: 'conversation', v: b.commentDepthIdx }];
-  if (b.hasReels && b.med.reachSz) comps.push({ k: 'reach', name: 'Reel reach', v: b.reachIdx });
-  const weak = comps.reduce((a, c) => c.v < a.v ? c : a), strong = comps.reduce((a, c) => c.v > a.v ? c : a);
-  const mc = medCtl(sc);
-  if (weak.v < 0.85) {
-    if (weak.k === 'eng') out.push({ k: 'gap', t: `Engagement is the biggest gap. A typical post earns ${Math.round(b.avgLikes)} likes and ${Math.round(b.avgComments)} comments, ${pct(b.engDepthRate, 2)} of followers. Accounts your size typically earn ${pct(expectedER(b), 2)}${lead.hd !== b.hd ? `, and ${esc(lead.name)} earns ${pct(lead.engDepthRate, 2)}` : ''}. Open your best posts from the last ${LB.days} days, find what they share, and make more of that.` });
-    else if (weak.k === 'conv') out.push({ k: 'gap', t: `Few people talk back. ${pct(b.commentDepthRatio * 100)} of your likes turn into comments, against a ${pct(mc * 100)} group median. Close posts with one specific question and reply to comments in the first hour.` });
-    else out.push({ k: 'gap', t: `Your Reels reach ${pct(b.avgReelViews / b.followers * 100, 0)} of your followers per view, against ${pct(expectedM('reachRate', b) || b.med.reachRate, 0)} typical at your size. The first two seconds decide that, so open on the payoff.` });
-  } else if (b.heatScore >= 60) {
-    out.push({ k: 'win', t: `No weak spot. Strongest area is ${strong.name}${strong.v >= 1.95 ? ', well clear of the group' : ', at ' + ratioTxt(strong.v) + ' the group median'}.` });
-  } else {
-    out.push({ k: 'fact', t: `Nothing is far off the group median. Moving up means improving ${weak.name} first, your lowest of the three.` });
-  }
-  if (above) {
-    const cs = [{ n: 'engagement for size', a: above.engIdx, m: b.engIdx }, { n: 'conversation', a: above.commentDepthIdx, m: b.commentDepthIdx }];
-    if (above.hasReels && b.hasReels && above.med.reachSz) cs.push({ n: 'Reel reach', a: above.reachIdx, m: b.reachIdx });
-    const d = cs.reduce((x, c) => (c.a - c.m) > (x.a - x.m) ? c : x);
-    const need = (above.engDepthRate - b.engDepthRate) / 100 * b.followers;
-    out.push({ k: 'fact', t: `${esc(above.name)} (#${rank - 1}, Heat ${above.heatScore}) is the nearest target. They lead mainly on ${d.n}.${need > 0 && need < 1.5 * (b.avgLikes + b.avgComments) ? ` Matching their engagement means about ${Math.round(need)} more likes and comments per post.` : ''}` });
-  } else if (sc.length > 1) {
-    const nx = sc[1];
-    out.push({ k: 'fact', t: `You lead by ${b.heatScore - nx.heatScore} points. ${esc(nx.name)} is closest.` });
-  }
-  // format: only when the format data exists and the gap is real
-  const withF = sc.filter(x => x.fmt);
-  if (b.fmt && withF.length >= 12) {
-    const med = {}; ['reel','carousel','image'].forEach(f => { const v = withF.filter(x => x.fmt[f] && x.fmt[f].n >= 2 && x.fmt[f].er > 0).map(x => x.fmt[f].er); if (v.length >= 5) med[f] = median(v); });
-    const fs = Object.keys(med).sort((x, y) => med[y] - med[x]);
-    if (fs.length >= 2 && med[fs[0]] >= med[fs[fs.length-1]] * 1.25) {
-      const bestF = fs[0], worstF = fs[fs.length-1], tot = Object.values(b.fmt).reduce((s, v) => s + v.n, 0), mine = tot ? (b.fmt[bestF] ? b.fmt[bestF].n : 0) / tot : 0;
-      out.push({ k: 'fact', t: `In this group ${FMT_NAME[bestF].toLowerCase()}s earn the most per post (median ${pct(med[bestF], 2)} against ${pct(med[worstF], 2)} for ${FMT_NAME[worstF].toLowerCase()}s). ${Math.round(mine * 100)}% of your recent posts are ${FMT_NAME[bestF].toLowerCase()}s.` });
-    }
-  }
-  // cadence: reported only as the pattern the data shows for this group
-  if (sc.length >= 15) {
-    const rho = spearman(sc.map(x => x.posts30d), sc.map(x => x.engDepthRate));
-    if (rho <= -0.25) out.push({ k: 'fact', t: `In this group, accounts that post more earn less per post (correlation ${rho.toFixed(2)}). That is a pattern, not proof, but it says fix what each post earns before adding volume.` });
-    else if (rho >= 0.25) out.push({ k: 'fact', t: `In this group, accounts that post more tend to earn more per post (correlation +${rho.toFixed(2)}). A pattern, not proof.` });
-  }
-  const main = out.slice(0, 3);
-  if (b.own < EARLY_POSTS) main.push({ k: 'fact', t: `Early read: this is based on ${b.own} posts, so we nudge the score towards 50 until we have seen more. Raw score ${b.heatRaw}, shown ${b.heatScore}.` });
-  return main;
-}
+// advice() lives in insights.js
 const todoHtml = list => `<div class="todo">${list.map(x => `<div class="todo-i"><b class="${x.k}">${x.k === 'gap' ? 'Gap' : x.k === 'win' ? 'Strength' : 'Note'}</b><p>${x.t}</p></div>`).join('')}</div>`;
 
 function postsHtml(b, title) {
@@ -475,23 +429,22 @@ function renderYou(k, sc) {
     w.innerHTML = `<div class="you"><div class="you-top"><div><h2>${esc(me.name)}</h2><p class="sub">${esc(me.handle)}</p></div><div class="acts"><button class="btn o" data-act="noyou">Clear</button></div></div><div class="todo"><div class="todo-i"><b class="fact">Not ranked</b><p>${esc(me.microReason)}. ${me.tracked ? 'Tracked, but there is nothing fair to score yet.' : 'Keep posting and it joins the ranking at the next refresh.'}</p></div></div></div>`;
     return;
   }
-  const bd = band(me.heatScore), above = me.rank > 1 ? sc[me.rank - 2] : null, below = me.rank < sc.length ? sc[me.rank] : null;
+  const bd = band(me.heatScore);
   const em = engMul(me), cm = ctlMul(me, sc);
-  const rv = (lab, o) => !o ? '' : `<button class="rv" data-open="${o.hd}"><div class="k">${lab}</div><div class="n">${esc(o.name)}</div><div class="m">#${o.rank} · Heat ${o.heatScore} · ${pct(o.engDepthRate, 2)} engagement</div></button>`;
   w.innerHTML = `<div class="you">
     <div class="you-top">
       <div class="big ${bd}">${me.heatScore}</div>
       <div><div class="eyebrow">${st.type === 'creator' ? 'Your stats' : 'Your position'}</div><h2>${esc(me.name)} <span class="bandw ${bd}" style="margin-left:6px">${BAND[bd]}</span></h2>
         <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.</p></div>
-      <div class="acts"><button class="btn" data-card="${me.hd}">Download report card</button><button class="btn o" data-act="top3">Compare with the top 3</button><button class="btn o" data-act="noyou">Clear</button></div>
+      <div class="acts"><button class="btn" data-report="${me.hd}">One-page report</button><button class="btn o" data-card="${me.hd}">Social cards</button><button class="btn o" data-act="rivals">Compare with rivals</button><button class="btn o" data-act="noyou">Clear</button></div>
     </div>
     <div class="stats">
       <div class="stat"><div class="k">Engagement</div><div class="v">${pct(me.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
       <div class="stat"><div class="k">Conversation</div><div class="v">${pct(me.commentDepthRatio * 100)}</div><div class="d ${cm.c}">${cm.t}</div></div>
       <div class="stat"><div class="k">Followers</div><div class="v">${fmtK(me.followers)}</div><div class="d eq">${esc(tierShort(me))} tier · ~${P(me.posts30d)} posts a month</div></div>
     </div>
-    ${todoHtml(advice(me, sc))}
-    <div class="rivals">${rv('Next target above you', above)}${rv('Closest behind you', below)}</div>
+    ${todoHtml(advice(me))}
+    ${rivalsHtml(me)}
     ${postsHtml(me, 'Your best posts')}
   </div>`;
 }
@@ -558,20 +511,20 @@ function openDrawer(hd) {
       <div class="todo"><div class="todo-i"><b class="fact">Not ranked</b><p>${esc(b.microReason)}. ${b.tracked ? 'It is tracked here so the group is complete, but there is nothing fair to score.' : 'A score on this little data would swing on a single post, so it stays off the ladder.'}</p></div></div>${postsHtml(b)}`;
   } else {
     const sc = scored(b.ladder), bd = band(b.heatScore);
-    const em = engMul(b), cm = ctlMul(b, sc), above = b.rank > 1 ? sc[b.rank - 2] : null;
-    const bars = [['Engagement for size', b.engIdx * 50, b.tierAdjEngRate / (b.med.tierAdjEngRate || 1)], ['Reel reach', b.hasReels && b.med.reachSz ? b.reachIdx * 50 : null, b.reachSz != null && b.med.reachSz ? b.reachSz / b.med.reachSz : 0], ['Community', b.activityIdx * 50, (b.med.tierAdjCDR > 0 ? b.tierAdjCDR / b.med.tierAdjCDR : 1) * (0.6 + 0.4 * b.freqBoost)], ['Interaction quality', b.iqScore]];
+    const em = engMul(b), cm = ctlMul(b, sc);
+    const bars = [['Engagement for size', b.engIdx * 50, b.tierAdjEngRate / (b.med.tierAdjEngRate || 1)], ['Reel reach', b.hasReels && b.med.reachSz ? b.reachIdx * 50 : null, b.reachSz != null && b.med.reachSz ? b.reachSz / b.med.reachSz : 0], ['Conversation + posting', b.activityIdx * 50, (b.med.tierAdjCDR > 0 ? b.tierAdjCDR / b.med.tierAdjCDR : 1) * (0.6 + 0.4 * b.freqBoost)], ['Interaction quality', b.iqScore]];
     d.innerHTML = `<button class="dx" data-act="close" aria-label="Close">×</button>
       <div class="dh">${avHtml(b)}<div><h2>${esc(b.name)}</h2><p>${esc(b.handle)} · ${esc(tierShort(b))} tier · ${fmtK(b.followers)} followers</p></div></div>
       <div class="heat" style="gap:10px"><span class="pill ${bd}" style="font-size:24px">${b.heatScore}</span><span class="bandw ${bd}">${BAND[bd]}</span></div>
-      <p class="verdict">#${b.rank} of ${b.pn} in ${esc(b.ladderLabel)}. ${b.heatScore >= 60 ? 'Clear of most of the group.' : b.heatScore < 40 ? 'The group is outperforming this account.' : 'Level with the middle of the group.'}</p>
-      <div class="dact" style="margin:4px 0 18px"><button class="btn" data-card="${b.hd}">Download report card</button></div>
+      <p class="verdict">#${b.rank} of ${b.pn} in ${esc(b.ladderLabel)}. ${b.heatScore >= 60 ? 'Clear of most of the group.' : b.heatScore < 40 ? 'Below the middle of the group right now.' : 'Level with the middle of the group.'}</p>
+      <div class="dact" style="margin:4px 0 18px"><button class="btn" data-report="${b.hd}">One-page report</button><button class="btn o" data-card="${b.hd}">Social cards</button></div>
       <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
         <div class="stat"><div class="k">Engagement</div><div class="v" style="font-size:20px">${pct(b.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
         <div class="stat"><div class="k">Conversation</div><div class="v" style="font-size:20px">${pct(b.commentDepthRatio * 100)}</div><div class="d ${cm.c}">${cm.t}</div></div>
         <div class="stat"><div class="k">Posts a month</div><div class="v" style="font-size:20px">${P(b.posts30d)}</div><div class="d eq">estimate</div></div>
       </div>
       ${b.commentDepthRatio > 0.15 ? '<p class="note">Very high comment ratio. This often comes from giveaway or contest posts, so treat the conversation number with care.</p>' : ''}
-      <div class="dsec"><h3>What to do</h3>${todoHtml(advice(b, sc))}</div>
+      ${(L => L.length ? `<div class="dsec"><h3>What stands out</h3>${todoHtml(L)}</div>` : '')(advice(b))}
       ${postsHtml(b)}
       <div class="dsec bars"><h3>How the score is built</h3>${bars.map(([n, v, m]) => `<div class="br"><span>${n}${m >= 1.995 ? ` <small style="opacity:.6;white-space:nowrap">${m.toFixed(1)}× the group, capped</small>` : ''}</span><div class="tr"><i style="width:${v == null ? 0 : Math.max(0, Math.min(100, v))}%"></i></div><span class="nv">${v == null ? 'n/a' : Math.round(Math.min(100, v))}</span></div>`).join('')}
         <p class="note" style="margin-top:4px">Each bar is 0 to 100 against this group, judged for the account's size. 50 is the group median. 100 means double the median or more.</p></div>
@@ -697,7 +650,7 @@ function fitTags(b) {
   if (x >= 1.5) t.push(['up', 'Punches above its size']);
   if (b.hasReels && b.med.reachSz && b.reachIdx >= 1.5) t.push(['up', 'Strong Reel reach']);
   if (b.commentDepthRatio > 0.15) t.push(['wn', 'Check: giveaway-style comments']);
-  else if (b.commentDepthRatio >= (medCtl(scored(b.ladder)) || 1) * 1.3) t.push(['up', 'Strong conversation']);
+  else if (convX(b) >= 1.3) t.push(['up', 'Strong conversation']);
   if ((b.posts30d || 0) >= 8) t.push(['up', 'Posts often']);
   if (x <= 0.7) t.push(['wn', 'Engagement low for its size']);
   if (b.heatScore < 40 && !t.some(a => a[0] === 'up')) t.push(['wn', 'Chasing its group']);
@@ -776,6 +729,7 @@ document.addEventListener('click', e => {
   if (c('[data-how]')) return setView('how');
   if ((el = c('[data-cmp]'))) { e.stopPropagation(); return toggleCmp(el.dataset.cmp); }
   if ((el = c('[data-short]'))) { e.stopPropagation(); return toggleShort(el.dataset.short); }
+  if ((el = c('[data-report]'))) return openReport(el.dataset.report);
   if ((el = c('[data-card]'))) return downloadCard(el.dataset.card);
   if ((el = c('[data-setyou]'))) return setYou(el.dataset.setyou);
   if ((el = c('[data-pick]'))) { $('#results').hidden = true; $('#q').value = ''; return setYou(el.dataset.pick); }
@@ -798,7 +752,7 @@ document.addEventListener('click', e => {
     if (a === 'showintro') { introPinned = true; setIntroState('open'); renderIntro(); const i = $('#intro'); if (i.scrollIntoView) i.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (a === 'goyou') { const b = ALLBY[st.you]; st.type = b.btype; st.disc = b.discipline; return render(); }
     if (a === 'copyh') { try { navigator.clipboard.writeText(el.dataset.h); el.textContent = 'Copied'; } catch (x) {} return; }
-    if (a === 'top3') { const sc = scored(ALLBY[st.you].ladder), me = ALLBY[st.you]; cmp.length = 0; cmp.push(me.hd); sc.filter(b => b.hd !== me.hd).slice(0, 3).forEach(b => cmp.push(b.hd)); drawTray(); render(); return openCmp(); }
+    if (a === 'rivals') { const me = ALLBY[st.you]; cmp.length = 0; [me, ...rivalsFor(me)].slice(0, 5).forEach(b => cmp.push(b.hd)); drawTray(); render(); return openCmp(); }
   }
   if ((el = c('[data-open]'))) return openDrawer(el.dataset.open);
   if ((el = c('#typeSeg [data-type]'))) { st.view = 'rank'; st.type = el.dataset.type; if (!hasLadder(st.disc, st.type)) st.disc = DISCS.find(d => hasLadder(d, st.type)); st.band = 'all'; st.all = false; return render(); }

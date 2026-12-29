@@ -9,7 +9,7 @@
    Talks to Apify directly through ./scan.js. In GitHub Actions the token comes from
    the APIFY_TOKEN secret. Three passes:
      1. profile scraper: followers + latest ~12 posts for every account
-     2. deep scan: for anyone who posted more than that inside the window, pull EVERY post
+     2. deep scan: pull EVERY post inside the window for every account (the only source of Reel plays)
      3. post scraper: explains accounts with nothing scorable (hidden likes, inactive, collabs)
    Reads directory.js (curated Master), groups into type x discipline ladders, ranks by score.
    ========================================================================== */
@@ -24,6 +24,7 @@ function arg(name, dflt) {
 const DAYS = Math.min(365, Math.max(30, +arg('days', 90)));
 const OUT  = arg('out', path.join(__dirname, 'leaderboard.json'));
 const CHUNK = 40;   // handles per profile-scraper run
+const MAX_NO_PLAYS = 0.03;   // stop the build if more than 3% of accounts with Reels have no play counts
 const RETRY = process.argv.includes('--retry');
 const ONLY = arg('only', '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 
@@ -110,11 +111,11 @@ async function scan(handles, attempt = 1) {
     }));
   }
 
-  // Deep scan: the profile scraper only returns an account's latest ~12 posts. For anyone posting often that is
-  // just the last few weeks, so re-pull every post inside the window for those accounts.
-  const trunc = results.filter(r => r.ok && r.truncated);
+  // Deep scan: every account, not just busy ones. The profile scraper returns the latest ~12 posts and no Reel plays,
+  // so an account left on it shows 0 views and skips its Reach score (68 accounts in the Dec 2026 scan).
+  const trunc = results.filter(r => r.ok);
   if (trunc.length) {
-    console.log(`  deep scan: ${trunc.length} accounts posted more than the profile scraper returns, pulling the full ${DAYS} days…`);
+    console.log(`  deep scan: ${trunc.length} accounts, pulling the full ${DAYS} days…`);
     const DCH = 8, DPAR = 3, chunks = [];
     for (let i = 0; i < trunc.length; i += DCH) chunks.push(trunc.slice(i, i + DCH));
     let next = 0, swapped = 0;
@@ -122,7 +123,7 @@ async function scan(handles, attempt = 1) {
       while (next < chunks.length) {
         const ch = chunks[next++];
         let out = null;
-        for (let t = 1; t <= 2 && !out; t++) {
+        for (let t = 1; t <= 3 && !out; t++) {
           try { out = await SCAN.deepScan(ch, DAYS); }
           catch (e) { console.warn(`  deep scan attempt ${t} failed for ${ch.map(r => r.handle).join(', ')} (${e.message})`); }
         }
@@ -137,6 +138,17 @@ async function scan(handles, attempt = 1) {
       }
     }));
     console.log(`  deep scan replaced ${swapped} of ${trunc.length}.`);
+  }
+
+  // Coverage: an account with Reels must have play counts. One blank Reel is normal, a blank account is a hole in the data.
+  const withReels = results.filter(r => r.ok && r.reels > 0), noPlays = withReels.filter(r => !r.reelsPlays);
+  console.log(`  Reel plays: ${withReels.length - noPlays.length} of ${withReels.length} accounts with Reels have play counts.`);
+  if (noPlays.length) console.warn(`  no play counts: ${noPlays.map(r => r.handle).join(', ')}`);
+  const badShare = withReels.length ? noPlays.length / withReels.length : 0;
+  if (!RETRY && badShare > MAX_NO_PLAYS) {
+    fs.writeFileSync(OUT + '.rejected.json', JSON.stringify(results));      // keep the paid results for a look, never publish them
+    console.error(`\n${Math.round(badShare * 100)}% of accounts with Reels came back without play counts (limit ${MAX_NO_PLAYS * 100}%). Nothing published. Results saved to ${OUT}.rejected.json`);
+    process.exit(1);
   }
 
   // Second chance: profile scraper gave followers but no posts. Ask the post scraper why
@@ -187,7 +199,7 @@ async function scan(handles, attempt = 1) {
       followers: r.followers, er: r.er, score: r.score, grade: r.grade, conf: r.conf, own: r.own,
       pic: r.pic || '',
       deep: r.deep, seen: r.seen,   // deep = every post in the window was pulled; seen = posts the scraper returned. For coverage checks.
-      avgLikes: r.avgLikes, avgComments: r.avgComments, avgReelViews: r.avgReelViews, posts: r.posts,
+      avgLikes: r.avgLikes, avgComments: r.avgComments, avgReelViews: r.avgReelViews, posts: r.posts, reels: r.reels, reelsPlays: r.reelsPlays, scannedAt: new Date().toISOString().slice(0, 10),
       typLikes: r.typLikes, typComments: r.typComments, hidden: r.hidden, fmt: r.fmt, top: r.top,
       perMonth: r.perMonth, convoIndex: r.convoIndex, reachIndex: r.reachIndex, cadenceIndex: r.cadenceIndex,
       tier: r.tier, expER: r.expER
@@ -205,6 +217,7 @@ async function scan(handles, attempt = 1) {
   const out = {
     generatedAt: new Date().toISOString(),
     days: DAYS,
+    views: RETRY ? prev.views : 'plays',   // which Reel figure the whole board uses. Climber cards need the same one both months.
     scanned: RETRY ? entries.length : handles.length,
     ok: RETRY ? keptRows.filter(k => !k.row.tracked).length + ok.length : ok.length,
     buckets: Object.entries(buckets).map(([key, rows]) => {

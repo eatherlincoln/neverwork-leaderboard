@@ -217,6 +217,18 @@ footer{padding:28px 0 60px;font-size:12px;color:var(--muted)}
 .bars .tr i{display:block;height:100%;background:var(--green)}
 .bars .nv{font-weight:700;color:var(--text);text-align:right}
 .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.rvs{margin-top:22px}
+.rvs .ct{margin-top:8px}
+.rvs .ct th,.rvs .ct td{min-width:0;white-space:nowrap;vertical-align:middle;padding:9px 10px}
+.rvs .ct th,.rvs .ct th:first-child{font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--muted);font-weight:600}
+.rvs .ct td:first-child{font-size:13px;letter-spacing:0;text-transform:none;color:var(--text);font-weight:600}
+.rvs tr.me td{background:var(--green-soft)}
+.rvs .up{color:var(--green-ink);font-weight:600}.rvs .dn{color:var(--signal);font-weight:600}
+.lk{background:none;border:0;padding:0;font-weight:600;text-align:left}.lk:hover{text-decoration:underline}
+.rx{background:none;border:0;color:var(--muted);font-size:16px;line-height:1;padding:4px 6px}.rx:hover{color:var(--signal)}
+.rvadd{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rvadd select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:240px}
+.repimg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;margin-top:16px}
 
 .modal{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:32px 14px;background:rgba(0,0,0,.6);z-index:120}
 .modal.on{display:flex}
@@ -431,7 +443,7 @@ body.howview .intro{display:none}
   <button class="ghost" id="theme" aria-label="Switch between light and dark">Light</button>
 </div></header>
 <div class="titleband"><div class="wrap">
-  <div class="tb-l"><h1 class="tb-h">Brand Heat Leaderboard</h1><p class="tb-s">Category-relative performance scores · Rolling window</p></div>
+  <div class="tb-l"><h1 class="tb-h">Brand Heat Leaderboard</h1><p class="tb-s">Who’s hot on Instagram, adjusted for size</p></div>
   <div class="tb-r">
     <button class="ghost" id="shortBtn" hidden>Shortlist <span id="shortN">0</span></button>
     <span class="pillw" id="pillWin"></span>
@@ -441,7 +453,7 @@ body.howview .intro{display:none}
 <main class="wrap">
   <section class="intro" id="intro" aria-label="What Brand Heat is"></section>
   <section class="findcard" id="findcard">
-    <div class="fc-l"><h2 id="fcT">Get a report card</h2><p id="fcS">Search a brand, athlete or mag. Pick it, see where it ranks, download the card.</p></div>
+    <div class="fc-l"><h2 id="fcT">See how you stack up</h2><p id="fcS">Search a brand, athlete or mag. See it against its rivals, then download a one-page report.</p></div>
     <div class="find">
       <label class="sr" for="q">Search for a brand, athlete or media outlet</label>
       <input id="q" type="search" placeholder="Try Rip Curl, Stab or Caity Simmers" autocomplete="off">
@@ -465,7 +477,7 @@ body.howview .intro{display:none}
   </div>
   <div class="cfrow" id="cfilters" hidden></div>
   <div class="table">
-    <div class="thead"><div>#</div><div>Account</div><div>Heat</div><div title="Likes plus comments per post as a share of followers, compared with what is typical at that follower count">Engagement</div><div title="Share of likes that turn into comments, compared with the group median">Conversation</div><div></div></div>
+    <div class="thead"><div>#</div><div>Account</div><div>Heat</div><div title="Likes plus comments per post as a share of followers, compared with what is typical at that follower count">Engagement</div><div title="Share of likes that turn into comments, compared with the group and allowing for size">Conversation</div><div></div></div>
     <div id="rows"></div>
     <button class="more" id="more" hidden></button>
   </div>
