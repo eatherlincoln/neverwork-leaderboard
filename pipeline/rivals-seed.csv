@@ -1,0 +1,309 @@
+Account,Handle,Group,Rival 1,Rival 2,Rival 3,Rival 4,Rival 5,How it was picked
+World Surf League,wsl,Surf brands,Quiksilver,Billabong,Hurley,Roxy,Rip Curl,Closest by size
+Quiksilver,quiksilver,Surf brands,Billabong,Rip Curl,Volcom,Hurley,Roxy,Same market
+Billabong,billabong,Surf brands,Rip Curl,Quiksilver,Volcom,Hurley,Roxy,Same market
+Hurley,hurley,Surf brands,Billabong,Rip Curl,Quiksilver,Volcom,Roxy,Same market
+Roxy,roxy,Surf brands,Billabong,Rip Curl,Quiksilver,Volcom,Hurley,Same market
+Rip Curl,ripcurl,Surf brands,Billabong,Quiksilver,Volcom,Hurley,Roxy,Same market
+Stance,stanceofficial,Surf brands,Nixon,Skullcandy,Oakley Surf,Reef,,Same market
+Volcom,volcom,Surf brands,Billabong,Rip Curl,Quiksilver,Hurley,Roxy,Same market
+Skullcandy,skullcandy,Surf brands,Nixon,Stance,Oakley Surf,Reef,,Same market
+Reef,reef,Surf brands,Nixon,Skullcandy,Stance,Oakley Surf,,Same market
+RVCA,rvca,Surf brands,Billabong,Rip Curl,Quiksilver,Volcom,Hurley,Same market
+Nixon,nixon,Surf brands,Skullcandy,Stance,Oakley Surf,Reef,,Same market
+O'Neill,oneillusa,Surf brands,Billabong,Rip Curl,Quiksilver,Volcom,Hurley,Same market
+The Mad Hueys,themadhueys,Surf brands,Florence Marine,FORMER,Outerknown,Vissla,Rhythm,Same market
+FCS,fcs_surf,Surf brands,Futures,Creatures,Ocean & Earth,,,Same market
+Vissla,visslasurf,Surf brands,Florence Marine,FORMER,The Mad Hueys,Outerknown,Rhythm,Same market
+Outerknown,outerknown,Surf brands,Florence Marine,FORMER,The Mad Hueys,Vissla,Rhythm,Same market
+Salty Crew,salty_crew,Surf brands,Florence Marine,FORMER,The Mad Hueys,Outerknown,Vissla,Same market
+Patagonia Surf,patagonia_surf,Surf brands,Salty Crew,Outerknown,Vissla,Oakley Surf,Roark,Closest by size
+Oakley Surf,oakleysurfing,Surf brands,Nixon,Skullcandy,Stance,Reef,,Same market
+Roark,roark,Surf brands,Florence Marine,FORMER,The Mad Hueys,Outerknown,Vissla,Same market
+Da Kine,dakine_surf,Surf brands,,,,,,Not ranked yet
+Florence Marine,florence_marine_x,Surf brands,FORMER,The Mad Hueys,Outerknown,Vissla,Rhythm,Same market
+Rhythm,rhythm,Surf brands,Florence Marine,FORMER,The Mad Hueys,Outerknown,Vissla,Same market
+Slow Tide,slowtide,Surf brands,Rhythm,Florence Marine,Futures,FORMER,Roark,Closest by size
+Futures,futuresfins,Surf brands,FCS,Creatures,Ocean & Earth,,,Same market
+Dragon,dragonalliance,Surf brands,,,,,,Not ranked yet
+FORMER,former,Surf brands,Florence Marine,The Mad Hueys,Outerknown,Vissla,Rhythm,Same market
+Pilgrim Surf + Supply,pilgrimsurfsupply,Surf brands,,,,,,Not ranked yet
+Katin,katinusa,Surf brands,Florence Marine,FORMER,The Mad Hueys,Outerknown,Vissla,Same market
+Creatures,creaturesofleisure,Surf brands,FCS,Futures,Ocean & Earth,,,Same market
+TCSS,tcss,Surf brands,,,,,,Not ranked yet
+Pukas Surf Shop,pukassurfshop,Surf brands,,,,,,Not ranked yet
+Rivvia,rivvia.projects,Surf brands,Brothers Marshall,Ocean & Earth,Quiksilver ANZ,Creatures,STEKO,Closest by size
+Brothers Marshall,brothers_marshall,Surf brands,Ocean & Earth,Quiksilver ANZ,Rivvia,STEKO,VEIA Supplies,Closest by size
+Ocean & Earth,ocean_earth79,Surf brands,FCS,Futures,Creatures,,,Same market
+Quiksilver ANZ,quiksilver.anz,Surf brands,Ocean & Earth,Brothers Marshall,Rivvia,STEKO,VEIA Supplies,Closest by size
+Astro Deck,astrodeck,Surf brands,,,,,,Not ranked yet
+STEKO,steko22_,Surf brands,VEIA Supplies,Quiksilver ANZ,Ocean & Earth,Brothers Marshall,Rivvia,Closest by size
+VEIA Supplies,veiasupplies,Surf brands,STEKO,Quiksilver ANZ,Ocean & Earth,Brothers Marshall,Rivvia,Closest by size
+Channel Islands Surfboards,cisurfboards,Surfboard brands,JS Industries,DHD Surfboards,...lost,Firewire Surfboards,Pyzel Surfboards,Same market
+...lost,lostsurfboards,Surfboard brands,Channel Islands Surfboards,JS Industries,DHD Surfboards,Firewire Surfboards,Pyzel Surfboards,Same market
+Catch Surf,catchsurf,Surfboard brands,,,,,,Not ranked yet
+JS Industries,jsindustries99,Surfboard brands,Channel Islands Surfboards,DHD Surfboards,...lost,Firewire Surfboards,Pyzel Surfboards,Same market
+Slater Designs,slaterdesigns,Surfboard brands,Channel Islands Surfboards,JS Industries,DHD Surfboards,...lost,Firewire Surfboards,Same market
+Firewire Surfboards,firewiresurfboards,Surfboard brands,Channel Islands Surfboards,JS Industries,DHD Surfboards,...lost,Pyzel Surfboards,Same market
+Pyzel Surfboards,pyzelsurfboards,Surfboard brands,Channel Islands Surfboards,JS Industries,DHD Surfboards,...lost,Firewire Surfboards,Same market
+DHD Surfboards,dhdsurf,Surfboard brands,Channel Islands Surfboards,JS Industries,...lost,Firewire Surfboards,Pyzel Surfboards,Same market
+Album Surf,albumsurf,Surfboard brands,Mark Richards,Christenson Surfboards,Dead Kooks,Bing Surfboards,Hobie Surfboards,Same market
+Rusty Surfboards,rustysurfboards,Surfboard brands,,,,,,Not ranked yet
+HaydenShapes,haydenshapes,Surfboard brands,,,,,,Not ranked yet
+Mark Richards,markrichardssurfboards,Surfboard brands,Album Surf,Christenson Surfboards,Dead Kooks,Bing Surfboards,Hobie Surfboards,Same market
+McTavish,mctavishsurf,Surfboard brands,Album Surf,Mark Richards,Christenson Surfboards,Dead Kooks,Bing Surfboards,Same market
+Pukas Surfboards,pukassurf,Surfboard brands,Album Surf,Mark Richards,Christenson Surfboards,Dead Kooks,Bing Surfboards,Same market
+Chilli Surfboards,chilli_surfboards,Surfboard brands,Channel Islands Surfboards,JS Industries,DHD Surfboards,...lost,Firewire Surfboards,Same market
+Dead Kooks,deadkooks,Surfboard brands,Album Surf,Mark Richards,Christenson Surfboards,Bing Surfboards,Hobie Surfboards,Same market
+Christenson Surfboards,christensonsurfboards,Surfboard brands,Album Surf,Mark Richards,Dead Kooks,Bing Surfboards,Hobie Surfboards,Same market
+THOMAS,thomassurfboards,Surfboard brands,,,,,,Not ranked yet
+Bing Surfboards,bingsurfboards,Surfboard brands,Album Surf,Mark Richards,Christenson Surfboards,Dead Kooks,Hobie Surfboards,Same market
+DYLAN,dylanshapes,Surfboard brands,Tokoro Surfboards,Arakawa,AIPA,Chemistry Surfboards,,Same market
+Sharp Eye Surfboards AU,sharpeyesurfboards_au,Surfboard brands,Channel Islands Surfboards,JS Industries,DHD Surfboards,...lost,Firewire Surfboards,Same market
+Salt Gypsy,saltgypsy,Surfboard brands,Tokoro Surfboards,Chemistry Surfboards,Sharp Eye Surfboards AU,DYLAN,AIPA,Closest by size
+Tokoro Surfboards,tokorosurfboards,Surfboard brands,Arakawa,AIPA,Chemistry Surfboards,DYLAN,,Same market
+Chemistry Surfboards,chemistrysurfboards,Surfboard brands,Tokoro Surfboards,Arakawa,AIPA,DYLAN,,Same market
+AIPA,aipasurf,Surfboard brands,Tokoro Surfboards,Arakawa,Chemistry Surfboards,DYLAN,,Same market
+Cabianca,cabiancadesign,Surfboard brands,,,,,,Not ranked yet
+Arakawa,arakawasurfboards,Surfboard brands,Tokoro Surfboards,AIPA,Chemistry Surfboards,DYLAN,,Same market
+Timmy Patterson,tpattersonsurfboards,Surfboard brands,,,,,,Not ranked yet
+Hobie Surfboards,hobiesurfboards,Surfboard brands,Album Surf,Mark Richards,Christenson Surfboards,Dead Kooks,Bing Surfboards,Same market
+MF Softboards,mfsoftboards,Surfboard brands,,,,,,Not ranked yet
+Lovemachine,lovemachine_surfboards,Surfboard brands,Stretch,Hobie Surfboards,Jeff McCallum Surfboards,Arakawa,Simon Anderson,Closest by size
+Misfit Shapes,misfitshapes,Surfboard brands,,,,,,Not ranked yet
+Stretch,stretchboards,Surfboard brands,Jeff McCallum Surfboards,Lovemachine,Simon Anderson,Tolhurst,Hobie Surfboards,Closest by size
+Jeff McCallum Surfboards,mccallumsurfboards,Surfboard brands,Simon Anderson,Tolhurst,Stretch,Roberts Surfboards,Lovemachine,Closest by size
+Stacey Surfboards,stcy.co,Surfboard brands,,,,,,Not ranked yet
+Panda Surfboards,pandasurfboards,Surfboard brands,,,,,,Not ranked yet
+Gary McNeill Concepts,garymcneillconcepts,Surfboard brands,,,,,,Not ranked yet
+Simon Anderson,simonanderson_surfboards,Surfboard brands,Tolhurst,Jeff McCallum Surfboards,Stretch,Roberts Surfboards,Xanadu Surfboards,Closest by size
+Tolhurst,thunderboltsurfboards,Surfboard brands,Simon Anderson,Jeff McCallum Surfboards,Roberts Surfboards,Stretch,Xanadu Surfboards,Closest by size
+Roberts Surfboards,roberts_surfboards,Surfboard brands,Xanadu Surfboards,Tolhurst,Simon Anderson,Jeff McCallum Surfboards,SMTH,Closest by size
+Stewart Surfboards,stewart_surfboards,Surfboard brands,,,,,,Not ranked yet
+Vouch Surfboards,vouchsurf,Surfboard brands,,,,,,Not ranked yet
+Xanadu Surfboards,xanadu_surf,Surfboard brands,Roberts Surfboards,SMTH,Tolhurst,Simon Anderson,Jeff McCallum Surfboards,Closest by size
+Wave Riding Vehicles,wrv1967,Surfboard brands,,,,,,Not ranked yet
+Softech,softech_softboards,Surfboard brands,,,,,,Not ranked yet
+SMTH,smthshapes,Surfboard brands,Xanadu Surfboards,Roberts Surfboards,Tolhurst,Simon Anderson,Jeff McCallum Surfboards,Closest by size
+Infinity Surfboards,infinity_surf,Surfboard brands,,,,,,Not ranked yet
+Morning of the Earth,morning_of_the_earth,Surfboard brands,,,,,,Not ranked yet
+LSD,lsd_ooo,Surfboard brands,,,,,,Not ranked yet
+Pearson Arrow,pearsonarrow,Surfboard brands,DRAFT,Quiet Flight Surfboards,System 101,SMTH,Xanadu Surfboards,Closest by size
+ACSOD Surfboards,acsod,Surfboard brands,,,,,,Not ranked yet
+DRAFT,draftsurf,Surfboard brands,Quiet Flight Surfboards,System 101,Pearson Arrow,SMTH,Xanadu Surfboards,Closest by size
+Quiet Flight Surfboards,quietflightsurfboards,Surfboard brands,DRAFT,System 101,Pearson Arrow,SMTH,Xanadu Surfboards,Closest by size
+System 101,systm.101,Surfboard brands,Quiet Flight Surfboards,DRAFT,Pearson Arrow,SMTH,Xanadu Surfboards,Closest by size
+Aloha Surfboards,alohasurfboards,Surfboard brands,,,,,,Not ranked yet
+Wood Surfboards,woodsurfboardslennox,Surfboard brands,,,,,,Not ranked yet
+Surf Prescriptions,surfprescriptions,Surfboard brands,,,,,,Not ranked yet
+Bessell Surfboards,bessellsurfboards,Surfboard brands,,,,,,Not ranked yet
+Supreme,supremenewyork,Skate brands,Palace,KITH,Noah Clothing,Aimé Leon Dore,Fear Of God,Same market
+Nike SB,nikesb,Skate brands,Vans Skate,DC Skate,etnies,NB Numeric,,Same market
+Vans Skate,vansskate,Skate brands,Nike SB,DC Skate,etnies,NB Numeric,,Same market
+Street League,sls,Skate brands,Vans Skate,Palace,Nike SB,Santa Cruz,Primitive,Closest by size
+Palace,palaceskateboards,Skate brands,Supreme,KITH,Noah Clothing,Aimé Leon Dore,Fear Of God,Same market
+Santa Cruz,santacruzskateboards,Skate brands,Primitive,GIRL,REAL,DeathWish,Zero,Same market
+Primitive,primitiveskate,Skate brands,Santa Cruz,GIRL,REAL,DeathWish,Zero,Same market
+HUF,hufworldwide,Skate brands,Supreme,Palace,KITH,Noah Clothing,Aimé Leon Dore,Same market
+Spitfire Wheels,spitfirewheels,Skate brands,Bones Wheels,Thunder Trucks,REAL,Krooked,,Same market
+GIRL,girlskateboards,Skate brands,Santa Cruz,Primitive,REAL,DeathWish,Zero,Same market
+etnies,etnies,Skate brands,Nike SB,Vans Skate,DC Skate,NB Numeric,,Same market
+Volcom Skate,volcomskate,Skate brands,Bones Wheels,DeathWish,REAL,DC Skate,Toy Machine,Closest by size
+Bones Wheels,boneswheels,Skate brands,Spitfire Wheels,Thunder Trucks,REAL,Krooked,,Same market
+Cons,converse_cons,Skate brands,Nike SB,Vans Skate,DC Skate,etnies,NB Numeric,Same market
+DeathWish,deathwishskateboards,Skate brands,Santa Cruz,Primitive,GIRL,REAL,Zero,Same market
+REAL,realskateboards,Skate brands,Santa Cruz,Primitive,GIRL,DeathWish,Zero,Same market
+DC Skate,dc_skateboarding,Skate brands,Nike SB,Vans Skate,etnies,NB Numeric,,Same market
+Toy Machine,toymachine,Skate brands,Santa Cruz,Primitive,GIRL,REAL,DeathWish,Same market
+Thunder Trucks,thundertrucks,Skate brands,Spitfire Wheels,Bones Wheels,REAL,Krooked,,Same market
+Zero,zeroskateboards,Skate brands,Santa Cruz,Primitive,GIRL,REAL,DeathWish,Same market
+NB Numeric,nbnumeric,Skate brands,Nike SB,Vans Skate,DC Skate,etnies,,Same market
+Krooked,krooked,Skate brands,Santa Cruz,Primitive,GIRL,REAL,DeathWish,Same market
+Burton,burton,Snow brands,Jones,CAPiTA,Lib Tech,Ride,Salomon Snowboards,Same market
+Helly Hansen,hellyhansen,Snow brands,Marmot,Rab,Peak Performance,Haglöfs,Klättermusen,Same market
+Marmot,marmot,Snow brands,Helly Hansen,Rab,Peak Performance,Haglöfs,Klättermusen,Same market
+Volcom Snow,volcomsnow,Snow brands,,,,,,Not ranked yet
+Vans Snow,vanssnow,Snow brands,Union,ThirtyTwo,Anon,Deeluxe,,Same market
+Jones,jonessnowboards,Snow brands,Burton,CAPiTA,Lib Tech,Ride,Salomon Snowboards,Same market
+Rab,rab.equipment,Snow brands,Helly Hansen,Marmot,Peak Performance,Haglöfs,Klättermusen,Same market
+Union,unionbindingco,Snow brands,ThirtyTwo,Vans Snow,Anon,Deeluxe,,Same market
+CAPiTA,capitasupercorp,Snow brands,Burton,Jones,Lib Tech,Ride,Salomon Snowboards,Same market
+Lib Tech,libtechnologies,Snow brands,Burton,Jones,CAPiTA,Ride,Salomon Snowboards,Same market
+ThirtyTwo,thirtytwo,Snow brands,Union,Vans Snow,Anon,Deeluxe,,Same market
+Ride,ridesnowboards,Snow brands,Burton,Jones,CAPiTA,Lib Tech,Salomon Snowboards,Same market
+Salomon Snowboards,salomonsnowboards,Snow brands,Burton,Jones,CAPiTA,Lib Tech,Ride,Same market
+Bataleon,bataleonsnowboards,Snow brands,Burton,Jones,CAPiTA,Lib Tech,Ride,Same market
+Rome Snowboards,romesnowboards,Snow brands,Burton,Jones,CAPiTA,Lib Tech,Ride,Same market
+Whitespace,whitespace_____,Snow brands,Rome Snowboards,Bataleon,Anon,YES,Salomon Snowboards,Closest by size
+Nidecker,nideckersnowboards,Snow brands,,,,,,Not ranked yet
+Anon,anonoptics,Snow brands,Union,ThirtyTwo,Vans Snow,Deeluxe,,Same market
+YES,yes_snowboards,Snow brands,Anon,Whitespace,Rome Snowboards,Bataleon,Yuki Threads,Closest by size
+Yuki Threads,yukithreads,Snow brands,Deeluxe,YES,Anon,Whitespace,Rome Snowboards,Closest by size
+Deeluxe,deeluxeboots,Snow brands,Union,ThirtyTwo,Vans Snow,Anon,,Same market
+Forum,forum_snow,Snow brands,,,,,,Not ranked yet
+REI Co-op,rei,Outdoor brands,Salomon,Mammut,Columbia,Mountain Hardwear,Osprey,Closest by size
+Arc’teryx,arcteryx,Outdoor brands,The North Face,Patagonia,Columbia,Mammut,Mountain Hardwear,Same market
+Salomon,salomon,Outdoor brands,HOKA,On,Altra,La Sportiva,,Same market
+Mammut,mammut,Outdoor brands,The North Face,Patagonia,Columbia,Mountain Hardwear,Outdoor Research,Same market
+Columbia,columbia1938,Outdoor brands,The North Face,Patagonia,Mammut,Mountain Hardwear,Outdoor Research,Same market
+Mountain Hardwear,mountainhardwear,Outdoor brands,The North Face,Patagonia,Columbia,Mammut,Outdoor Research,Same market
+Osprey,ospreypacks,Outdoor brands,Gregory,Black Diamond,NEMO Equipment,Mammut,,Same market
+Cotopaxi,cotopaxi,Outdoor brands,,,,,,Not ranked yet
+Merrell,merrell,Outdoor brands,ROA,Salomon,HOKA,Altra,,Same market
+Outdoor Research,outdoorresearch,Outdoor brands,The North Face,Patagonia,Columbia,Mammut,Mountain Hardwear,Same market
+Peak Performance,peakperformance,Outdoor brands,Helly Hansen,Marmot,Rab,Haglöfs,Klättermusen,Same market
+ROA,roahiking,Outdoor brands,Merrell,Salomon,HOKA,Altra,,Same market
+KÜHL,kuhl,Outdoor brands,ROA,Sansan Gear,Nanga,Nanamica,Peak Performance,Closest by size
+Hiking Patrol,hikingpatrol,Outdoor brands,,,,,,Not ranked yet
+Sansan Gear,sansan_gear,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+Nanga,nanga_official,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,And Wander,Same market
+Nanamica,nanamica,Outdoor brands,Goldwin,Snow Peak,Montbell,Nanga,And Wander,Same market
+Montbell,montbell_official,Outdoor brands,Nanamica,Goldwin,Snow Peak,Nanga,And Wander,Same market
+Smartwool,smartwool,Outdoor brands,Icebreaker,Stance,Houdini Sportswear,,,Same market
+NEMO Equipment,nemoequipment,Outdoor brands,Osprey,Gregory,Black Diamond,Mammut,,Same market
+Gregory,gregorypacks,Outdoor brands,Osprey,Black Diamond,NEMO Equipment,Mammut,,Same market
+Haglöfs,haglofs,Outdoor brands,Helly Hansen,Marmot,Rab,Peak Performance,Klättermusen,Same market
+Icebreaker,icebreakernz,Outdoor brands,Smartwool,Stance,Houdini Sportswear,,,Same market
+Goldwin,goldwin_global,Outdoor brands,Nanamica,Snow Peak,Montbell,Nanga,And Wander,Same market
+Klättermusen,klattermusen,Outdoor brands,Helly Hansen,Marmot,Rab,Peak Performance,Haglöfs,Same market
+CAYL,cayl_official,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+18 East,18eastofficial,Outdoor brands,,,,,,Not ranked yet
+Houdini Sportswear,houdinisportswear,Outdoor brands,Smartwool,Icebreaker,Stance,,,Same market
+F/CE.,fce_tools,Outdoor brands,,,,,,Not ranked yet
+CMF Outdoor Garment,cmfoutdoorgarment_official,Outdoor brands,Houdini Sportswear,CAYL,William Ellery,Klättermusen,Meanswhile,Closest by size
+William Ellery,william_ellery,Outdoor brands,Meanswhile,PaaGo WORKS,CMF Outdoor Garment,Mountain Research,Manresa,Closest by size
+Meanswhile,meanswhile,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+PaaGo WORKS,paagoworks.official,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+Mountain Research,mountain_research,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+Manresa,manresamfg,Outdoor brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+Ostrya,ostryaequipment,Outdoor brands,,,,,,Not ranked yet
+Earth\Studies,earthstudiesproject,Outdoor brands,Big Rock Candy Mountaineering,Manresa,Mountain Research,PaaGo WORKS,Meanswhile,Closest by size
+Big Rock Candy Mountaineering,bigrockcandymountaineering,Outdoor brands,Earth\Studies,Manresa,Mountain Research,PaaGo WORKS,Meanswhile,Closest by size
+Nike,nike,Multi-Sport brands,adidas Originals,Converse,Levi's,Oakley,,Same market
+Jordan Brand,jumpman23,Multi-Sport brands,,,,,,Not ranked yet
+Converse,converse,Multi-Sport brands,Nike,adidas Originals,Levi's,Oakley,,Same market
+The North Face,thenorthface,Multi-Sport brands,Patagonia,Columbia,Mammut,Mountain Hardwear,Outdoor Research,Same market
+Patagonia,patagonia,Multi-Sport brands,The North Face,Columbia,Mammut,Mountain Hardwear,Outdoor Research,Same market
+On,on,Multi-Sport brands,HOKA,Salomon,Altra,La Sportiva,,Same market
+Oakley,oakley,Multi-Sport brands,Nike,adidas Originals,Converse,Levi's,,Same market
+HOKA,hoka,Multi-Sport brands,On,Salomon,Altra,La Sportiva,,Same market
+La Sportiva,lasportivagram,Multi-Sport brands,HOKA,On,Salomon,Altra,,Same market
+Altra,altrarunning,Multi-Sport brands,HOKA,On,Salomon,La Sportiva,,Same market
+YETI,yeti,Adventure brands,Black Diamond,Fjällräven,Snow Peak,And Wander,,Closest by size
+Black Diamond,blackdiamond,Adventure brands,Osprey,Gregory,NEMO Equipment,Mammut,,Same market
+Fjällräven,fjallravenofficial,Adventure brands,Black Diamond,Snow Peak,YETI,And Wander,,Closest by size
+Snow Peak,snowpeak_official,Adventure brands,Nanamica,Goldwin,Montbell,Nanga,And Wander,Same market
+And Wander,andwander_official,Adventure brands,Nanamica,Goldwin,Snow Peak,Montbell,Nanga,Same market
+adidas Originals,adidasoriginals,Lifestyle & Streetwear brands,Nike,Converse,Levi's,Oakley,,Same market
+Levi's,levis,Lifestyle & Streetwear brands,Nike,adidas Originals,Converse,Oakley,,Same market
+KITH,kith,Lifestyle & Streetwear brands,Supreme,Palace,Noah Clothing,Aimé Leon Dore,Fear Of God,Same market
+New Era,neweracap,Lifestyle & Streetwear brands,Fear Of God,Aimé Leon Dore,KITH,Sonos,Noah Clothing,Closest by size
+Fear Of God,fearofgod,Lifestyle & Streetwear brands,Supreme,Palace,KITH,Noah Clothing,Aimé Leon Dore,Same market
+Aimé Leon Dore,aimeleondore,Lifestyle & Streetwear brands,Supreme,Palace,KITH,Noah Clothing,Fear Of God,Same market
+Ethika,ethika,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+The Hundreds,thehundreds,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+Sonos,sonos,Lifestyle & Streetwear brands,Noah Clothing,Bellroy,Brixton,John Elliott,Assembly Label,Closest by size
+Noah Clothing,noahny,Lifestyle & Streetwear brands,Supreme,Palace,KITH,Aimé Leon Dore,Fear Of God,Same market
+Bellroy,bellroy,Lifestyle & Streetwear brands,Noah Clothing,Brixton,Sonos,John Elliott,Assembly Label,Closest by size
+I Love Ugly,iloveugly,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+Brixton,brixton,Lifestyle & Streetwear brands,Saturdays NYC,John Elliott,Assembly Label,Epokhe,,Same market
+John Elliott,johnelliottco,Lifestyle & Streetwear brands,Brixton,Saturdays NYC,Assembly Label,Epokhe,,Same market
+Assembly Label,assemblylabel,Lifestyle & Streetwear brands,Brixton,Saturdays NYC,John Elliott,Epokhe,,Same market
+Stampd,stampd,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+Saturdays NYC,saturdaysnyc,Lifestyle & Streetwear brands,Brixton,John Elliott,Assembly Label,Epokhe,,Same market
+Thrills,thrillsco,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+Epokhe,epokhe,Lifestyle & Streetwear brands,Brixton,Saturdays NYC,John Elliott,Assembly Label,,Same market
+Wrangler,wrangleraustralia,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+Worship Supplies,worship.supplies,Lifestyle & Streetwear brands,,,,,,Not ranked yet
+Sidetracked Magazine,sidetrackedmag,Adventure media,We Are Explorers,,,,,Closest by size
+We Are Explorers,we_are_explorers,Adventure media,Sidetracked Magazine,,,,,Closest by size
+Adventure Journal,adventurejournal,Adventure media,,,,,,Not ranked yet
+Complex,complex,Lifestyle & Streetwear media,Hypebeast,Highsnobiety,GQ,Sneaker News,Hidden NY,Same market
+Hypebeast,hypebeast,Lifestyle & Streetwear media,Complex,Highsnobiety,GQ,Sneaker News,Hidden NY,Same market
+Sneaker News,sneakernews,Lifestyle & Streetwear media,Complex,Hypebeast,Highsnobiety,GQ,Hidden NY,Same market
+GQ,gq,Lifestyle & Streetwear media,Complex,Hypebeast,Highsnobiety,Sneaker News,Hidden NY,Same market
+Highsnobiety,highsnobiety,Lifestyle & Streetwear media,Complex,Hypebeast,GQ,Sneaker News,Hidden NY,Same market
+Hidden NY,hidden.ny,Lifestyle & Streetwear media,Complex,Hypebeast,Highsnobiety,GQ,Sneaker News,Same market
+Golf Digest,golfdigest,Lifestyle & Streetwear media,Skratch,Golf.com,No Laying Up,Fried Egg Golf,The Golfer's Journal,Same market
+Sneaker Freaker,sneakerfreakermag,Lifestyle & Streetwear media,,,,,,Not ranked yet
+The Cool Hunter,thecoolhunter_,Lifestyle & Streetwear media,Skratch,Golf.com,Golf Digest,Sabukaru,Hidden NY,Closest by size
+Skratch,skratch,Lifestyle & Streetwear media,Golf Digest,Golf.com,No Laying Up,Fried Egg Golf,The Golfer's Journal,Same market
+Golf.com,golf_com,Lifestyle & Streetwear media,Golf Digest,Skratch,No Laying Up,Fried Egg Golf,The Golfer's Journal,Same market
+The Drop Date,thedropdate,Lifestyle & Streetwear media,,,,,,Not ranked yet
+032c,032c,Lifestyle & Streetwear media,,,,,,Not ranked yet
+Sabukaru,sabukaru.online,Lifestyle & Streetwear media,No Laying Up,Monster Children,Random Golf Club,Hypegolf,Magazine B,Closest by size
+Cool Hunting,coolhunting,Lifestyle & Streetwear media,,,,,,Not ranked yet
+No Laying Up,nolayingup,Lifestyle & Streetwear media,Golf Digest,Skratch,Golf.com,Fried Egg Golf,The Golfer's Journal,Same market
+Monster Children,monsterchildren,Lifestyle & Streetwear media,Random Golf Club,Hypegolf,No Laying Up,Magazine B,The Golfer's Journal,Closest by size
+Random Golf Club,randomgolfclub,Lifestyle & Streetwear media,Golf Digest,Skratch,Golf.com,No Laying Up,Fried Egg Golf,Same market
+Hypegolf,hypegolf,Lifestyle & Streetwear media,Random Golf Club,Magazine B,Monster Children,The Golfer's Journal,No Laying Up,Closest by size
+Magazine B,magazine.b,Lifestyle & Streetwear media,The Golfer's Journal,Hypegolf,Random Golf Club,Fried Egg Golf,Monster Children,Closest by size
+The Golfer's Journal,golfersjournal,Lifestyle & Streetwear media,Golf Digest,Skratch,Golf.com,No Laying Up,Fried Egg Golf,Same market
+Fried Egg Golf,fried_egg_golf,Lifestyle & Streetwear media,Golf Digest,Skratch,Golf.com,No Laying Up,The Golfer's Journal,Same market
+Carryology,carryology,Lifestyle & Streetwear media,Fried Egg Golf,The Golfer's Journal,Magazine B,Hypegolf,Random Golf Club,Closest by size
+Huck Magazine,huckmagazine,Lifestyle & Streetwear media,,,,,,Not ranked yet
+Red Bull,redbull,Multi-Sport media,X Games,Shop Eat Surf Outdoor,,,,Closest by size
+X Games,xgames,Multi-Sport media,Red Bull,Shop Eat Surf Outdoor,,,,Closest by size
+Shop Eat Surf Outdoor,shopeatsurf,Multi-Sport media,X Games,Red Bull,,,,Closest by size
+SGB Media,sgbmedia,Multi-Sport media,,,,,,Not ranked yet
+Pinkbike,pinkbike,Other sports media,Vital MTB,The Radavist,Bikepacking.com,Escape Collective,Freehub Magazine,Same market
+Vital MTB,vitalmtb,Other sports media,Pinkbike,The Radavist,Bikepacking.com,Escape Collective,Freehub Magazine,Same market
+Our BMX,bmx,Other sports media,Vital MTB,Bikepacking.com,DIG BMX,The Radavist,We Bodyboard,Closest by size
+Bikepacking.com,bikepackingcom,Other sports media,Pinkbike,Vital MTB,The Radavist,Escape Collective,Freehub Magazine,Same market
+DIG BMX,digbmx,Other sports media,Bikepacking.com,Our BMX,The Radavist,Vital MTB,We Bodyboard,Closest by size
+The Radavist,theradavist,Other sports media,Pinkbike,Vital MTB,Bikepacking.com,Escape Collective,Freehub Magazine,Same market
+We Bodyboard,we.bodyboard,Other sports media,The Radavist,DIG BMX,Bikepacking.com,Escape Collective,Our BMX,Closest by size
+Riptide Magazine,riptidemag,Other sports media,,,,,,Not ranked yet
+Escape Collective,escapecollective,Other sports media,Pinkbike,Vital MTB,The Radavist,Bikepacking.com,Freehub Magazine,Same market
+Freehub Magazine,freehubmag,Other sports media,Pinkbike,Vital MTB,The Radavist,Bikepacking.com,Escape Collective,Same market
+Movement Magazine,movement.magazine,Other sports media,,,,,,Not ranked yet
+Outside,outsidemagazine,Outdoor media,Field Mag,Trail Runner Magazine,iRunFar,Believe in the Run,Freetrail,Same market
+Trail Runner Magazine,trailrunnermag,Outdoor media,Outside,Field Mag,iRunFar,Believe in the Run,Freetrail,Same market
+Believe in the Run,believeintherun,Outdoor media,Outside,Field Mag,Trail Runner Magazine,iRunFar,Freetrail,Same market
+Field Mag,fieldmag,Outdoor media,Outside,Trail Runner Magazine,iRunFar,Believe in the Run,Freetrail,Same market
+GearJunkie,thegearjunkie,Outdoor media,,,,,,Not ranked yet
+Freetrail,runfreetrail,Outdoor media,Outside,Field Mag,Trail Runner Magazine,iRunFar,Believe in the Run,Same market
+iRunFar,irunfar,Outdoor media,Outside,Field Mag,Trail Runner Magazine,Believe in the Run,Freetrail,Same market
+Ciele's Tempo Journal,tempojournal,Outdoor media,Like the Wind Magazine,iRunFar,Freetrail,Field Mag,Believe in the Run,Closest by size
+Like the Wind Magazine,likethewindmag,Outdoor media,Ciele's Tempo Journal,iRunFar,Freetrail,Trail Run Magazine,Field Mag,Closest by size
+Trail Run Magazine,trailrunmag,Outdoor media,Like the Wind Magazine,Ciele's Tempo Journal,iRunFar,Freetrail,Field Mag,Closest by size
+Thrasher,thrashermag,Skate media,Berrics,Transworld Skate,Jenkem Magazine,Quartersnacks,Free Skate Magazine,Same market
+Berrics,berrics,Skate media,Thrasher,Transworld Skate,Jenkem Magazine,Quartersnacks,Free Skate Magazine,Same market
+Red Bull Skate,redbullskate,Skate media,Transworld Skate,Berrics,Thrasher,Free Skate Magazine,Jenkem Magazine,Closest by size
+Transworld Skate,transworldskate,Skate media,Thrasher,Berrics,Jenkem Magazine,Quartersnacks,Free Skate Magazine,Same market
+Free Skate Magazine,freeskatemag,Skate media,Thrasher,Berrics,Transworld Skate,Jenkem Magazine,Quartersnacks,Same market
+Jenkem Magazine,jenkemmag,Skate media,Thrasher,Berrics,Transworld Skate,Quartersnacks,Free Skate Magazine,Same market
+Quartersnacks,quartersnacks,Skate media,Thrasher,Berrics,Transworld Skate,Jenkem Magazine,Free Skate Magazine,Same market
+The Nine Club,thenineclub,Skate media,Thrasher,Berrics,Transworld Skate,Jenkem Magazine,Quartersnacks,Same market
+Pocket Skate Mag,pocketskatemag,Skate media,The Nine Club,Quartersnacks,Jenkem Magazine,Vague Skate Mag,Free Skate Magazine,Closest by size
+Vague Skate Mag,vagueskatemag,Skate media,Slam Skateboarding,Pocket Skate Mag,The Nine Club,Quartersnacks,Jenkem Magazine,Closest by size
+Slam Skateboarding,slamskateboarding,Skate media,Vague Skate Mag,Pocket Skate Mag,The Nine Club,Quartersnacks,Jenkem Magazine,Closest by size
+Red Bull Snow,redbullsnow,Snow media,Snowboarder Mag,Teton Gravity,Snowboard Mag,Slush Magazine,Method Mag,Closest by size
+Snowboarder Mag,snowboardermag,Snow media,Method Mag,Snowboard Mag,Slush Magazine,Whitelines,Torment Magazine,Same market
+Teton Gravity,tetongravity,Snow media,Snowboarder Mag,Snowboard Mag,Slush Magazine,Red Bull Snow,Method Mag,Closest by size
+Snowboard Mag,snowboardmag,Snow media,Method Mag,Snowboarder Mag,Slush Magazine,Whitelines,Torment Magazine,Same market
+Slush Magazine,slushthemagazine,Snow media,Method Mag,Snowboarder Mag,Snowboard Mag,Whitelines,Torment Magazine,Same market
+Method Mag,methodmag,Snow media,Snowboarder Mag,Snowboard Mag,Slush Magazine,Whitelines,Torment Magazine,Same market
+Whitelines,whitelines_snowboarding_mag,Snow media,Method Mag,Snowboarder Mag,Snowboard Mag,Slush Magazine,Torment Magazine,Same market
+The Snowboarder's Journal,thesnowboardersjournal,Snow media,Method Mag,Snowboarder Mag,Snowboard Mag,Slush Magazine,Whitelines,Same market
+Torment Magazine,torment_mag,Snow media,Method Mag,Snowboarder Mag,Snowboard Mag,Slush Magazine,Whitelines,Same market
+Transfer Magazine,transfersnow,Snow media,,,,,,Not ranked yet
+Snowboard Addiction,snowboardaddiction,Snow media,,,,,,Not ranked yet
+Surfline,surfline,Surf media,Stab,The Inertia,Red Bull Surf,Tracks Magazine,Surfer Magazine,Same market
+Surfer Magazine,surfer_magazine,Surf media,Surfline,Stab,The Inertia,Red Bull Surf,Tracks Magazine,Same market
+Red Bull Surf,redbullsurfing,Surf media,Surfline,Stab,The Inertia,Tracks Magazine,Surfer Magazine,Same market
+Stab,stab,Surf media,Surfline,The Inertia,Red Bull Surf,Tracks Magazine,Surfer Magazine,Same market
+The Inertia,theinertia,Surf media,Surfline,Stab,Red Bull Surf,Tracks Magazine,Surfer Magazine,Same market
+Surf Simply,surfsimply,Surf media,The Surfer's Journal,The Inertia,Tracks Magazine,Surfing World,Yuth Magazine,Closest by size
+The Surfer's Journal,surfersjournal,Surf media,Swellnet,Surfing World,Carve Magazine,Tracks Magazine,Yuth Magazine,Same market
+Tracks Magazine,tracksmag,Surf media,Surfline,Stab,The Inertia,Red Bull Surf,Surfer Magazine,Same market
+Surfing World,surfingworld,Surf media,Swellnet,The Surfer's Journal,Carve Magazine,Tracks Magazine,Yuth Magazine,Same market
+Yuth Magazine,yuthmagazine,Surf media,Swellnet,The Surfer's Journal,Surfing World,Carve Magazine,Tracks Magazine,Same market
+Carve Magazine,carvemag,Surf media,Swellnet,The Surfer's Journal,Surfing World,Tracks Magazine,Yuth Magazine,Same market
+Swellnet,swellnet,Surf media,The Surfer's Journal,Surfing World,Carve Magazine,Tracks Magazine,Yuth Magazine,Same market
+Inherent Bummer,inherentbummer,Surf media,Swellnet,The Surfer's Journal,Surfing World,Carve Magazine,Tracks Magazine,Same market
+Wasted Talent,wastedtalentintl,Surf media,,,,,,Not ranked yet
+Surf Splendor,surfsplendor,Surf media,LAGO Media,Inherent Bummer,Swellnet,Carve Magazine,Yuth Magazine,Closest by size
+LAGO Media,thelagopodcast,Surf media,Surf Splendor,Empire Ave,Inherent Bummer,Swellnet,Carve Magazine,Closest by size
+Beach Grit,beach.grit,Surf media,,,,,,Not ranked yet
+Empire Ave,empireave,Surf media,Swellnet,The Surfer's Journal,Surfing World,Carve Magazine,Tracks Magazine,Same market
