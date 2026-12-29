@@ -26,7 +26,7 @@ function reportFacts(b) {
   if (ch.likes <= -10) sub.push(`A typical post earns ${fmtN(b.avgLikes)} likes, from ${fmtN(ch.wasLikes)} at the ${prevDate()} scan, so that’s the number to win back.`);
   else if (vsSize(b) < 0.9) sub.push(`Normal for this size is about ${fmtN(expectedER(b) / 100 * b.followers)} likes and comments a post, so there’s room to grow from ${fmtN(b.avgLikes + b.avgComments)}.`);
   if (led !== 'followers' && ch.followers >= 0.5) sub.push(`Followers grew ${ch.followers.toFixed(1)}%.`);
-  else if (ch.followers < -0.05 && folR.length >= 2 && folR.every(v => v < 0)) sub.push(`Followers eased ${Math.abs(ch.followers).toFixed(1)}%, in line with every rival here.`);
+  else if (ch.followers < -0.05 && folR.length >= 2 && folR.every(v => v < 0)) sub.push(`Followers eased ${Math.abs(ch.followers).toFixed(1)}%. Every rival here eased too.`);
   const mine = b.top && b.top[0], th = theme(b), hit = rivalHit(b, riv), f = formatFinding(b);
   const worked = mine ? { p: mine, line: `${fmtK(mine.l)} likes${b.avgLikes ? `, ${ratioTxt(mine.l / b.avgLikes)} the usual` : ''} · ${FMT_NAME[mine.f] || 'Post'}, ${shortDate(mine.d)}` } : null;
   const rival = hit ? { r: hit.r, p: hit.p, line: `${fmtK(hit.p.l)} likes${hit.x >= 1.5 ? `, ${ratioTxt(hit.x)} their usual` : ''} · ${FMT_NAME[hit.p.f] || 'Post'}, ${shortDate(hit.p.d)}` } : null;
