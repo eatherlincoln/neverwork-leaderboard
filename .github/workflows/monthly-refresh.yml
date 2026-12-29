@@ -94,8 +94,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Pick up rivals from the directory sheet
+        run: |
+          curl -fsSL "${SHEET_CSV%sheet=Master}headers=1&sheet=Rivals" -o /tmp/rivals.csv && python3 pipeline/rivals.py /tmp/rivals.csv \
+            || echo "::warning::Could not read the Rivals tab, keeping the last rivals."
+
       - name: Cache report-card thumbnails and missing avatars
-        run: python3 pipeline/cache_card_media.py pipeline/leaderboard.json "" .
+        run: pip install -q pillow; python3 pipeline/cache_card_media.py pipeline/leaderboard.json "" .
 
       - name: Build the site
         run: python3 pipeline/build2.py pipeline/base-live.html pipeline/leaderboard.json pipeline/logo_line.txt pipeline/v2.html pipeline/app.js index.html

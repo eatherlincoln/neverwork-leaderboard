@@ -260,7 +260,9 @@
     // (ephemeral, not publicly scrapable). We only reward steady spacing.
     const dates = active.map(p => p.ts.getTime()).sort((a, b) => a - b);
     const spanDays = dates.length > 1 ? (dates.at(-1) - dates[0]) / 864e5 : (windowDays || 30);
-    const perMonth = spanDays > 0 ? active.length / spanDays * 30 : active.length;
+    // Posts a month = posts seen ÷ the days we looked at. It used to divide by the days between the first and last post,
+    // so six posts in one busy week read as 46 a month. `coverDays` is shorter than the window only when the scan hit its cap.
+    const perMonth = active.length / Math.max(1, profile.coverDays || windowDays || spanDays) * 30;
     const perWeek  = perMonth / 4.345;
     const gaps = dates.slice(1).map((d, i) => (d - dates[i]) / 864e5);
     const gapMean = mean(gaps), gapStd = pstdev(gaps);

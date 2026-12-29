@@ -4,27 +4,15 @@
 // Loaded before app.js, so nothing here may run app.js code at load time.
 
 // ── rivals ────────────────────────────────────────────────────
-// Hand-picked sets, in order of who gets asked about first. A brand's default rivals are the other names in its set.
-// Anyone not listed gets the closest accounts by size in the same group. Visitors can change theirs (saved in their browser).
-const RIVAL_SETS = [
-  ['billabong', 'ripcurl', 'quiksilver', 'volcom', 'hurley', 'roxy', 'rvca', 'oneillusa'],
-  ['florence_marine_x', 'former', 'themadhueys', 'outerknown', 'visslasurf', 'rhythm', 'salty_crew', 'roark', 'katinusa'],
-  ['fcs_surf', 'futuresfins', 'creaturesofleisure', 'ocean_earth79'],
-  ['cisurfboards', 'jsindustries99', 'dhdsurf', 'lostsurfboards', 'firewiresurfboards', 'pyzelsurfboards', 'sharpeyesurfboards_au', 'chilli_surfboards'],
-  ['nikesb', 'vansskate', 'dc_skateboarding', 'etnies', 'nbnumeric', 'converse_cons'],
-  ['santacruzskateboards', 'primitiveskate', 'girlskateboards', 'realskateboards', 'deathwishskateboards', 'zeroskateboards', 'toymachine', 'krooked'],
-  ['burton', 'jonessnowboards', 'capitasupercorp', 'libtechnologies', 'ridesnowboards', 'salomonsnowboards', 'romesnowboards', 'bataleonsnowboards'],
-  ['thenorthface', 'patagonia', 'arcteryx', 'columbia1938', 'mammut', 'mountainhardwear', 'outdoorresearch'],
-  ['hoka', 'on', 'salomon', 'altrarunning', 'lasportivagram']
-];
+// Lincoln's picks live in the Rivals tab of the directory Sheet and arrive here as RIVALS ({handle: [handles]}).
+// Anyone without a row gets the closest accounts by size in the same group. Visitors can change theirs (saved in their browser).
 const MAX_RIVALS = 5;
 let rivalEdits = {};
 try { rivalEdits = JSON.parse(localStorage.getItem('nw-rivals') || '{}') || {}; } catch (e) { rivalEdits = {}; }
 const canRival = (h, b) => h !== b.hd && ALLBY[h] && !ALLBY[h].isMicro && ALLBY[h].btype === b.btype;
 function defaultRivals(b) {
-  const set = RIVAL_SETS.find(s => s.includes(b.hd)) || [];
-  const out = set.filter(h => canRival(h, b)).slice(0, MAX_RIVALS);
-  if (out.length < 3) {
+  const out = (RIVALS[b.hd] || []).filter(h => canRival(h, b)).slice(0, MAX_RIVALS);
+  if (!out.length) {
     const d = a => Math.abs(Math.log(a.followers / b.followers));
     scored(b.ladder).filter(a => canRival(a.hd, b) && !out.includes(a.hd)).sort((p, q) => d(p) - d(q)).slice(0, MAX_RIVALS - out.length).forEach(a => out.push(a.hd));
   }
@@ -49,8 +37,10 @@ function prevAcc(hd) {
 // 22 in December: the "change" would be the sample, not the brand.
 const CHANGE_MIN_POSTS = 12;
 function change(b) {
-  const p = prevAcc(b.hd); if (!p) return { likes: null, followers: null };
-  const ok = p.own >= CHANGE_MIN_POSTS && b.own >= CHANGE_MIN_POSTS && Math.max(p.own, b.own) / Math.min(p.own, b.own) <= 2 && p.avgLikes > 0 && !p.tracked;
+  const p = prevAcc(b.hd); if (!p) return { likes: null, followers: null, isNew: hasPrev() };
+  // Busy accounts hit the scan cap, so two scans can cover two different few weeks (a WSL finals month against an off-season one).
+  const full = !(b.seen >= 190) || b.cover >= LB.days * 0.9;
+  const ok = full && p.own >= CHANGE_MIN_POSTS && b.own >= CHANGE_MIN_POSTS && Math.max(p.own, b.own) / Math.min(p.own, b.own) <= 2 && p.avgLikes > 0 && !p.tracked;
   return { likes: ok ? (b.avgLikes / p.avgLikes - 1) * 100 : null, wasLikes: ok ? p.avgLikes : null, followers: p.followers > 0 ? (b.followers / p.followers - 1) * 100 : null };
 }
 const moveTxt = (v, dp) => v == null ? 'n/a' : Math.abs(v) < (dp ? 0.05 : 0.5) ? 'flat' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(dp || 0) + '%';
@@ -116,12 +106,8 @@ const postsWord = f => ({ reel: 'Reels', carousel: 'carousels', image: 'photos' 
 
 // Findings for the panel. At most three, best first.
 function advice(b) {
-  const out = [], you = b.btype === 'creator' ? 'Your' : 'Your', ch = change(b), riv = rivalsFor(b), mine = b.top && b.top[0];
-  if (ch.likes != null && Math.abs(ch.likes) >= 10) {
-    const others = riv.map(r => [r, change(r).likes]).filter(x => x[1] != null);
-    const same = others.filter(x => Math.sign(x[1]) === Math.sign(ch.likes) && Math.abs(x[1]) >= 3).length;
-    out.push({ k: ch.likes > 0 ? 'win' : 'gap', t: `${you} typical post earns ${fmtN(b.avgLikes)} likes, ${ch.likes > 0 ? 'up' : 'down'} ${Math.abs(ch.likes).toFixed(0)}% from ${fmtN(ch.wasLikes)} at the ${prevDate()} scan.${others.length >= 2 ? ` ${same === 0 ? 'None' : same === others.length ? 'All' : same} of the ${others.length} rivals we can compare ${same === 1 ? 'is' : 'are'} also ${ch.likes > 0 ? 'up' : 'down'}.` : ''}` });
-  }
+  const out = [], you = 'Your', ch = change(b), riv = rivalsFor(b), mine = b.top && b.top[0];
+  if (ch.likes >= 10) out.push({ k: 'win', t: `Your typical post earns ${fmtN(b.avgLikes)} likes, up ${ch.likes.toFixed(0)}% from ${fmtN(ch.wasLikes)} at the ${prevDate()} scan.` });
   const th = theme(b);
   if (mine && b.avgLikes > 0 && mine.l / b.avgLikes >= 2) {
     out.push({ k: 'win', t: `${you} best post got ${fmtK(mine.l)} likes, ${ratioTxt(mine.l / b.avgLikes)} your usual.${th ? ` ${th.n === 3 ? 'All three' : 'Two'} of your top three posts mention “${esc(th.w)}”.` : ''}` });
@@ -130,7 +116,11 @@ function advice(b) {
   if (f && !f.even) {
     const lo = f.hi === 'reel' ? 'carousel' : 'reel', share = f.hi === 'reel' ? f.reels : f.carousels;
     out.push({ k: 'fact', t: `${you} ${postsWord(f.hi)} earn ${ratioTxt(f.x)} what your ${postsWord(lo)} do. You posted ${share} ${postsWord(f.hi)} and ${f.hi === 'reel' ? f.carousels : f.reels} ${postsWord(lo)}.` });
-  } else if (f && f.level && b.heatScore < 60) out.push({ k: 'fact', t: `${you} Reels and carousels earn about the same, so format isn’t what’s holding you back.` });
+  } else if (f && f.level && b.heatScore < 60) out.push({ k: 'fact', t: `${you} Reels and carousels earn about the same, so you can pick whichever suits the story.` });
+  // Good news first, then the number to go after. The facts stay the same: a drop is stated as a drop, with a target beside it.
+  const goal = expectedER(b) / 100 * b.followers, nowEng = b.avgLikes + b.avgComments;
+  if (ch.likes <= -10) out.push({ k: 'gap', t: `Your typical post earned ${fmtN(ch.wasLikes)} likes at the ${prevDate()} scan and earns ${fmtN(b.avgLikes)} now. Getting back there is a ${((ch.wasLikes / b.avgLikes - 1) * 100).toFixed(0)}% lift.` });
+  else if (nowEng < goal * 0.9) out.push({ k: 'gap', t: `Accounts your size typically get ${fmtN(goal)} likes and comments on a post. You get ${fmtN(nowEng)}, so there’s room to grow.` });
   const h = rivalHit(b, riv);
   if (h && mine && h.p.l > mine.l * 1.5 && out.length < 3) out.push({ k: 'fact', t: `${esc(h.r.name)} had the biggest post among your rivals: ${fmtK(h.p.l)} likes on ${shortDate(h.p.d)}.${capLine(h.p, 80) ? ` “${esc(capLine(h.p, 80))}”` : ''}` });
   const main = out.slice(0, 3);
@@ -142,14 +132,14 @@ const fmtN = n => n >= 1e4 ? fmtK(n) : Math.round(n).toLocaleString('en-AU');
 // ── rivals block in the account panel ─────────────────────────
 function rivalsHtml(b) {
   const riv = rivalsFor(b), L = [b, ...riv].sort((p, q) => q.avgLikes - p.avgLikes);
-  const mv = (v, dp) => `<span class="${v == null || Math.abs(v) < (dp ? 0.05 : 0.5) ? '' : v > 0 ? 'up' : 'dn'}">${moveTxt(v, dp)}</span>`;
+  const mv = (v, dp, k) => k && k.isNew ? '<span title="Added after the last scan. Changes show from the next one">New</span>' : `<span class="${v == null || Math.abs(v) < (dp ? 0.05 : 0.5) ? '' : v > 0 ? 'up' : ''}">${moveTxt(v, dp)}</span>`;
   const opts = Object.values(ALLBY).filter(a => canRival(a.hd, b) && !riv.includes(a)).sort((p, q) => p.name.localeCompare(q.name));
   return `<div class="dsec rvs"><h3>You against your rivals</h3>
     ${riv.length ? `<div class="ct"><table><thead><tr><th>Account</th><th>Likes per post</th>${hasPrev() ? `<th>Since ${prevDate()}</th>` : ''}<th>For its size</th><th>Followers</th>${hasPrev() ? `<th>Since ${prevDate()}</th>` : ''}<th></th></tr></thead><tbody>
-      ${L.map(a => { const c = change(a), me = a === b; return `<tr class="${me ? 'me' : ''}"><td>${me ? `<b>${esc(a.name)}</b>` : `<button class="lk" data-open="${a.hd}">${esc(a.name)}</button>`}</td><td><b>${fmtN(a.avgLikes)}</b></td>${hasPrev() ? `<td>${mv(c.likes)}</td>` : ''}<td>${ratioTxt(vsSize(a))}</td><td>${fmtK(a.followers)}</td>${hasPrev() ? `<td>${mv(c.followers, 1)}</td>` : ''}<td>${me ? '' : `<button class="rx" data-rvrm="${a.hd}" aria-label="Remove ${esc(a.name)} from your rivals">×</button>`}</td></tr>`; }).join('')}
+      ${L.map(a => { const c = change(a), me = a === b; return `<tr class="${me ? 'me' : ''}"><td>${me ? `<b>${esc(a.name)}</b>` : `<button class="lk" data-open="${a.hd}">${esc(a.name)}</button>`}</td><td><b>${fmtN(a.avgLikes)}</b></td>${hasPrev() ? `<td>${mv(c.likes, 0, c)}</td>` : ''}<td>${ratioTxt(vsSize(a))}</td><td>${fmtK(a.followers)}</td>${hasPrev() ? `<td>${mv(c.followers, 1, c)}</td>` : ''}<td>${me ? '' : `<button class="rx" data-rvrm="${a.hd}" aria-label="Remove ${esc(a.name)} from your rivals">×</button>`}</td></tr>`; }).join('')}
     </tbody></table></div>` : '<p class="note">No rivals picked yet.</p>'}
     <div class="rvadd">${riv.length < MAX_RIVALS ? `<select data-rvadd aria-label="Add a rival"><option value="">+ Add a rival</option>${opts.map(a => `<option value="${a.hd}">${esc(a.name)} (${esc(a.handle)})</option>`).join('')}</select>` : '<span class="note" style="margin:0">Five is the limit. Remove one to swap.</span>'}${rivalEdits[b.hd] ? '<button class="linkbtn" data-act="rvreset">Back to our picks</button>' : ''}</div>
-    <p class="note">Likes per post is a typical post, with viral outliers trimmed. For its size: 1.0× is normal for that follower count.${hasPrev() ? ` The two 90-day windows overlap, so read changes as a signal. n/a means one scan saw too few posts to compare.` : ''}</p></div>`;
+    <p class="note">Likes per post is a typical post, with viral outliers trimmed. For its size: 1.0× is normal for that follower count.${hasPrev() ? ` The two 90-day windows overlap, so read changes as a signal. New means it joined after the last scan. n/a means the two scans aren’t a fair match, usually too few posts in one.` : ''}${b.capped || b.seen >= 195 && b.cover == null ? ` ${esc(b.name)} posts so often that this covers its last ${b.own} posts, about ${Math.round(b.cover || b.own / b.posts30d * 30)} days.` : ''}</p></div>`;
 }
 document.addEventListener('click', e => {
   const x = e.target.closest('[data-rvrm]'), r = e.target.closest('[data-act="rvreset"]'); if ((!x && !r) || !st.you) return;

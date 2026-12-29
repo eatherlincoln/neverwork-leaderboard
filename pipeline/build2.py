@@ -13,7 +13,14 @@ logo_line = open(logo_path, encoding='utf-8').read().strip()
 tpl = open(tpl_path, encoding='utf-8').read()
 app = open(app_path, encoding='utf-8').read()
 
-KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','posts','typLikes','typComments','hidden','fmt','top','tracked','reels','reelsPlays','scannedAt']
+KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','posts','typLikes','typComments','hidden','fmt','top','tracked','reels','reelsPlays','scannedAt','seen','capped','cover']
+# Posts a month. Scans before Jan 2027 divided by the days between the first and last post, so a short burst read as a huge rate
+# (6 posts in 4 days = 46 a month). Work it out again from the posts we have. Accounts that hit the 200-post cap keep the old
+# figure: with that many posts, first-to-last is the right number of days.
+for b in lb['buckets']:
+    for r in b['rows']:
+        if r.get('posts') and not r.get('cover') and not r.get('tracked') and (r.get('seen') or 0) < 190:
+            r['perMonth'] = round(r['posts'] / lb['days'] * 30, 1)
 LB = {'generatedAt': lb['generatedAt'], 'days': lb['days'], 'scanned': lb['scanned'], 'ok': lb['ok'], **({'views': lb['views']} if lb.get('views') else {}),
       'buckets': [{'discipline': b['discipline'], 'type': b['benchmarkType'], 'rows': [{k: r.get(k) for k in KEEP if r.get(k) is not None} for r in b['rows']]} for b in lb['buckets']]}
 
@@ -40,7 +47,26 @@ rep("    const h        = calcHeat(raw, med, iq, activity);",
 rep("const MIN_POSTS = 5;", "const MIN_POSTS = 5;\nconst SHRINK_K = 4;            // few posts: Heat is nudged towards 50 by own / (own + SHRINK_K)\nconst EARLY_POSTS = 12;        // under this, rows carry an Early read tag")
 # 5. size-adjust Reach and Interaction quality the way Engagement already is: judge each against accounts of similar size.
 rep("function calcRaw(b) {",
-    "let M_PTS = {}, M_CACHE = {};\nconst M_KEYS = ['engDepthRate', 'commentRate', 'viewConvRate', 'reachRate'];\nfunction rawMetrics(b) {\n  const f = b.followers || 1, L = b.avgLikes || 0, C = b.avgComments || 0, V = b.avgReelViews || 0;\n  return { engDepthRate: (L + C) / f * 100, commentRate: Math.min(C, 0.15 * L) / f * 100, viewConvRate: V > 0 ? (L + C) / V * 100 : null, reachRate: V > 0 ? V / f * 100 : null };\n}\nfunction expectedM(k, b) {\n  const t = b.btype || 'brand', pts = M_PTS[t] && M_PTS[t][k];\n  if (!pts || pts.length < 12) return null;\n  const ck = k + t + b.followers + (b.handle || ''); if (M_CACHE[ck]) return M_CACHE[ck];\n  const x = Math.log(b.followers);\n  const near = pts.filter(p => p[2] !== b.handle).map(p => [Math.abs(p[0] - x), p[1]]).sort((p, q) => p[0] - q[0]).slice(0, 21).map(p => p[1]);\n  return M_CACHE[ck] = median(near);\n}\n\nfunction calcRaw(b) {")
+    r"""// What is typical at this size. Accounts closer in size count for more, the general size trend is taken out first, and only the
+// middle half is averaged. It replaced "the middle one of the 21 nearest accounts" (29 Dec 2026), which could jump 20% when a few accounts
+// joined or left. With 5% of accounts removed at random, 95% of these figures now move under 7%.
+const NORM_SLOPE = new Map();
+function normSlope(pts) {
+  if (NORM_SLOPE.has(pts)) return NORM_SLOPE.get(pts);
+  const n = pts.length, L = pts.map(p => Math.log(p[1])), mx = pts.reduce((s, p) => s + p[0], 0) / n, my = L.reduce((s, v) => s + v, 0) / n;
+  let a = 0, b = 0; pts.forEach((p, i) => { a += (p[0] - mx) * (L[i] - my); b += (p[0] - mx) ** 2; });
+  const m = b ? a / b : 0; NORM_SLOPE.set(pts, m); return m;
+}
+function sizeNorm(pts, b) {
+  const x = Math.log(b.followers), m = normSlope(pts), P = pts.filter(p => p[2] !== b.handle);
+  const gaps = P.map(p => Math.abs(p[0] - x)).sort((p, q) => p - q), width = Math.max(0.6, gaps[Math.min(21, gaps.length - 1)] / 1.5);
+  const L = P.map(p => [Math.log(p[1]) + m * (x - p[0]), Math.exp(-0.5 * ((p[0] - x) / width) ** 2)]).sort((p, q) => p[0] - q[0]);
+  const T = L.reduce((s, p) => s + p[1], 0);
+  let c = 0, sum = 0, w = 0;
+  L.forEach(([v, q]) => { const lo = Math.max(c, T * 0.25), hi = Math.min(c + q, T * 0.75); if (hi > lo) { sum += v * (hi - lo); w += hi - lo; } c += q; });
+  return Math.exp(sum / w);
+}
+""" + "let M_PTS = {}, M_CACHE = {};\nconst M_KEYS = ['engDepthRate', 'commentRate', 'viewConvRate', 'reachRate'];\nfunction rawMetrics(b) {\n  const f = b.followers || 1, L = b.avgLikes || 0, C = b.avgComments || 0, V = b.avgReelViews || 0;\n  return { engDepthRate: (L + C) / f * 100, commentRate: Math.min(C, 0.15 * L) / f * 100, viewConvRate: V > 0 ? (L + C) / V * 100 : null, reachRate: V > 0 ? V / f * 100 : null };\n}\nfunction expectedM(k, b) {\n  const t = b.btype || 'brand', pts = M_PTS[t] && M_PTS[t][k];\n  if (!pts || pts.length < 12) return null;\n  const ck = k + t + b.followers + (b.handle || ''); if (M_CACHE[ck]) return M_CACHE[ck];\n  return M_CACHE[ck] = sizeNorm(pts, b);\n}\n\nfunction calcRaw(b) {")
 rep("  return {\n    engDepthRate, commentRate, tierAdjEngRate, commentDepthRatio, tierAdjCDR,",
     "  const rm = rawMetrics(b), sz = k => { if (rm[k] == null) return null; const e = expectedM(k, b); return e ? rm[k] / e : 1; };\n  const engSz = sz('engDepthRate'), cmtSz = sz('commentRate'), vcSz = sz('viewConvRate'), reachSz = sz('reachRate');\n  return {\n    engSz, cmtSz, vcSz, reachSz,\n    engDepthRate, commentRate, tierAdjEngRate, commentDepthRatio, tierAdjCDR,")
 rep("    posts30d:        median(brands.map(b => b.posts30d || 0)),",
@@ -65,7 +91,7 @@ rep("const commentRate       = (b.avgComments / f) * 100;", "const commentRate  
 rep("const tierAdjCDR        = commentDepthRatio / getExpectedCDR(f);", "const tierAdjCDR        = Math.min(commentDepthRatio, 0.15) / getExpectedCDR(f);")
 # 2. expected engagement fitted from data
 rep("function calcRaw(b) {",
-    "let ER_FIT = {};\nlet ER_PTS = {}, ER_CACHE = {};\nfunction expectedER(b) {\n  const t = b.btype || 'brand', pts = ER_PTS[t];\n  if (!pts) return getFollowerTier(b.followers).mid;\n  const ck = t + b.followers + (b.handle || ''); if (ER_CACHE[ck]) return ER_CACHE[ck];\n  const x = Math.log(b.followers);\n  const near = pts.filter(p => p[2] !== b.handle).map(p => [Math.abs(p[0] - x), p[1]]).sort((p, q) => p[0] - q[0]).slice(0, 21).map(p => p[1]);\n  return ER_CACHE[ck] = median(near);\n}\n\nfunction calcRaw(b) {")
+    "let ER_FIT = {};\nlet ER_PTS = {}, ER_CACHE = {};\nfunction expectedER(b) {\n  const t = b.btype || 'brand', pts = ER_PTS[t];\n  if (!pts) return getFollowerTier(b.followers).mid;\n  const ck = t + b.followers + (b.handle || ''); if (ER_CACHE[ck]) return ER_CACHE[ck];\n  return ER_CACHE[ck] = sizeNorm(pts, b);\n}\n\nfunction calcRaw(b) {")
 rep("const tierAdjEngRate    = engDepthRate / t.mid;", "const tierAdjEngRate    = engDepthRate / expectedER(b);")
 
 # ── report-card extras: cached media + last month's snapshot ──────
@@ -81,6 +107,12 @@ month = LB['generatedAt'][:7]
 json.dump(LB, open(os.path.join(hist, month + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
 older = sorted(f[:7] for f in os.listdir(hist) if f.endswith('.json') and f[:7] < month)
 PREV = json.load(open(os.path.join(hist, older[-1] + '.json'), encoding='utf-8')) if older else None
+if PREV:   # same fix for last month, so the two months are measured the same way
+    for b in PREV['buckets']:
+        for r in b['rows']:
+            if r.get('posts') and not r.get('cover') and not r.get('tracked') and (r.get('seen') or 0) < 190 and not (r['posts'] >= 100 and r.get('perMonth', 0) * PREV['days'] / 30 > r['posts'] * 1.15):
+                r['perMonth'] = round(r['posts'] / PREV['days'] * 30, 1)
+RIVALS = json.load(open(os.path.join(here, 'rivals.json'), encoding='utf-8'))   # from the Rivals tab, see rivals.py
 cards = open(os.path.join(here, 'cards.js'), encoding='utf-8').read()
 insights = open(os.path.join(here, 'insights.js'), encoding='utf-8').read()   # before app.js: it needs these at first render
 report = open(os.path.join(here, 'report.js'), encoding='utf-8').read()
@@ -95,7 +127,7 @@ PAGE_PREV = {**PREV, 'buckets': [{**b, 'rows': [{k: r[k] for k in PREV_KEEP if r
 print('media:', len(MEDIA['logos']), 'logos,', len(MEDIA['thumbs']), 'thumbs · history:', month, '· previous:', older[-1] if older else 'none')
 
 # ── assemble ────────────────────────────────────────────────────
-out = (tpl.replace('/*__LB__*/', 'const LB = ' + json.dumps(PAGE_LB, separators=(',', ':')) + ';\nconst PREV_LB = ' + json.dumps(PAGE_PREV, separators=(',', ':')) + ';\nconst MEDIA = ' + json.dumps(MEDIA, separators=(',', ':')) + ';')
+out = (tpl.replace('/*__LB__*/', 'const LB = ' + json.dumps(PAGE_LB, separators=(',', ':')) + ';\nconst PREV_LB = ' + json.dumps(PAGE_PREV, separators=(',', ':')) + ';\nconst RIVALS = ' + json.dumps(RIVALS, separators=(',', ':')) + ';\nconst MEDIA = ' + json.dumps(MEDIA, separators=(',', ':')) + ';')
           .replace('/*__MODEL__*/', model)
           .replace('/*__LOGO__*/', logo_line)
           .replace('/*__APP__*/', insights + '\n' + app + '\n' + cards + '\n' + report))

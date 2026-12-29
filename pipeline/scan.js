@@ -99,12 +99,26 @@ async function scanProfiles(handles, days) {
   });
 }
 
-// rows: scored rows from scanProfiles that are `truncated`. Returns [{handle, ok, ...row, deep:true, seen}]
-async function deepScan(rows, days) {
+// Returns [{handle, ok, ...row, deep:true, seen, capped, cover, keep}]
+// `limit` = most posts to pull per account. Accounts that post more than that inside the window are topped up from `prior`,
+// the posts we saved at the last scan, so regular monthly scans add up to the full 90 days without paying for them again.
+const slimPost = p => ({ ownerUsername: p.ownerUsername, timestamp: p.timestamp, likesCount: p.likesCount, commentsCount: p.commentsCount,
+  videoPlayCount: p.videoPlayCount, type: p.type, productType: p.productType, shortCode: p.shortCode, url: p.url, isPinned: p.isPinned,
+  caption: String(p.caption || '').slice(0, 160) });
+const tms = p => new Date(p.timestamp).getTime();
+function stitch(posts, prior, days) {
+  const dated = posts.filter(p => p.timestamp && !p.isPinned); if (!dated.length || !(prior || []).length) return posts;
+  const oldest = Math.min(...dated.map(tms)), cutoff = Date.now() - days * 864e5, have = new Set(posts.map(p => p.shortCode));
+  const old = prior.filter(p => p.timestamp && tms(p) < oldest && tms(p) >= cutoff && !have.has(p.shortCode));
+  // Only join them if the saved posts reach the new ones. A hole in the middle would make the account look quieter than it is.
+  if (!old.length || oldest - Math.max(...prior.filter(p => p.timestamp).map(tms)) > 3 * 864e5) return posts;
+  return posts.concat(old);
+}
+async function deepScan(rows, days, limit = 200, prior = {}) {
   need();
   const handles = rows.map(r => r.handle);
   const fol = {}; rows.forEach(r => { fol[r.handle] = r.followers; });
-  const run = await startActor('apify~instagram-post-scraper', { username: handles, resultsLimit: 200,
+  const run = await startActor('apify~instagram-post-scraper', { username: handles, resultsLimit: limit,
     onlyPostsNewerThan: days + ' days', dataDetailLevel: 'detailedData' });
   const done = await waitRun(run.id, 1500);
   if (!done || done.status !== 'SUCCEEDED') throw new Error('deep scrape ' + (done ? done.status : 'timed out'));
@@ -112,11 +126,15 @@ async function deepScan(rows, days) {
     'videoPlayCount', 'type', 'productType', 'displayUrl', 'url', 'shortCode', 'caption', 'isPinned', 'paidPartnership',
     'coauthorProducers', 'taggedUsers', 'mentions', 'inputUrl']);
   return handles.map(h => {
-    const posts = items.filter(p => (p.inputUrl || '').toLowerCase().replace(/\/+$/, '').endsWith('/' + h));
+    const pulled = items.filter(p => (p.inputUrl || '').toLowerCase().replace(/\/+$/, '').endsWith('/' + h));
+    const capped = pulled.length >= limit - 5, posts = capped ? stitch(pulled, prior[h], days) : pulled;
     if (!posts.length) return { handle: h, ok: false, reason: 'deep scan found no posts' };
-    const m = IGEngine.computeMetrics({ username: h, followersCount: fol[h], biography: '', fullName: '' }, posts, days, 'auto');
+    const oldest = Math.min(...posts.filter(p => p.timestamp && !p.isPinned).map(tms));
+    const cover = capped && isFinite(oldest) ? Math.min(days, Math.max(1, (Date.now() - oldest) / 864e5)) : days;
+    const m = IGEngine.computeMetrics({ username: h, followersCount: fol[h], biography: '', fullName: '', coverDays: cover }, posts, days, 'auto');
     if (!m.erCount) return { handle: h, ok: false, reason: 'no recent own posts' };
-    return { ...rowFrom(h, m, null), truncated: false, deep: true, seen: posts.length };
+    return { ...rowFrom(h, m, null), truncated: false, deep: true, seen: pulled.length, capped, cover: Math.round(cover), rate: +(posts.filter(p => !p.isPinned).length / cover).toFixed(2),
+      keep: capped || pulled.length >= 195 ? posts.map(slimPost) : null };
   });
 }
 
@@ -146,12 +164,12 @@ async function postsCheck(handles, days) {
     }
     const hid = recent.filter(p => (p.likesCount || 0) < 0).length;
     const vids = recent.filter(p => p.videoPlayCount > 0);
-    const span = Math.max(14, (Date.now() - Math.min(...recent.map(p => new Date(p.timestamp).getTime()))) / 864e5);
+    const span = recent.length < 12 ? days : Math.max(14, (Date.now() - Math.min(...recent.map(p => new Date(p.timestamp).getTime()))) / 864e5);
     const base = { handle: h, ok: false, own: recent.length,
       avgComments: +(recent.reduce((t, p) => t + (p.commentsCount || 0), 0) / recent.length).toFixed(1),
       avgReelViews: vids.length ? Math.round(vids.reduce((t, p) => t + p.videoPlayCount, 0) / vids.length) : 0,
       perMonth: +(recent.length / span * 30).toFixed(1) };
-    if (hid / recent.length >= 0.5) return { ...base, tracked: 'Likes hidden, so engagement cannot be measured' };
+    if (hid / recent.length >= 0.5) return { ...base, hidden: hid, own: recent.length - hid, tracked: 'Likes are hidden, so there is no public number to score' };
     return { ...base, reason: 'post scraper found posts but profile scraper did not' };
   });
 }

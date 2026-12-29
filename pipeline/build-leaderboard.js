@@ -14,6 +14,7 @@
    Reads directory.js (curated Master), groups into type x discipline ladders, ranks by score.
    ========================================================================== */
 const fs = require('fs');
+const zlib = require('zlib');
 const path = require('path');
 const DIR = require('./directory.js');
 
@@ -24,6 +25,10 @@ function arg(name, dflt) {
 const DAYS = Math.min(365, Math.max(30, +arg('days', 90)));
 const OUT  = arg('out', path.join(__dirname, 'leaderboard.json'));
 const CHUNK = 40;   // handles per profile-scraper run
+const FIRST_LIMIT = 700;
+const SAVED = path.join(path.dirname(path.resolve(OUT)), 'busy-posts.json.gz');   // last scan's posts for accounts over the 200 cap
+let saved = {};
+try { saved = JSON.parse(zlib.gunzipSync(fs.readFileSync(SAVED))); } catch (e) {}
 const MAX_NO_PLAYS = 0.03;   // stop the build if more than 3% of accounts with Reels have no play counts
 const RETRY = process.argv.includes('--retry');
 const ONLY = arg('only', '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -117,14 +122,27 @@ async function scan(handles, attempt = 1) {
   if (trunc.length) {
     console.log(`  deep scan: ${trunc.length} accounts, pulling the full ${DAYS} days…`);
     const DCH = 8, DPAR = 3, chunks = [];
-    for (let i = 0; i < trunc.length; i += DCH) chunks.push(trunc.slice(i, i + DCH));
+    // Busy accounts. 200 posts covers a month for nearly everyone, and last scan's saved posts fill in the rest of the 90 days.
+    // The first time we see a busy account there is nothing saved, so pull up to 700 once. Giants (Complex, Hypebeast) stay at 200.
+    const seenBefore = {};
+    if (fs.existsSync(OUT)) try { JSON.parse(fs.readFileSync(OUT, 'utf8')).buckets.forEach(b => b.rows.forEach(r => { seenBefore[r.handle] = r; })); } catch (e) {}
+    const estimate = p => p.cover ? p.seen / p.cover * DAYS : p.own && p.perMonth ? p.seen / (p.own / p.perMonth * 30) * DAYS : 0;
+    const first = r => { const p = seenBefore[r.handle]; return p && p.seen >= 195 && !saved[r.handle] && estimate(p) <= FIRST_LIMIT; };
+    // After that, pull just enough to reach back past the last scan (36 days' worth), so the saved posts join up without a hole.
+    const need = r => { const p = seenBefore[r.handle]; const n = p && saved[r.handle] && p.rate ? Math.ceil(p.rate * 36) : 0; return n > 200 && n <= 450 ? n : 0; };
+    const topUp = trunc.filter(r => !first(r) && need(r));
+    const busy = trunc.filter(first), rest = trunc.filter(r => !first(r) && !need(r));
+    topUp.forEach(r => chunks.push(Object.assign([r], { limit: need(r) })));
+    if (busy.length) console.log(`  first full pull for ${busy.length} busy accounts: ${busy.map(r => r.handle).join(', ')}`);
+    busy.forEach(r => chunks.push(Object.assign([r], { limit: FIRST_LIMIT })));
+    for (let i = 0; i < rest.length; i += DCH) chunks.push(rest.slice(i, i + DCH));
     let next = 0, swapped = 0;
     await Promise.all(Array.from({ length: Math.min(DPAR, chunks.length) }, async () => {
       while (next < chunks.length) {
         const ch = chunks[next++];
         let out = null;
         for (let t = 1; t <= 3 && !out; t++) {
-          try { out = await SCAN.deepScan(ch, DAYS); }
+          try { out = await SCAN.deepScan(ch, DAYS, ch.limit || 200, saved); }
           catch (e) { console.warn(`  deep scan attempt ${t} failed for ${ch.map(r => r.handle).join(', ')} (${e.message})`); }
         }
         if (!out) { console.warn(`  KEEPING the shorter sample for: ${ch.map(r => r.handle).join(', ')}`); continue; }
@@ -132,6 +150,8 @@ async function scan(handles, attempt = 1) {
           const first = results.find(r => r.handle === x.handle);
           if (!first || !x.ok) return;
           console.log(`    ${x.handle}: ${first.own} -> ${x.own} own posts`);
+          if (x.keep) saved[x.handle] = x.keep; else delete saved[x.handle];
+          delete x.keep;
           Object.assign(first, x, { pic: first.pic });
           swapped++;
         });
@@ -198,7 +218,7 @@ async function scan(handles, attempt = 1) {
       handle: r.handle, name: d.name, type: d.type, category: d.category,
       followers: r.followers, er: r.er, score: r.score, grade: r.grade, conf: r.conf, own: r.own,
       pic: r.pic || '',
-      deep: r.deep, seen: r.seen,   // deep = every post in the window was pulled; seen = posts the scraper returned. For coverage checks.
+      deep: r.deep, seen: r.seen, capped: r.capped, cover: r.cover, rate: r.rate,   // deep = every post in the window was pulled; seen = posts the scraper returned. For coverage checks.
       avgLikes: r.avgLikes, avgComments: r.avgComments, avgReelViews: r.avgReelViews, posts: r.posts, reels: r.reels, reelsPlays: r.reelsPlays, scannedAt: new Date().toISOString().slice(0, 10),
       typLikes: r.typLikes, typComments: r.typComments, hidden: r.hidden, fmt: r.fmt, top: r.top,
       perMonth: r.perMonth, convoIndex: r.convoIndex, reachIndex: r.reachIndex, cadenceIndex: r.cadenceIndex,
@@ -211,11 +231,13 @@ async function scan(handles, attempt = 1) {
     const bt = (d.type === 'Athlete' || d.type === 'Creator') ? 'creator' : 'brand';
     (buckets[`${bt}|${d.discipline}`] = buckets[`${bt}|${d.discipline}`] || []).push({
       handle: r.handle, name: d.name, type: d.type, category: d.category, followers: r.followers, pic: r.pic || '',
-      own: r.own || 0, avgComments: r.avgComments, avgReelViews: r.avgReelViews, perMonth: r.perMonth, tracked: r.tracked });
+      own: r.own || 0, hidden: r.hidden, avgComments: r.avgComments, avgReelViews: r.avgReelViews, perMonth: r.perMonth, tracked: r.tracked });
   });
 
   const out = {
-    generatedAt: new Date().toISOString(),
+    // A partial run (new accounts, retries) must not restamp the whole board: everyone else's data is still from the full scan.
+    generatedAt: RETRY ? prev.generatedAt : new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
     days: DAYS,
     views: RETRY ? prev.views : 'plays',   // which Reel figure the whole board uses. Climber cards need the same one both months.
     scanned: RETRY ? entries.length : handles.length,
@@ -232,6 +254,8 @@ async function scan(handles, attempt = 1) {
   };
 
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
+  Object.keys(saved).forEach(h => { if (!byHandle[h]) delete saved[h]; });
+  fs.writeFileSync(SAVED, zlib.gzipSync(JSON.stringify(saved)));
   console.log(`\nWrote ${OUT}`);
   if (RETRY) console.log(`  Retried ${handles.length}: ${newlyOk} now scored, ${failed.length} still failing.`);
   console.log(`  ${out.ok}/${out.scanned} scored, ${out.failed.length} failed, ${out.buckets.length} ladders:`);

@@ -14,13 +14,28 @@ and browsers won't let a page draw images from instagram.com into a downloadable
 The logo folder is the Drive folder downloaded as a zip and unzipped. Files are matched to handles by
 name, e.g. creatures-of-leisure-logo.png -> creaturesofleisure. Anything it can't match is listed at the
 end; add a line to LOGO_OVERRIDES below for those. Accounts with no logo fall back to their Instagram avatar.
-Standard library only. Re-running is safe: it skips thumbnails it already has for the same post.
+Uses Pillow to shrink thumbnails if it is installed, otherwise standard library only. Re-running is safe: it skips thumbnails it already has for the same post.
 """
 import json, os, re, shutil, sys, urllib.request
 
 LOGO_OVERRIDES = {
     # 'handle': 'file-name-logo.png',
 }
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+def shrink(path, width=640):
+    """Cards draw these about 200px wide. Instagram hands over full-size files (up to 4 MB), so cut them down."""
+    if not Image or os.path.getsize(path) < 120_000: return
+    try:
+        im = Image.open(path).convert('RGB')
+        if im.width > width: im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.save(path, 'JPEG', quality=82, optimize=True)
+    except Exception as e:
+        print('  could not shrink', path, '-', e)
 
 def slug(s):
     return re.sub(r'[^a-z0-9]', '', (s or '').lower())
@@ -45,7 +60,7 @@ def main():
         try:
             req = urllib.request.Request(top['th'], headers={'User-Agent': 'Mozilla/5.0'})
             data = urllib.request.urlopen(req, timeout=20).read()
-            open(out, 'wb').write(data); stamps[r['handle']] = top['url']; ok += 1
+            open(out, 'wb').write(data); shrink(out); stamps[r['handle']] = top['url']; ok += 1
         except Exception as e:
             fail += 1; print('  thumb failed:', r['handle'], '-', e)
     json.dump(stamps, open(stamp_path, 'w'), indent=0)

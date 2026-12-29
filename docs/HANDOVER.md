@@ -22,14 +22,24 @@ Everything else is on branch `preview/boss-report`, NOT live. Waiting on Lincoln
 - Reel views: plays only (`videoPlayCount`), never `videoViewCount`. Every account now goes through the post scraper, because the profile scraper returns no plays (that is why 68 accounts showed 0). Live test 29 Dec on 3 of them: 8 of 8 Reels had plays. A full scan stops and publishes nothing if over 3% of accounts with Reels have no plays; the rejected results are kept as a GitHub artifact for 14 days. Rows carry `reels`, `reelsPlays`, `scannedAt`; the file carries `views: 'plays'`.
 - The published data is still the 4 Dec scan. The 68 blanks only fill in on the next scan.
 - Climber: places gained on accounts ranked in both months, only if Heat didn't fall, never when the two months used different Reel figures. 77 cards down to 63. After the first plays-only scan there are no Climber cards that month, on purpose.
-- Rivals: `RIVAL_SETS` in `pipeline/insights.js` (Claude's picks, Lincoln to check). Anyone not listed gets the closest by size. Visitors can edit theirs (localStorage `nw-rivals`).
+- Rivals: the Rivals tab of the Sheet (Claude's first picks, Lincoln to check). Anyone not listed gets the closest by size. Visitors can edit theirs (localStorage `nw-rivals`).
 - Stock advice removed. `advice()` in `insights.js` only uses the account's and its rivals' own numbers.
 - One-page report: `pipeline/report.js`, a 1920x1080 PNG plus copy-as-text. No Reel reach on it until a plays-only scan has run. Downloads log as `/report/<handle>/<png|text>`.
 - Change in likes only shows when both scans hold 12+ posts and neither has more than twice the other. Billabong's Nov scan had 6 posts, so its change is n/a.
 - "Big but quiet" replaced by "On the up". Conversation is judged for size everywhere, matching the score. "Rolling 90 days" now says "Data to 4 Dec 2026". The worked example shows the few-posts adjustment.
 - Workflow form now defaults to scan unticked (on the branch).
-- Heat scores and ranks are identical to the live site for all 382 accounts.
-- Still open: 200-post cap (WSL, Street League, Surfline, Stab), hidden-likes wording, posts a month formula, freezing peer benchmarks, the simpler Heat formula proposed 22 Dec.
+
+## 29 Dec 2026 (later): the numbers dialled in. Same branch, NOT live
+Lincoln's calls: hide accounts that hide likes; rivals editable in the Sheet; always talk about the data positively; Tim checks copy; Lincoln will feed Instagram news and updates to use in the advice.
+- Positive tone rule: lead with the best true thing. A drop is still shown as a number and worded as a target, never hidden or spun. No red for falls. "Gap" is now "Opportunity".
+- Hidden likes: over a third of posts hidden = not ranked, with the reason on the row. 16 accounts drop out (Cotopaxi, McTavish, Worship Supplies, Catch Surf, Wasted Talent, Pilgrim, TCSS and others). Ranked accounts 382 to 366. They stay in Master and rejoin if they show likes.
+- Posts a month = posts divided by the days we looked at (was days between first and last post). Also fixed for the Nov and Dec data.
+- 200-post cap: first scan pulls up to 700 for about 15 busy accounts (WSL, SLS, Stab, Surfline, Method and others). After that each monthly scan pulls about 36 days' worth and joins last scan's saved posts (`pipeline/busy-posts.json.gz`) to cover the full 90 days. Simulated over three scans, not yet run live. Complex, Hypebeast, GQ, Sneaker News and Sneaker Freaker stay on their latest 200 posts and the site says so.
+- Rivals tab in the directory Sheet feeds `pipeline/rivals.json` through `rivals.py` on every build. Bad names are skipped and listed as a warning in the GitHub run. Sheet picks beat the closest-by-size default.
+- "Normal for its size" (`sizeNorm` in `build2.py`) replaces the middle of the 21 nearest accounts, which could jump 20% when a few accounts joined or left. Now 95% of figures move under 7% when 5% of accounts are removed. Closes the "freeze peer benchmarks" item. Heat moves by 2.7 on average; biggest moves are giants (adidas Originals 48 to 77, Nike 25 to 53, Supreme 50 to 75). Empire Ave 60 to 50.
+- "New" on the rivals table = joined after the last scan (Nathan Florence and the other 4 Dec additions). WSL-type accounts show n/a until their scans cover the full 90 days.
+- Partial runs no longer restamp the whole board's date. Footer says ranked, not scored. Card thumbnails shrunk (191 MB to 41 MB).
+- Still open: resume the scan (needs Lincoln), the simpler Heat formula from 22 Dec (likes 40, comments 30, Reel views 30), shares on Reels.
 
 ## 4 Dec 2026: Media is now a Type
 Lincoln's call: Media sits beside Brand, Athlete and Creator as its own Type. Media outlets were Type Brand before.

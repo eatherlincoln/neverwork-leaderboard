@@ -27,6 +27,11 @@ function typical(r) {
   return [L, C];
 }
 const GIVEAWAY = 0.15;
+const HIDDEN_MAX = 1 / 3;   // hide likes on more than this share of posts and there's no fair number to score
+function hidesLikes(r) {
+  const n = (r.hidden || 0) + (r.own || 0); if (!r.hidden || r.hidden / n <= HIDDEN_MAX) return null;
+  return `Hides its likes on ${r.hidden} of ${n} posts, so there’s no public number to score. Show them and it joins the next ranking`;
+}
 const INDUSTRY_DATA = {}, ALLRANKED = {}, ALLBY = {};
 // The site's groups are not the scan's buckets. Media (Category = Media) is its own type, Surfboards is pulled out of Surf brands,
 // Lifestyle + Streetwear are merged, and the small sports share one Other tab.
@@ -54,8 +59,8 @@ function toAccount(r, disc, type) {
   const [L, C] = typical(r);
   return { name: r.name, handle: '@' + r.handle, tag: r.category || '', followers: r.followers || 0,
     avgLikes: L, avgComments: C, avgReelViews: r.avgReelViews || 0, posts30d: r.perMonth || 0, own: r.own || 0,
-    top: r.top || null, fmt: r.fmt || null, hidden: r.hidden || 0,
-    tracked: r.tracked || (L > 0 && C / L > GIVEAWAY ? 'Comments are over ' + Math.round(GIVEAWAY * 100) + '% of likes, which points to giveaway-driven posts, so engagement cannot be trusted' : null),
+    top: r.top || null, fmt: r.fmt || null, hidden: r.hidden || 0, seen: r.seen || 0, capped: !!r.capped, cover: r.cover || null,
+    tracked: hidesLikes(r) || r.tracked || (L > 0 && C / L > GIVEAWAY ? 'Comments are over ' + Math.round(GIVEAWAY * 100) + '% of likes, which points to giveaway-driven posts, so engagement cannot be trusted' : null),
     ladder: disc + '|' + type, ladderLabel: ladderLabel(disc, type), discipline: disc, btype: type };
 }
 function buildGroups(buckets) {
@@ -107,6 +112,7 @@ const DISCS = DISC_ORDER.filter(d => TYPES.some(t => hasLadder(d, t)));
 
 // ── stats helpers ─────────────────────────────────────────────
 const scored = k => ALLRANKED[k].filter(b => !b.isMicro);
+const rankedCount = () => Object.keys(ALLRANKED).reduce((n, k) => n + scored(k).length, 0);
 const unranked = k => ALLRANKED[k].filter(b => b.isMicro);
 function spearman(a, b) {
   const rk = v => { const o = v.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]); const r = Array(v.length); o.forEach((p,i)=>r[p[1]]=i); return r; };
@@ -118,14 +124,14 @@ const vsSize = b => b.engDepthRate / expectedER(b);
 function engMul(b) {
   const x = vsSize(b);
   if (x >= 1.1) return { c: 'up', t: '▲ ' + ratioTxt(x) + ' for its size' };
-  if (x <= 0.9) return { c: 'dn', t: '▼ ' + ratioTxt(x) + ' for its size' };
+  if (x <= 0.9) return { c: 'eq', t: ratioTxt(x) + ' for its size' };
   return { c: 'eq', t: '≈ typical for size' };
 }
 function ctlMul(b, sc) {
   if (b.commentDepthRatio > 0.15) return { c: 'eq', t: 'Giveaway-level' };
   const x = convX(b);   // judged for size, the same way the score does it
   if (x >= 1.15) return { c: 'up', t: '▲ ' + ratioTxt(x) + ' for its size' };
-  if (x <= 0.85) return { c: 'dn', t: '▼ ' + ratioTxt(x) + ' for its size' };
+  if (x <= 0.85) return { c: 'eq', t: ratioTxt(x) + ' for its size' };
   return { c: 'eq', t: '≈ typical for size' };
 }
 const tierShort = b => b.tierName.replace(/-tier$/, '');
@@ -156,7 +162,7 @@ function render() {
   const f = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
   window.WIN = `${f(from)} – ${f(GEN)} ${GEN.getFullYear()}`;
   const sb = $('#shortBtn'); $('#shortN').textContent = short.length; sb.hidden = !(st.type === 'creator' || short.length);
-  if (!onRank) { renderHow(); $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${LB.ok} of ${LB.scanned} tracked accounts scored.`; return; }
+  if (!onRank) { renderHow(); $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${rankedCount()} accounts ranked of ${LB.scanned} tracked.`; return; }
   $('#how').innerHTML = '';
   renderIntro();
   renderMeds(sc, um);
@@ -164,7 +170,7 @@ function render() {
   renderYou(k, sc);
   renderLook(sc);
   renderList(k, sc, um, label);
-  $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${LB.ok} of ${LB.scanned} tracked accounts scored. Saves, shares, Stories and paid reach are not public, so they are not counted.`;
+  $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${rankedCount()} accounts ranked of ${LB.scanned} tracked. Saves, shares, Stories and paid reach are not public, so they are not counted.`;
 }
 
 
@@ -263,21 +269,21 @@ function renderHow() {
   $('#how').innerHTML = `
   <div class="hh">
     <div class="eyebrow">How the score works</div>
-    <h1>Who's <em>hot</em> and who's not. Here's exactly how we call it.</h1>
+    <h1>Who's <em>hot</em> right now. Here's exactly how we call it.</h1>
     <p class="lead">Heat is a score from 0 to 100. It shows how an account's audience behaves compared with similar accounts, once you adjust for size. No opinion, no hand-picking. Same maths for every account, every refresh.</p>
     <p class="hp">Right now it covers <b>${N} ranked accounts</b> across <b>${nGroups} groups</b>, built from public Instagram posts over the last ${LB.days} days.</p>
   </div>
 
   <h2>What a score means</h2>
-  <p>50 is the middle. It means an account performs like the median account in its group. Above 50 beats the middle. Below 50 trails it. Scores top out in the ${Math.floor(top / 10) * 10}s because beating the middle on every part, by a wide margin, is rare. The highest score today is ${top}.</p>
+  <p>50 is the middle. It means an account performs like the median account in its group. Above 50 beats the middle. Below 50 has room to climb. Scores top out in the ${Math.floor(top / 10) * 10}s because beating the middle on every part, by a wide margin, is rare. The highest score today is ${top}.</p>
   <div class="scale">
     ${sRow('a', '90 to 100', 'Elite', 'Well ahead of the group on almost every part. Rare.', c90)}
     ${sRow('a', '75 to 89', 'Strong', 'Clearly ahead of the group. Worth studying.', c75)}
     ${sRow('a', '60 to 74', 'Ahead', 'Beats the middle. Healthy and growing audience behaviour.', c60)}
     ${sRow('p', '40 to 59', 'In the pack', 'Close to the middle of the group. Most accounts sit here.', c40)}
-    ${sRow('b', 'Under 40', 'Chasing', 'Trails the group. The audience is quieter than it should be for its size.', c0)}
+    ${sRow('b', 'Under 40', 'Chasing', 'The most room to grow. Accounts this size usually get more from each post.', c0)}
   </div>
-  <p class="hp">On the leaderboard, <b>Ahead</b> means Heat 60 or more, <b>In the pack</b> is 40 to 59, and <b>Chasing</b> is under 40. "Hot" means Ahead. "Not" means Chasing.</p>
+  <p class="hp">On the leaderboard, <b>Ahead</b> means Heat 60 or more, <b>In the pack</b> is 40 to 59, and <b>Chasing</b> is under 40.</p>
 
   <h2>The formula</h2>
   <p>Four parts. Each one is the account's number, judged for its size, divided by the group median. A 1.0 means "same as the middle". A 2.0 means "twice the middle". Then we weight them and scale so the middle lands on 50.</p>
@@ -323,19 +329,19 @@ function renderHow() {
     <div><b>Giveaway-driven accounts aren't ranked</b><p>If comments are more than 15% of likes, the posts are almost certainly giveaways ("comment to win"). That isn't real audience demand, so the account is shown as Not ranked.</p></div>
     <div><b>Size-adjusted</b><p>Engagement is judged against what is normal for that follower count. Small accounts aren't handed an easy win, and big ones aren't penalised for scale.</p></div>
     <div><b>Public data only</b><p>Everything comes from public posts. No private analytics, no panels, no guesses about saves or shares.</p></div>
-    <div><b>Last ${LB.days} days</b><p>A rolling window. Old wins don't prop an account up, and a quiet month shows up.</p></div>
+    <div><b>Last ${LB.days} days</b><p>Recent work only, so every account starts fresh and a good run shows up fast. A few very busy accounts are scored on their latest 200 posts, and we say so on their page.</p></div>
   </div>
 
   <h2>What it can't see</h2>
   <p>Public likes, comments and Reel views only. No saves, shares, Stories, paid reach or sales. An account can have a strong brand and a low Heat if its audience is quiet on the feed. Heat shows audience response, not business results.</p>
-  <p class="hp">${unr} accounts are tracked but not scored. That happens when an account has under 5K followers, fewer than 5 own posts in the window, hides its likes, has gone quiet, or posts mostly collabs. They show on the leaderboard as "Not ranked", with the reason.</p>
+  <p class="hp">${unr} accounts are tracked but not scored. That happens when an account has under 5K followers, fewer than 5 own posts in the window, hides its likes on more than a third of its posts, has no recent posts, or posts mostly collabs. They show on the leaderboard as "Not ranked", with the reason.</p>
 
   <h2>Common questions</h2>
   <div class="faq">
     <details><summary>Does posting more make the score higher?</summary><p>Only a little. Posting frequency adjusts the Community part, and only up to about 12 posts a month. ${big ? `In ${flat} of the ${big} groups with 10 or more ranked accounts, posting more often did not line up with higher engagement for size.` : ''} More posts doesn't beat better posts.</p></details>
     <details><summary>Why is a small account ahead of a huge one?</summary><p>Because we judge engagement against size. A 20K account with a very active audience can beat a 2M account whose audience barely reacts. That's the point of the score.</p></details>
     <details><summary>What does "Early read" mean?</summary><p>The account has fewer than ${EARLY_POSTS} own posts in ${LB.days} days. A few posts can be a lucky run or an unlucky one, so we nudge the score towards 50 until we have seen more. The fewer the posts, the bigger the nudge. It never hides an account that has 5 or more posts.</p></details>
-    <details><summary>Why does my account say "Not ranked"?</summary><p>One of these: under 5K followers, fewer than 5 own posts in ${LB.days} days, likes hidden, no recent posts, or recent posts that are collabs owned by someone else. The reason is shown on the row.</p></details>
+    <details><summary>Why does my account say "Not ranked"?</summary><p>One of these: under 5K followers, fewer than 5 own posts in ${LB.days} days, likes hidden on more than a third of its posts, no recent posts, or recent posts that are collabs owned by someone else. The reason is shown on the row.</p></details>
     <details><summary>Does a high score mean good for sales?</summary><p>No. It shows how the audience responds to content. It's a strong signal for creator and competitor research, but it doesn't see clicks, revenue or paid reach.</p></details>
     <details><summary>Can I compare a brand with a creator?</summary><p>Not directly. Brands and creators behave differently, so each has its own size curve and its own groups. Compare brand with brand, creator with creator.</p></details>
     <details><summary>How often does it update?</summary><p>Each refresh scans the accounts again. The data on this page runs to ${dateLabel}.</p></details>
@@ -408,7 +414,7 @@ function renderLook(sc) {
 }
 
 // advice() lives in insights.js
-const todoHtml = list => `<div class="todo">${list.map(x => `<div class="todo-i"><b class="${x.k}">${x.k === 'gap' ? 'Gap' : x.k === 'win' ? 'Strength' : 'Note'}</b><p>${x.t}</p></div>`).join('')}</div>`;
+const todoHtml = list => `<div class="todo">${list.map(x => `<div class="todo-i"><b class="${x.k}">${x.k === 'gap' ? 'Opportunity' : x.k === 'win' ? 'Strength' : 'Note'}</b><p>${x.t}</p></div>`).join('')}</div>`;
 
 function postsHtml(b, title) {
   if (!b.top || !b.top.length) return '';
@@ -435,7 +441,7 @@ function renderYou(k, sc) {
     <div class="you-top">
       <div class="big ${bd}">${me.heatScore}</div>
       <div><div class="eyebrow">${st.type === 'creator' ? 'Your stats' : 'Your position'}</div><h2>${esc(me.name)} <span class="bandw ${bd}" style="margin-left:6px">${BAND[bd]}</span></h2>
-        <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.</p></div>
+        <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. ${me.rank <= me.pn / 2 ? `Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.` : ''}</p></div>
       <div class="acts"><button class="btn" data-report="${me.hd}">One-page report</button><button class="btn o" data-card="${me.hd}">Social cards</button><button class="btn o" data-act="rivals">Compare with rivals</button><button class="btn o" data-act="noyou">Clear</button></div>
     </div>
     <div class="stats">
@@ -499,7 +505,7 @@ function renderList(k, sc, um, label) {
   $('#rows').innerHTML = html;
   const more = $('#more');
   if (list.length > LIM) { more.hidden = false; more.textContent = st.all ? 'Show top 10 only' : `Show all ${list.length}`; } else more.hidden = true;
-  $('#note').textContent = um.length && st.band !== 'u' ? `${um.length} more tracked but not ranked: under 5K followers, fewer than ${MIN_POSTS} posts in ${LB.days} days, hidden likes, or inactive.` : '';
+  $('#note').textContent = um.length && st.band !== 'u' ? `${um.length} more tracked but not ranked: under 5K followers, fewer than ${MIN_POSTS} posts in ${LB.days} days, likes hidden, or no recent posts. Tap one to see what it needs to join.` : '';
 }
 
 // ── drawer ────────────────────────────────────────────────────
@@ -516,7 +522,7 @@ function openDrawer(hd) {
     d.innerHTML = `<button class="dx" data-act="close" aria-label="Close">×</button>
       <div class="dh">${avHtml(b)}<div><h2>${esc(b.name)}</h2><p>${esc(b.handle)} · ${esc(tierShort(b))} tier · ${fmtK(b.followers)} followers</p></div></div>
       <div class="heat" style="gap:10px"><span class="pill ${bd}" style="font-size:24px">${b.heatScore}</span><span class="bandw ${bd}">${BAND[bd]}</span></div>
-      <p class="verdict">#${b.rank} of ${b.pn} in ${esc(b.ladderLabel)}. ${b.heatScore >= 60 ? 'Clear of most of the group.' : b.heatScore < 40 ? 'Below the middle of the group right now.' : 'Level with the middle of the group.'}</p>
+      <p class="verdict">#${b.rank} of ${b.pn} in ${esc(b.ladderLabel)}. ${b.heatScore >= 60 ? 'Clear of most of the group.' : b.heatScore < 40 ? 'Plenty of room to climb.' : 'Level with the middle of the group.'}</p>
       <div class="dact" style="margin:4px 0 18px"><button class="btn" data-report="${b.hd}">One-page report</button><button class="btn o" data-card="${b.hd}">Social cards</button></div>
       <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
         <div class="stat"><div class="k">Engagement</div><div class="v" style="font-size:20px">${pct(b.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
@@ -524,7 +530,7 @@ function openDrawer(hd) {
         <div class="stat"><div class="k">Posts a month</div><div class="v" style="font-size:20px">${P(b.posts30d)}</div><div class="d eq">estimate</div></div>
       </div>
       ${b.commentDepthRatio > 0.15 ? '<p class="note">Very high comment ratio. This often comes from giveaway or contest posts, so treat the conversation number with care.</p>' : ''}
-      ${(L => L.length ? `<div class="dsec"><h3>What stands out</h3>${todoHtml(L)}</div>` : '')(advice(b))}
+      ${(L => L.length ? `<div class="dsec"><h3>What we noticed</h3>${todoHtml(L)}</div>` : '')(advice(b))}
       ${postsHtml(b)}
       <div class="dsec bars"><h3>How the score is built</h3>${bars.map(([n, v, m]) => `<div class="br"><span>${n}${m >= 1.995 ? ` <small style="opacity:.6;white-space:nowrap">${m.toFixed(1)}× the group, capped</small>` : ''}</span><div class="tr"><i style="width:${v == null ? 0 : Math.max(0, Math.min(100, v))}%"></i></div><span class="nv">${v == null ? 'n/a' : Math.round(Math.min(100, v))}</span></div>`).join('')}
         <p class="note" style="margin-top:4px">Each bar is 0 to 100 against this group, judged for the account's size. 50 is the group median. 100 means double the median or more.</p></div>
@@ -575,11 +581,10 @@ const best = (L, f) => { const m = Math.max(...L.map(f)); return L.filter(a => f
 const signed = (n, u, dp) => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(dp || 0) + u;
 function cmpVerdict(L) {
   const me = L[0], riv = L.slice(1), ahead = riv.filter(r => r.engDepthRate > me.engDepthRate), top = riv.slice().sort((a, b) => b.engDepthRate - a.engDepthRate)[0];
-  let s = `<b>${esc(me.name)}</b> earns ${pct(me.engDepthRate, 2)} per post`;
-  if (!ahead.length) s += `, the most in this set. Closest is ${esc(top.name)} at ${pct(top.engDepthRate, 2)}.`;
-  else s += `, behind ${ahead.length} of ${riv.length}. ${esc(top.name)} leads at ${pct(top.engDepthRate, 2)}, ${Math.round((top.engDepthRate / me.engDepthRate - 1) * 100)}% higher.`;
-  const talk = riv.slice().sort((a, b) => b.commentDepthRatio - a.commentDepthRatio)[0];
-  if (talk.commentDepthRatio > me.commentDepthRatio * 1.15 && talk.commentDepthRatio <= 0.15) s += ` ${esc(talk.name)} gets more conversation: ${pct(talk.commentDepthRatio * 100)} of likes become comments, against ${pct(me.commentDepthRatio * 100)}.`;
+  let s = !ahead.length ? `<b>${esc(me.name)}</b> leads this set on engagement at ${pct(me.engDepthRate, 2)} per post. ${esc(top.name)} is next at ${pct(top.engDepthRate, 2)}.`
+    : `${esc(top.name)} sets the mark on engagement at ${pct(top.engDepthRate, 2)} per post. <b>${esc(me.name)}</b> is at ${pct(me.engDepthRate, 2)}.`;
+  const talk = L.slice().filter(a => a.commentDepthRatio <= 0.15).sort((a, b) => b.commentDepthRatio - a.commentDepthRatio)[0];
+  if (talk) s += ` ${talk === me ? `<b>${esc(me.name)}</b>` : esc(talk.name)} gets the most conversation: ${pct(talk.commentDepthRatio * 100)} of likes become comments.`;
   return s;
 }
 function openCmp() {
@@ -587,7 +592,7 @@ function openCmp() {
   const L = cmp.map(h => ALLBY[h]), me = L[0];
   const bH = best(L, a => a.heatScore), bE = best(L, a => a.engDepthRate), bC = best(L, a => a.commentDepthRatio <= 0.15 ? a.commentDepthRatio : 0), bF = best(L, a => a.followers);
   const maxE = Math.max(...L.map(a => a.engDepthRate));
-  const gap = (a, v, ref, u, dp) => a.hd === me.hd ? '<div class="s">You</div>' : `<div class="s" style="color:${v - ref >= 0 ? 'var(--signal)' : 'var(--green-ink)'}">${signed(v - ref, u, dp)} vs you</div>`;
+  const gap = (a, v, ref, u, dp) => a.hd === me.hd ? '<div class="s">You</div>' : `<div class="s" >${signed(v - ref, u, dp)} vs you</div>`;
   const mixed = new Set(L.map(a => a.ladder)).size > 1;
   const cell = h => `<td>${h}</td>`;
   const post = a => a.top && a.top[0] ? `<a href="${esc(a.top[0].url)}" target="_blank" rel="noopener" style="color:var(--text)"><b>${fmtK(a.top[0].l)}</b> likes · ${esc(FMT_NAME[a.top[0].f] || '')}</a><div class="s">${esc((a.top[0].cap || '').slice(0, 70))}</div>` : '<div class="s">n/a</div>';

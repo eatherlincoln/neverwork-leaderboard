@@ -2,7 +2,7 @@
 // ═══ ONE-PAGE REPORT ═══════════════════════════════════════════
 // A 1920x1080 slide a social manager can put in front of their boss: how we compare, what changed, what worked, what to try.
 // Same rule as insights.js: only this account's and its rivals' own numbers. No Reel reach until a full scan runs on plays only.
-const REP = { W: 1920, H: 1080, M: 90, bg: '#F5F3EA', ink: '#161713', mid: '#45443C', dim: '#6B6A60', line: '#D9D5C7', up: '#4B7000', dn: '#B53F18', soft: 'rgba(126,184,1,.18)' };
+const REP = { W: 1920, H: 1080, M: 90, bg: '#F5F3EA', ink: '#161713', mid: '#45443C', dim: '#6B6A60', line: '#D9D5C7', up: '#4B7000', soft: 'rgba(126,184,1,.18)' };
 const wordNum = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six'][n] || String(n);
 const darkLogo = () => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null);
   i.src = URL.createObjectURL(new Blob([LOGO.replace(/currentColor/g, REP.ink).replace('<svg ', '<svg width="800" height="125" ')], { type: 'image/svg+xml' })); });
@@ -11,27 +11,22 @@ const darkLogo = () => new Promise(res => { const i = new Image(); i.onload = ()
 function reportFacts(b) {
   const riv = rivalsFor(b), L = [b, ...riv], ch = change(b), kind = b.btype === 'creator' ? 'accounts' : b.btype === 'media' ? 'outlets' : 'brands';
   const comp = riv.map(r => [r, change(r).likes]).filter(x => x[1] != null);
-  let head, sub = [];
-  if (ch.likes != null && Math.abs(ch.likes) >= 5) {
-    head = `Likes per post are ${ch.likes > 0 ? 'up' : 'down'} ${Math.abs(ch.likes).toFixed(0)}% since the ${prevDate()} scan.`;
-    if (comp.length >= 2) {
-      const all = [ch.likes, ...comp.map(x => x[1])], n = wordNum(comp.length + 1);
-      if (ch.likes < 0 && ch.likes === Math.min(...all)) sub.push(`That’s the biggest drop of the ${n} ${kind} we can compare.`);
-      else if (ch.likes > 0 && ch.likes === Math.max(...all)) sub.push(`That’s the biggest rise of the ${n} ${kind} we can compare.`);
-      else { const beat = comp.filter(x => x[1] < ch.likes).length; sub.push(`That’s a better result than ${beat} of the ${comp.length} rivals we can compare.`); }
-    }
-  } else if (ch.likes != null) head = `Likes per post are steady at ${fmtN(b.avgLikes)}.`;
-  else head = `A typical post earns ${fmtN(b.avgLikes)} likes.`;
-  if (riv.length) {
-    const by = L.slice().sort((p, q) => vsSize(q) - vsSize(p)), pos = by.indexOf(b) + 1;
-    sub.push(pos === 1 ? `Best of the ${wordNum(L.length)} on engagement for its size.` : `Number ${pos} of ${L.length} on engagement for its size.`);
-    const f = riv.map(r => change(r).followers).filter(v => v != null);
-    if (ch.followers != null && f.length >= 2) {
-      const down = f.filter(v => v < 0).length;
-      if (ch.followers < -0.05) sub.push(`Followers fell ${Math.abs(ch.followers).toFixed(1)}%${down === f.length ? ', and every rival lost followers too.' : `, along with ${down} of ${f.length} rivals.`}`);
-      else if (ch.followers > 0.05) sub.push(`Followers grew ${ch.followers.toFixed(1)}%${down ? `, while ${down} of ${f.length} rivals lost some.` : '.'}`);
-    }
-  }
+  // Lead with the best true thing. Anything that slipped is still on the slide, in the table and as a target, never spun as a win.
+  const sub = [], post = b.top && b.top[0], x = post && b.avgLikes ? post.l / b.avgLikes : 0;
+  const by = L.slice().sort((p, q) => vsSize(q) - vsSize(p)), pos = by.indexOf(b) + 1, folR = riv.map(r => change(r).followers).filter(v => v != null);
+  const cands = [
+    [ch.likes >= 5, `Likes per post are up ${Math.abs(ch.likes || 0).toFixed(0)}% since the ${hasPrev() ? prevDate() : ''} scan.`, 'likes'],
+    [riv.length >= 2 && pos === 1, `Number one of ${wordNum(L.length)} for engagement at its size.`, 'size'],
+    [ch.followers >= 2, `Followers are up ${Math.abs(ch.followers || 0).toFixed(1)}% since the ${hasPrev() ? prevDate() : ''} scan.`, 'followers'],
+    [x >= 2, `The best post earned ${ratioTxt(x)} the usual likes.`, 'post'],
+    [true, `A typical post earns ${fmtN(b.avgLikes)} likes.`, 'typical']];
+  const [, head, led] = cands.find(c => c[0]);
+  if (led === 'likes' && comp.length >= 2 && ch.likes === Math.max(ch.likes, ...comp.map(c => c[1]))) sub.push(`That’s the biggest rise of the ${wordNum(comp.length + 1)} ${kind} we can compare.`);
+  if (led !== 'size' && riv.length >= 2 && pos <= Math.ceil(L.length / 2)) sub.push(`Number ${pos} of ${L.length} for engagement at its size.`);
+  if (ch.likes <= -10) sub.push(`A typical post earns ${fmtN(b.avgLikes)} likes, from ${fmtN(ch.wasLikes)} at the ${prevDate()} scan, so that’s the number to win back.`);
+  else if (vsSize(b) < 0.9) sub.push(`Normal for this size is about ${fmtN(expectedER(b) / 100 * b.followers)} likes and comments a post, so there’s room to grow from ${fmtN(b.avgLikes + b.avgComments)}.`);
+  if (led !== 'followers' && ch.followers >= 0.5) sub.push(`Followers grew ${ch.followers.toFixed(1)}%.`);
+  else if (ch.followers < -0.05 && folR.length >= 2 && folR.every(v => v < 0)) sub.push(`Followers eased ${Math.abs(ch.followers).toFixed(1)}%, in line with every rival here.`);
   const mine = b.top && b.top[0], th = theme(b), hit = rivalHit(b, riv), f = formatFinding(b);
   const worked = mine ? { p: mine, line: `${fmtK(mine.l)} likes${b.avgLikes ? `, ${ratioTxt(mine.l / b.avgLikes)} the usual` : ''} · ${FMT_NAME[mine.f] || 'Post'}, ${shortDate(mine.d)}` } : null;
   const rival = hit ? { r: hit.r, p: hit.p, line: `${fmtK(hit.p.l)} likes${hit.x >= 1.5 ? `, ${ratioTxt(hit.x)} their usual` : ''} · ${FMT_NAME[hit.p.f] || 'Post'}, ${shortDate(hit.p.d)}` } : null;
@@ -43,7 +38,7 @@ function reportFacts(b) {
 }
 
 function renderReport(b, F, media) {
-  const { W, H, M, bg, ink, mid, dim, line, up, dn, soft } = REP, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const { W, H, M, bg, ink, mid, dim, line, up, soft } = REP, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d'); x.textBaseline = 'alphabetic'; x.fillStyle = bg; x.fillRect(0, 0, W, H);
   const put = (t, X, Y, font, col, al) => { x.font = font; x.fillStyle = col; x.textAlign = al || 'left'; x.fillText(t, X, Y); x.textAlign = 'left'; };
   // header
@@ -65,7 +60,7 @@ function renderReport(b, F, media) {
     else { x.fillStyle = line; x.fillRect(M, y, TW - 10, 1); }
     let nm = a.name; x.font = (me ? '700' : '400') + ' 26px ' + CARD_SANS; while (x.measureText(nm).width > 235 && nm.length > 3) nm = nm.slice(0, -2) + '…'; 
     put(nm, M, by, (me ? '700' : '400') + ' 26px ' + CARD_SANS, ink);
-    const mv = (v, dp) => [moveTxt(v, dp), v == null || Math.abs(v) < (dp ? 0.05 : 0.5) ? dim : v > 0 ? up : dn];
+    const mv = (v, dp) => k.isNew ? ['New', dim] : [moveTxt(v, dp), v == null || Math.abs(v) < (dp ? 0.05 : 0.5) ? dim : v > 0 ? up : mid];
     const vals = prev ? [[fmtN(a.avgLikes), ink], mv(k.likes), [ratioTxt(vsSize(a)), ink], [fmtK(a.followers), ink], mv(k.followers, 1)] : [[fmtN(a.avgLikes), ink], [ratioTxt(vsSize(a)), ink], [fmtK(a.followers), ink]];
     vals.forEach(([t, col], j) => put(t, M + cols[j][0], by, (me || j === 0 ? '700' : '400') + ' 26px ' + CARD_SANS, col, 'right'));
   });
@@ -87,7 +82,7 @@ function renderReport(b, F, media) {
   x.fillStyle = line; x.fillRect(M, H - 122, W - 2 * M, 1);
   const overlap = prev ? Math.max(0, Math.round(LB.days - (GEN - new Date(PREV_LB.generatedAt)) / 864e5)) : 0;
   put(`Likes per post is a typical post, viral outliers trimmed. For its size: likes and comments against accounts with similar followers, 1.0× is normal.`, M, H - 86, '400 18px ' + CARD_SANS, dim);
-  put(`${prev ? `The two scans share about ${overlap} days, so read changes as a signal. n/a: too few posts in one scan. ` : ''}Public posts only: no paid reach, saves, shares or Stories.`, M, H - 58, '400 18px ' + CARD_SANS, dim);
+  put(`${prev ? `The two scans share about ${overlap} days, so read changes as a signal. n/a: not a fair match. New: joined since. ` : ''}Public posts only: no paid reach, saves, shares or Stories.`, M, H - 58, '400 18px ' + CARD_SANS, dim);
   put(`Brand Heat ${b.heatScore}, #${b.rank} of ${b.pn} ${groupNoun(b)}`, W - M, H - 86, '700 18px ' + CARD_SANS, ink, 'right');
   put('leaderboard.thisisneverwork.com', W - M, H - 58, '400 18px ' + CARD_SANS, dim, 'right');
   return c;
