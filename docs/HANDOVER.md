@@ -1,4 +1,4 @@
-# Brand Heat leaderboard: handover (29 Dec 2026)
+# Brand Heat leaderboard: handover (30 Dec 2026)
 
 This file lives in two places and they must match: `docs/HANDOVER.md` in the repo and `claude/HANDOVER.md` in the Claude Project. They drifted apart between 22 Oct and 13 Nov. Update both at the end of a session.
 
@@ -12,13 +12,23 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 ## Workflow rules
 - Code or layout change: scan unticked, `only` empty (free rebuild).
 - New accounts: scan ticked, `only` = handles.
-- Never leave `only` empty with scan ticked. Full scan costs about $15-25. The live form still defaults to scan ticked (fixed on `preview/boss-report`).
+- Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form now defaults to scan unticked.
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
+
+## 30 Dec 2026: live, full scan done
+- `preview/boss-report` merged to `main` and live (Lincoln's go-ahead). Everything in the two 29 Dec sections below is now live.
+- Test run #40 (4 accounts), then full scan #41, about 45 minutes. 449 of 493 scored, 371 ranked. 414 accounts post Reels and all of them have play counts (99.8% of Reels). Data to 30 Dec. 23,481 posts pulled.
+- Stitching works live: WSL covers 64 days now and should reach 90 next scan. Complex, Hypebeast, GQ, Sneaker News and Sneaker Freaker cover 3 to 35 days.
+- 5 failed, no recent own posts: oliver.martin, nicolasmuellair, wibmerfabio, lairdhamiltonsurf, gearpatrol.
+- No Climber cards this month, on purpose: November mixed views and plays.
+- The automatic scan is STILL PAUSED. Do not resume it before 1 Jan, or it pays for a second full scan two days after this one. Suggested: resume in January for 1 Feb.
+- Rivals tab edits by Lincoln are flowing through.
+- Heat formula, proposed, waiting on Lincoln: the live one can drop when likes rise. With 20% more likes and nothing else changed, 153 of 371 accounts lose Heat, because half the score leans on comments per like. It also uses fixed size steps for comments. Proposed: likes 40, comments 30, Reel views 30, each against normal for its size and the group's middle, square-rooted so 50 is the middle and 100 is four times it. Zero accounts drop in the same test. Steadier between the 4 and 30 Dec scans (average move 3.0 against 3.9). Correlation with today's Heat 0.90. Quiksilver 29 to 29, DHD 49 to 50, Oakley Surf becomes surf #1, The Mad Hueys #1 to #5, Empire Ave 56 to 49.
 
 ## 29 Dec 2026: scan paused, Reel fix, rivals and one-page report
 **Automatic scan is PAUSED** (Lincoln, 29 Dec; on `main`). The schedule in `monthly-refresh.yml` is commented out. Uncomment two lines to resume. Manual runs still work.
 
-Everything else is on branch `preview/boss-report`, NOT live. Waiting on Lincoln's sign-off. Tim to check the copy.
+Everything else went live on 30 Dec. Tim to check the copy in the first week of January.
 - Reel views: plays only (`videoPlayCount`), never `videoViewCount`. Every account now goes through the post scraper, because the profile scraper returns no plays (that is why 68 accounts showed 0). Live test 29 Dec on 3 of them: 8 of 8 Reels had plays. A full scan stops and publishes nothing if over 3% of accounts with Reels have no plays; the rejected results are kept as a GitHub artifact for 14 days. Rows carry `reels`, `reelsPlays`, `scannedAt`; the file carries `views: 'plays'`.
 - The published data is still the 4 Dec scan. The 68 blanks only fill in on the next scan.
 - Climber: places gained on accounts ranked in both months, only if Heat didn't fall, never when the two months used different Reel figures. 77 cards down to 63. After the first plays-only scan there are no Climber cards that month, on purpose.
@@ -29,7 +39,7 @@ Everything else is on branch `preview/boss-report`, NOT live. Waiting on Lincoln
 - "Big but quiet" replaced by "On the up". Conversation is judged for size everywhere, matching the score. "Rolling 90 days" now says "Data to 4 Dec 2026". The worked example shows the few-posts adjustment.
 - Workflow form now defaults to scan unticked (on the branch).
 
-## 29 Dec 2026 (later): the numbers dialled in. Same branch, NOT live
+## 29 Dec 2026 (later): the numbers dialled in. Live since 30 Dec
 Lincoln's calls: hide accounts that hide likes; rivals editable in the Sheet; always talk about the data positively; Tim checks copy; Lincoln will feed Instagram news and updates to use in the advice.
 - Positive tone rule: lead with the best true thing. A drop is still shown as a number and worded as a target, never hidden or spun. No red for falls. "Gap" is now "Opportunity".
 - Hidden likes: over a third of posts hidden = not ranked, with the reason on the row. 16 accounts drop out (Cotopaxi, McTavish, Worship Supplies, Catch Surf, Wasted Talent, Pilgrim, TCSS and others). Ranked accounts 382 to 366. They stay in Master and rejoin if they show likes.
