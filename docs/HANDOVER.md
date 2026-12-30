@@ -15,8 +15,8 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 - Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form now defaults to scan unticked.
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
 
-## 30 Dec 2026 (evening): four questions, four numbers. On the same private preview, NOT live
-Lincoln approved these on 30 Dec for `preview/heat-v2`.
+## 30 Dec 2026 (evening): four questions, four numbers. LIVE
+Lincoln put `preview/heat-v2` live on 30 Dec so people can test it. Everything in this section and the next is on `main`.
 - Heat stays the headline. Beside it on every account: share of attention, shares per 1,000 views, and trend.
 - Share of attention: an account's share of the likes and of the Reel views its rival set earned in 90 days, averaged. Counts everything, so the post count sits beside it. Never shown for a whole group, because WSL takes 87% of surf brand likes. `attention()` in `insights.js`.
 - Shares: `pipeline/shares.js` reads each ranked account's latest 30 own Reels (3+ days old) after a scan. First run 30 Dec: 4,748 of 4,760 Reels, $8.50, 371 accounts, 286 with a rate (needs 5 Reels). Uses Instagram plays only. Saves are never stored, because the repo is public. Not part of Heat. A failed share scan keeps last month's figures and doesn't hold up the board. It runs after full scans only, not `only=` runs.
@@ -26,16 +26,15 @@ Lincoln approved these on 30 Dec for `preview/heat-v2`.
 - "Who runs this" on the How page: Lincoln runs NeverWork, does marketing at DHD and owns Empire Ave. Lincoln to decide on also naming Wood Surfboards, Stab and Bellroy.
 - Lincoln is looking into: showing every post behind a score, a "something look wrong?" link, a public change log with one formula change a year at most, and five brands checking our numbers against their Insights.
 
-## 30 Dec 2026 (later): new Heat formula on a private preview, NOT live
-Branch `preview/heat-v2`. Waiting on Lincoln to check the rankings. `main` still runs the old formula.
+## 30 Dec 2026 (later): new Heat formula. LIVE since 30 Dec evening
 - Heat = likes 40, comments 30, Reel views 30. Each is per post, against normal for its size, against the middle of its group, then square-rooted. 50 is the middle, 71 is double, 100 is four times. No Reels: likes and comments share the 30. The few-posts nudge is unchanged. Posting more no longer affects Heat.
 - The score now lives in one file, `pipeline/model.js`. `base-live.html` and the patches in `build2.py` are no longer used.
 - `pipeline/test-model.js` runs before every build and stops it if more likes, comments or views could lower a score, or if account size starts leaking into Heat.
 - Checked on the 30 Dec data by raising each account's likes, comments and views 20% one at a time and re-ranking its group: 0 falls. Typical Heat is 50 to 52 at every size. Average move from the live score 3.9, 57 of 371 accounts change band.
 - Moves: Oakley Surf 71 to 82 (#1), The Mad Hueys 74 to 67 (#1 to #5), Quiksilver 29 to 29, DHD 49 to 50, Empire Ave 56 to 50 (still #8), Stab 79 to 70 (still #2). Biggest rises are media and streetwear: Free Skate 66 to 94, The Cool Hunter 67 to 92.
 - Table, account panel, compare, shortlist, cards, one-page report and the How page all use the same three numbers now.
-- Phone rankings: names were cut to one letter (also on live). Fixed on this branch only.
-- If it goes live: update `docs/brand-heat-explained.pdf/.png`, which show the old formula.
+- Phone rankings: names were cut to one letter (also on live). Fixed.
+- Still to do: update `docs/brand-heat-explained.pdf/.png`, which show the old formula. Don't send them out until then.
 - Tested against shares and saves (120 accounts, Reels): Heat agrees at 0.70 and 0.68. The live formula ties with it. Claude's advice: keep shares out of Heat, show them as their own stat. Detail in the Project doc `heat-vs-shares-saves-2026-12-30.md`.
 
 ## 30 Dec 2026: live, full scan done
