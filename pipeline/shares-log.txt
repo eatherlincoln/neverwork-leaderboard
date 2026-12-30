@@ -1,1 +1,9 @@
 79 scans, 371 of 390 accounts with Reels, 4760 Reels, about $8.71
+gHtNEqH7QWk3e4RiS SUCCEEDED $1.39
+JTfhNtjpKwUGEWTSe SUCCEEDED $1.33
+Oy0FruLLS89NxYabZ SUCCEEDED $1.47
+jwyAP6RVe5w1dyhES SUCCEEDED $1.37
+cPCE6k9J0sIaoTTkp SUCCEEDED $1.47
+AheRuWg8KHakmRIMr SUCCEEDED $1.47
+4748 of 4760 came back, 48 with no share count
+shares.json: 371 accounts, 286 with a rate
