@@ -16,15 +16,15 @@ function reportFacts(b) {
   const by = L.slice().sort((p, q) => vsSize(q) - vsSize(p)), pos = by.indexOf(b) + 1, folR = riv.map(r => change(r).followers).filter(v => v != null);
   const cands = [
     [ch.likes >= 5, `Likes per post are up ${Math.abs(ch.likes || 0).toFixed(0)}% since the ${hasPrev() ? prevDate() : ''} scan.`, 'likes'],
-    [riv.length >= 2 && pos === 1, `Number one of ${wordNum(L.length)} for engagement at its size.`, 'size'],
+    [riv.length >= 2 && pos === 1, `Number one of ${wordNum(L.length)} for likes at its size.`, 'size'],
     [ch.followers >= 2, `Followers are up ${Math.abs(ch.followers || 0).toFixed(1)}% since the ${hasPrev() ? prevDate() : ''} scan.`, 'followers'],
     [x >= 2, `The best post earned ${ratioTxt(x)} the usual likes.`, 'post'],
     [true, `A typical post earns ${fmtN(b.avgLikes)} likes.`, 'typical']];
   const [, head, led] = cands.find(c => c[0]);
   if (led === 'likes' && comp.length >= 2 && ch.likes === Math.max(ch.likes, ...comp.map(c => c[1]))) sub.push(`That’s the biggest rise of the ${wordNum(comp.length + 1)} ${kind} we can compare.`);
-  if (led !== 'size' && riv.length >= 2 && pos <= Math.ceil(L.length / 2)) sub.push(`Number ${pos} of ${L.length} for engagement at its size.`);
+  if (led !== 'size' && riv.length >= 2 && pos <= Math.ceil(L.length / 2)) sub.push(`Number ${pos} of ${L.length} for likes at its size.`);
   if (ch.likes <= -10) sub.push(`A typical post earns ${fmtN(b.avgLikes)} likes, from ${fmtN(ch.wasLikes)} at the ${prevDate()} scan, so that’s the number to win back.`);
-  else if (vsSize(b) < 0.9) sub.push(`Normal for this size is about ${fmtN(expectedER(b) / 100 * b.followers)} likes and comments a post, so there’s room to grow from ${fmtN(b.avgLikes + b.avgComments)}.`);
+  else if (vsSize(b) < 0.9) sub.push(`Normal for this size is about ${fmtN(b.avgLikes / b.x.likes)} likes a post, so there’s room to grow from ${fmtN(b.avgLikes)}.`);
   if (led !== 'followers' && ch.followers >= 0.5) sub.push(`Followers grew ${ch.followers.toFixed(1)}%.`);
   else if (ch.followers < -0.05 && folR.length >= 2 && folR.every(v => v < 0)) sub.push(`Followers eased ${Math.abs(ch.followers).toFixed(1)}%. Every rival here eased too.`);
   const mine = b.top && b.top[0], th = theme(b), hit = rivalHit(b, riv), f = formatFinding(b);
@@ -81,7 +81,7 @@ function renderReport(b, F, media) {
   // footer
   x.fillStyle = line; x.fillRect(M, H - 122, W - 2 * M, 1);
   const overlap = prev ? Math.max(0, Math.round(LB.days - (GEN - new Date(PREV_LB.generatedAt)) / 864e5)) : 0;
-  put(`Likes per post is a typical post, viral outliers trimmed. For its size: likes and comments against accounts with similar followers, 1.0× is normal.`, M, H - 86, '400 18px ' + CARD_SANS, dim);
+  put(`Likes per post is a typical post, viral outliers trimmed. For its size: likes against accounts with similar followers, 1.0× is normal.`, M, H - 86, '400 18px ' + CARD_SANS, dim);
   put(`${prev ? `The two scans share about ${overlap} days, so read changes as a signal. n/a: not a fair match. New: joined since. ` : ''}Public posts only: no paid reach, saves, shares or Stories.`, M, H - 58, '400 18px ' + CARD_SANS, dim);
   put(`Brand Heat ${b.heatScore}, #${b.rank} of ${b.pn} ${groupNoun(b)}`, W - M, H - 86, '700 18px ' + CARD_SANS, ink, 'right');
   put('leaderboard.thisisneverwork.com', W - M, H - 58, '400 18px ' + CARD_SANS, dim, 'right');

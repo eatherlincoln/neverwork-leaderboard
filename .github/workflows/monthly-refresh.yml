@@ -103,7 +103,7 @@ jobs:
         run: pip install -q pillow; python3 pipeline/cache_card_media.py pipeline/leaderboard.json "" .
 
       - name: Build the site
-        run: python3 pipeline/build2.py pipeline/base-live.html pipeline/leaderboard.json pipeline/logo_line.txt pipeline/v2.html pipeline/app.js index.html
+        run: node pipeline/test-model.js && python3 pipeline/build2.py pipeline/leaderboard.json pipeline/logo_line.txt pipeline/v2.html pipeline/app.js index.html
 
       - name: Publish
         run: |

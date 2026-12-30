@@ -7,6 +7,9 @@
 > The old model still runs inside `pipeline/engine.js` during a scan, but only its raw numbers reach the site
 > (likes, comments, Reel views, posts, formats, top posts). Its score and grade are written to `leaderboard.json` and never shown.
 
+> **Heat v2 (30 Dec 2026):** likes 40, comments 30, Reel views 30, in `pipeline/model.js`, explained at the top of that file.
+> It replaces the four-part score. The "Few posts" section below still applies; "Size-adjusted Reach and Quality" is history.
+
 # IG-Analysis — methodology (retired model)
 
 How every number is calculated, and why. Built on the NeverWork "Brand Heat"

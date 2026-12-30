@@ -14,6 +14,6 @@ To run it by hand, go to GitHub > Actions > Monthly leaderboard refresh > Run wo
 - Never tick "scan" with `only` empty. That is the full scan (about $15-25).
 
 Logos live in `brand-logos/<handle>.png|jpg`. A brand without one shows its Instagram avatar.
-Site code lives in `pipeline/` (`v2.html`, `insights.js`, `app.js`, `cards.js`, `report.js`). The scoring model is cut out of `base-live.html` and patched by `build2.py`, so don't delete `base-live.html`.
+Site code lives in `pipeline/` (`v2.html`, `insights.js`, `app.js`, `cards.js`, `report.js`). The score itself is in `model.js`; `test-model.js` checks it before every build. `base-live.html` held the old score and is no longer read.
 
 Not used by the live site: `classifier.js` and `baselines.js` (old IG-Analysis; `engine.js` still loads them during a scan, so leave them until the engine is trimmed).

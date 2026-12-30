@@ -66,9 +66,6 @@ function climbed(b) {
 const missingViews = b => !!(b.fmt && b.fmt.reel && b.fmt.reel.n > 0 && !(b.avgReelViews > 0));
 
 // ── what its own posts show ───────────────────────────────────
-// Conversation judged for size, the same way the score does it, so the number and the score bar can't disagree.
-const convX = b => b.med && b.med.tierAdjCDR > 0 ? b.tierAdjCDR / b.med.tierAdjCDR : 1;
-
 // Reels v carousels on this account only. The gap has to hold with AND without its single best post, so one hit can't decide it.
 function formatFinding(b) {
   if (!b.fmt || b.hidden) return null;
@@ -118,9 +115,9 @@ function advice(b) {
     out.push({ k: 'fact', t: `${you} ${postsWord(f.hi)} earn ${ratioTxt(f.x)} what your ${postsWord(lo)} do. You posted ${share} ${postsWord(f.hi)} and ${f.hi === 'reel' ? f.carousels : f.reels} ${postsWord(lo)}.` });
   } else if (f && f.level && b.heatScore < 60) out.push({ k: 'fact', t: `${you} Reels and carousels earn about the same, so you can pick whichever suits the story.` });
   // Good news first, then the number to go after. The facts stay the same: a drop is stated as a drop, with a target beside it.
-  const goal = expectedER(b) / 100 * b.followers, nowEng = b.avgLikes + b.avgComments;
+  const goal = b.avgLikes / b.x.likes;
   if (ch.likes <= -10) out.push({ k: 'gap', t: `Your typical post earned ${fmtN(ch.wasLikes)} likes at the ${prevDate()} scan and earns ${fmtN(b.avgLikes)} now. Getting back there is a ${((ch.wasLikes / b.avgLikes - 1) * 100).toFixed(0)}% lift.` });
-  else if (nowEng < goal * 0.9) out.push({ k: 'gap', t: `Accounts your size typically get ${fmtN(goal)} likes and comments on a post. You get ${fmtN(nowEng)}, so there’s room to grow.` });
+  else if (b.x.likes < 0.9) out.push({ k: 'gap', t: `Normal for your size is about ${fmtN(goal)} likes a post. You get ${fmtN(b.avgLikes)}, so there’s room to grow.` });
   const h = rivalHit(b, riv);
   if (h && mine && h.p.l > mine.l * 1.5 && out.length < 3) out.push({ k: 'fact', t: `${esc(h.r.name)} had the biggest post among your rivals: ${fmtK(h.p.l)} likes on ${shortDate(h.p.d)}.${capLine(h.p, 80) ? ` “${esc(capLine(h.p, 80))}”` : ''}` });
   const main = out.slice(0, 3);
@@ -139,7 +136,7 @@ function rivalsHtml(b) {
       ${L.map(a => { const c = change(a), me = a === b; return `<tr class="${me ? 'me' : ''}"><td>${me ? `<b>${esc(a.name)}</b>` : `<button class="lk" data-open="${a.hd}">${esc(a.name)}</button>`}</td><td><b>${fmtN(a.avgLikes)}</b></td>${hasPrev() ? `<td>${mv(c.likes, 0, c)}</td>` : ''}<td>${ratioTxt(vsSize(a))}</td><td>${fmtK(a.followers)}</td>${hasPrev() ? `<td>${mv(c.followers, 1, c)}</td>` : ''}<td>${me ? '' : `<button class="rx" data-rvrm="${a.hd}" aria-label="Remove ${esc(a.name)} from your rivals">×</button>`}</td></tr>`; }).join('')}
     </tbody></table></div>` : '<p class="note">No rivals picked yet.</p>'}
     <div class="rvadd">${riv.length < MAX_RIVALS ? `<select data-rvadd aria-label="Add a rival"><option value="">+ Add a rival</option>${opts.map(a => `<option value="${a.hd}">${esc(a.name)} (${esc(a.handle)})</option>`).join('')}</select>` : '<span class="note" style="margin:0">Five is the limit. Remove one to swap.</span>'}${rivalEdits[b.hd] ? '<button class="linkbtn" data-act="rvreset">Back to our picks</button>' : ''}</div>
-    <p class="note">Likes per post is a typical post, with viral outliers trimmed. For its size: 1.0× is normal for that follower count.${hasPrev() ? ` The two 90-day windows overlap, so read changes as a signal. New means it joined after the last scan. n/a means the two scans aren’t a fair match, usually too few posts in one.` : ''}${b.capped || b.seen >= 195 && b.cover == null ? ` ${esc(b.name)} posts so often that this covers its last ${b.own} posts, about ${Math.round(b.cover || b.own / b.posts30d * 30)} days.` : ''}</p></div>`;
+    <p class="note">Likes per post is a typical post, with viral outliers trimmed. For its size: likes against accounts with similar followers, 1.0× is normal.${hasPrev() ? ` The two 90-day windows overlap, so read changes as a signal. New means it joined after the last scan. n/a means the two scans aren’t a fair match, usually too few posts in one.` : ''}${b.capped || b.seen >= 195 && b.cover == null ? ` ${esc(b.name)} posts so often that this covers its last ${b.own} posts, about ${Math.round(b.cover || b.own / b.posts30d * 30)} days.` : ''}</p></div>`;
 }
 document.addEventListener('click', e => {
   const x = e.target.closest('[data-rvrm]'), r = e.target.closest('[data-act="rvreset"]'); if ((!x && !r) || !st.you) return;

@@ -15,6 +15,17 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 - Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form now defaults to scan unticked.
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
 
+## 30 Dec 2026 (later): new Heat formula on a private preview, NOT live
+Branch `preview/heat-v2`. Waiting on Lincoln to check the rankings. `main` still runs the old formula.
+- Heat = likes 40, comments 30, Reel views 30. Each is per post, against normal for its size, against the middle of its group, then square-rooted. 50 is the middle, 71 is double, 100 is four times. No Reels: likes and comments share the 30. The few-posts nudge is unchanged. Posting more no longer affects Heat.
+- The score now lives in one file, `pipeline/model.js`. `base-live.html` and the patches in `build2.py` are no longer used.
+- `pipeline/test-model.js` runs before every build and stops it if more likes, comments or views could lower a score, or if account size starts leaking into Heat.
+- Checked on the 30 Dec data by raising each account's likes, comments and views 20% one at a time and re-ranking its group: 0 falls. Typical Heat is 50 to 52 at every size. Average move from the live score 3.9, 57 of 371 accounts change band.
+- Moves: Oakley Surf 71 to 82 (#1), The Mad Hueys 74 to 67 (#1 to #5), Quiksilver 29 to 29, DHD 49 to 50, Empire Ave 56 to 50 (still #8), Stab 79 to 70 (still #2). Biggest rises are media and streetwear: Free Skate 66 to 94, The Cool Hunter 67 to 92.
+- Table, account panel, compare, shortlist, cards, one-page report and the How page all use the same three numbers now.
+- Phone rankings: names were cut to one letter (also on live). Fixed on this branch only.
+- If it goes live: update `docs/brand-heat-explained.pdf/.png`, which show the old formula.
+
 ## 30 Dec 2026: live, full scan done
 - `preview/boss-report` merged to `main` and live (Lincoln's go-ahead). Everything in the two 29 Dec sections below is now live.
 - Test run #40 (4 accounts), then full scan #41, about 45 minutes. 449 of 493 scored, 371 ranked. 414 accounts post Reels and all of them have play counts (99.8% of Reels). Data to 30 Dec. 23,481 posts pulled.

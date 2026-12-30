@@ -2,7 +2,7 @@
 // ═══ REPORT CARDS v3 ═══════════════════════════════════════════
 // Three true angles on one account, built in the browser from the month's data.
 // Nobody makes these by hand: every number below comes from LB (this month) and PREV_LB (last month).
-//   Engagement : multiple of the engagement expected for its size (falls back to rank)
+//   Likes      : multiple of the likes normal for its size (falls back to rank)
 //   Climber    : places gained since last month on accounts ranked in both months (only if Heat didn't fall)
 //   Best post  : best post's likes as a multiple of its typical post
 // Status (Ahead / In the pack / Chasing) and rank sit on every card, so no card can oversell.
@@ -33,12 +33,9 @@ const rankIn = (L, v, b) => 1 + L.filter(a => a.hd !== b.hd && v(a) > v(b)).leng
 function badgesFor(b, card) {
   const sc = scored(b.ladder), out = [];
   const firm = (b.own || 0) >= BADGE_MIN_POSTS;
-  const reels = sc.filter(a => a.hasReels && a.reachSz != null);
-  const conv = sc.filter(a => a.commentDepthRatio <= 0.15);
-  const cand = [{ k: 'eng', r: rankIn(sc, vsSize, b), n: sc.length, label: 'Engagement for its size', x: vsSize(b), xl: 'engagement for its size' }];
-  if (b.hasReels && b.reachSz != null && reels.length >= 5) cand.push({ k: 'reach', r: rankIn(reels, a => a.reachSz, b), n: reels.length, label: 'Reel reach in ' + groupNoun(b), x: b.med.reachSz && b.reachSz != null ? b.reachSz / b.med.reachSz : 0, xl: 'the Reel reach for its size' });
-  if (b.commentDepthRatio <= 0.15 && conv.length >= 5) cand.push({ k: 'conv', r: rankIn(conv, convX, b), n: conv.length, label: 'Conversation in ' + groupNoun(b), x: convX(b), xl: 'the conversation for its size' });
-  if (card && card.id === 'engagement' && card.title === 'Engagement') cand.shift();
+  const cand = PARTS.filter(p => b.x[p.k] != null).map(p => { const L = sc.filter(a => a.x[p.k] != null);
+    return { k: p.k, r: rankIn(L, a => a.x[p.k], b), n: L.length, label: p.label + ' for its size', x: b.x[p.k], xl: 'the ' + (p.k === 'views' ? 'Reel views' : p.k) + ' for its size' }; }).filter(c => c.n >= 5);
+  if (card && card.id === 'likes') cand.shift();
   if (firm) cand.filter(c => c.r <= 3).sort((p, q) => p.r - q.r).forEach(c => out.push({ big: '#' + c.r, label: c.label, on: true }));
   cand.filter(c => !out.some(o => o.label === c.label) && c.x >= 1.2).sort((p, q) => q.x - p.x)
       .forEach(c => out.push({ big: ratioTxt(c.x), label: c.xl, on: true }));
@@ -49,7 +46,7 @@ function badgesFor(b, card) {
 }
 function cardsFor(b) {
   const cards = [], x = vsSize(b), top = b.top && b.top[0];
-  if (x >= 1.1) cards.push({ id: 'engagement', title: 'Engagement', hero: { num: ratioTxt(x).replace('×', ''), post: 'x' }, sub: 'the engagement of ' + kindNoun(b) + ' its size.' });
+  if (x >= 1.1) cards.push({ id: 'likes', title: 'Likes', hero: { num: ratioTxt(x).replace('×', ''), post: 'x' }, sub: 'the likes of ' + kindNoun(b) + ' its size.' });
   const up = climbed(b);
   if (up > 0)
     cards.push({ id: 'climber', title: 'Climber', hero: { pre: 'up', num: String(up) }, sub: (up === 1 ? 'place' : 'places') + ' up the ' + groupNoun(b) + ' ranks since ' + PREV_MONTH() + '.' });

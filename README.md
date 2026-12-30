@@ -28,4 +28,4 @@ It's picked up on the next run.
 
 ## Running locally
 `APIFY_TOKEN=xxxx node pipeline/build-leaderboard.js --out pipeline/leaderboard.json`
-then `NW_DEPLOY="$PWD" python3 pipeline/build2.py pipeline/base-live.html pipeline/leaderboard.json pipeline/logo_line.txt pipeline/v2.html pipeline/app.js index.html`
+then `NW_DEPLOY="$PWD" python3 pipeline/build2.py pipeline/leaderboard.json pipeline/logo_line.txt pipeline/v2.html pipeline/app.js index.html`

@@ -85,22 +85,7 @@ function rankGroups(groups) {
   return out;
 }
 Object.assign(INDUSTRY_DATA, buildGroups(LB.buckets));
-// Expected engagement for a given size, fitted from the data itself (log-log), per account type.
-(function fit() {
-  TYPES.forEach(t => {
-    const pts = [];
-    Object.values(INDUSTRY_DATA).forEach(d => d.brands.forEach(b => {
-      if (b.btype !== t || b.tracked || b.followers < MICRO_THRESHOLD || b.own < MIN_POSTS) return;
-      const er = (b.avgLikes + b.avgComments) / b.followers * 100;
-      if (er > 0) { pts.push([Math.log(b.followers), Math.log(er)]); (ER_PTS[t] = ER_PTS[t] || []).push([Math.log(b.followers), er, b.handle]); }
-      const rm = rawMetrics(b); M_KEYS.forEach(k => { if (rm[k] > 0) { M_PTS[t] = M_PTS[t] || {}; (M_PTS[t][k] = M_PTS[t][k] || []).push([Math.log(b.followers), rm[k], b.handle]); } });
-    }));
-    if (pts.length < 12) return;
-    const n = pts.length, mx = pts.reduce((s,p)=>s+p[0],0)/n, my = pts.reduce((s,p)=>s+p[1],0)/n;
-    const sxx = pts.reduce((s,p)=>s+(p[0]-mx)**2,0), sxy = pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
-    const b1 = sxy / sxx; ER_FIT[t] = { a: my - b1 * mx, b: b1, n };
-  });
-})();
+setNorms(Object.values(INDUSTRY_DATA).flatMap(d => d.brands));
 Object.entries(rankGroups(INDUSTRY_DATA)).forEach(([k, r]) => {
   ALLRANKED[k] = r; r.forEach(b => { b.hd = b.handle.replace('@',''); ALLBY[b.hd] = b; });
 });
@@ -114,27 +99,17 @@ const DISCS = DISC_ORDER.filter(d => TYPES.some(t => hasLadder(d, t)));
 const scored = k => ALLRANKED[k].filter(b => !b.isMicro);
 const rankedCount = () => Object.keys(ALLRANKED).reduce((n, k) => n + scored(k).length, 0);
 const unranked = k => ALLRANKED[k].filter(b => b.isMicro);
-function spearman(a, b) {
-  const rk = v => { const o = v.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]); const r = Array(v.length); o.forEach((p,i)=>r[p[1]]=i); return r; };
-  const ra = rk(a), rb = rk(b), n = a.length, ma = (n-1)/2;
-  let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++) { c += (ra[i]-ma)*(rb[i]-ma); va += (ra[i]-ma)**2; vb += (rb[i]-ma)**2; }
-  return c / Math.sqrt(va * vb);
-}
-const vsSize = b => b.engDepthRate / expectedER(b);
-function engMul(b) {
-  const x = vsSize(b);
+// One comparison everywhere: this account against its group, with size taken out. The same number the score uses.
+const vsSize = b => b.x.likes;
+function mul(x) {
+  if (x == null) return { c: 'eq', t: 'No Reels to count' };
   if (x >= 1.1) return { c: 'up', t: '▲ ' + ratioTxt(x) + ' for its size' };
   if (x <= 0.9) return { c: 'eq', t: ratioTxt(x) + ' for its size' };
-  return { c: 'eq', t: '≈ typical for size' };
+  return { c: 'eq', t: '≈ normal for its size' };
 }
-function ctlMul(b, sc) {
-  if (b.commentDepthRatio > 0.15) return { c: 'eq', t: 'Giveaway-level' };
-  const x = convX(b);   // judged for size, the same way the score does it
-  if (x >= 1.15) return { c: 'up', t: '▲ ' + ratioTxt(x) + ' for its size' };
-  if (x <= 0.85) return { c: 'eq', t: ratioTxt(x) + ' for its size' };
-  return { c: 'eq', t: '≈ typical for size' };
-}
-const tierShort = b => b.tierName.replace(/-tier$/, '');
+const partVal = (b, k) => k === 'likes' ? fmtN(b.avgLikes) : k === 'comments' ? fmtN(b.avgComments) : b.hasReels ? fmtK(b.avgReelViews) : 'n/a';
+const partCell = (b, k) => { const m = mul(b.x[k]); return `<div class="v">${partVal(b, k)}</div><div class="d ${m.c}">${m.t}</div>`; };
+const tierShort = b => b.tierName;
 
 // ── state ─────────────────────────────────────────────────────
 const st = { type: 'brand', disc: 'Surf', you: null, band: 'all', all: false };
@@ -147,8 +122,8 @@ try { short = JSON.parse(localStorage.getItem('nw-short') || '[]').filter(h => A
 const saveShort = () => { try { localStorage.setItem('nw-short', JSON.stringify(short)); } catch (e) {} };
 let modalMode = '';
 const SIZES = [['any', 'Any size', 0, Infinity], ['s', 'Under 25K', 0, 25e3], ['m', '25K to 100K', 25e3, 1e5], ['l', '100K to 500K', 1e5, 5e5], ['xl', '500K and up', 5e5, Infinity]];
-const SORTS = [['heat', 'Heat'], ['eng', 'Engagement for its size'], ['fol', 'Followers'], ['act', 'Posts a month'], ['conv', 'Conversation']];
-const sortVal = { heat: b => b.heatScore, eng: b => vsSize(b), fol: b => b.followers, act: b => b.posts30d || 0, conv: b => b.commentDepthRatio > 0.15 ? 0 : convX(b) };
+const SORTS = [['heat', 'Heat'], ['likes', 'Likes for its size'], ['comments', 'Comments for its size'], ['views', 'Reel views for its size'], ['fol', 'Followers'], ['act', 'Posts a month']];
+const sortVal = { heat: b => b.heatExact, likes: b => b.x.likes, comments: b => b.x.comments, views: b => b.x.views || 0, fol: b => b.followers, act: b => b.posts30d || 0 };
 
 // ── rendering ─────────────────────────────────────────────────
 function render() {
@@ -209,7 +184,7 @@ function renderIntro() {
     <div class="isteps">
       <div class="istep"><div class="n">01</div><h3>Same data for everyone</h3><p>Public likes, comments and Reel views from the last ${LB.days} days. Nobody sends us their own numbers, and nobody gets a say in how they're scored.</p></div>
       <div class="istep"><div class="n">02</div><h3>Size is taken out</h3><p>Big accounts always get lower engagement rates, so each account is judged against accounts close to its size. ${esc(I.small.name)} (${fmtK(I.small.followers)} followers) and ${esc(I.big.name)} (${fmtK(I.big.followers)}) are both in this month's top 10.</p></div>
-      <div class="istep"><div class="n">03</div><h3>Four parts, one score</h3><p>Engagement 35%, Reach 25%, Community 25%, Interaction quality 15%. 50 is the middle of the group. No part counts for more than double the middle, so one viral post can't carry a score.</p></div>
+      <div class="istep"><div class="n">03</div><h3>Three things, one score</h3><p>Likes 40%, comments 30%, Reel views 30%. 50 is the middle of the group. More of any of them can only help, and one viral post can't carry a score.</p></div>
     </div>
     <div class="iproof">
       <div><h3>Does a bigger audience buy a better score? <em>No.</em></h3>
@@ -218,7 +193,7 @@ function renderIntro() {
         <tbody>${B.map(b => `<tr><td>${b.label}</td><td class="n"><span class="bar" style="width:${Math.max(4, Math.round(b.er / erMax * 70))}px"></span>${pct(b.er, 2)}</td><td class="n"><span class="bar g" style="width:${Math.round(b.heat / 100 * 70)}px"></span>${b.heat}</td></tr>`).join('')}</tbody></table>
     </div>
     <div class="icta">
-      <button class="btn" data-act="gofind">Find an account and get its report card</button>
+      <button class="btn" data-act="gofind">Find an account and see how it stacks up</button>
       <button class="btn o" data-how>How the score works</button>
       <button class="ihide" data-act="hideintro">Hide this</button>
       <p class="note">Heat measures how an audience responds on Instagram. It isn't sales or brand value. Saves, shares and Stories aren't public, so they aren't counted.</p>
@@ -252,17 +227,7 @@ function renderHow() {
   // worked example: leader of the biggest group
   const bigK = Object.keys(INDUSTRY_DATA).sort((x, y) => scored(y).length - scored(x).length)[0];
   const ex = scored(bigK).find(b => b.commentDepthRatio <= 0.15 && b.own >= 8) || scored(bigK)[0], exLabel = INDUSTRY_DATA[bigK].label;
-  const W = [['Engagement for size', 0.35, ex.engIdx], ['Reach', 0.25, ex.reachIdx], ['Community', 0.25, ex.activityIdx], ['Interaction quality', 0.15, ex.iqIdx]];
-  const pts = W.map(r => r[1] * r[2] * 50), sum = pts.reduce((s, v) => s + v, 0);
-  const idxTxt = v => v >= 1.995 ? '2.0× (capped)' : v.toFixed(2) + '×';
-  // does posting more line up with engagement? count groups with 10+ ranked
-  let big = 0, flat = 0;
-  Object.keys(INDUSTRY_DATA).forEach(k => {
-    const s = scored(k).filter(b => b.posts30d > 0);
-    if (s.length < 10) return; big++;
-    const r = spearman(s.map(b => b.posts30d), s.map(b => vsSize(b)));
-    if (r < 0.3) flat++;
-  });
+  const nudge = ex.heatExact - PARTS.reduce((t, p) => t + (ex.pts[p.k] || 0), 0);
   const sRow = (cls, rg, t, d, n) => `<div class="srow ${cls}"><div class="rg">${rg}</div><div class="tx"><b>${t}</b><span>${d}</span></div><div class="ct2">${n} ${n === 1 ? 'account' : 'accounts'} now</div></div>`;
   const grp = Object.keys(INDUSTRY_DATA).filter(k => scored(k).length).sort((x, y) => scored(y).length - scored(x).length)
     .map(k => `<tr><td><b>${esc(INDUSTRY_DATA[k].label)}</b></td><td class="n">${scored(k).length}</td><td class="n">${unranked(k).length}</td><td class="n">${scored(k)[0].heatScore}</td></tr>`).join('');
@@ -275,7 +240,7 @@ function renderHow() {
   </div>
 
   <h2>What a score means</h2>
-  <p>50 is the middle. It means an account performs like the median account in its group. Above 50 beats the middle. Below 50 has room to climb. Scores top out in the ${Math.floor(top / 10) * 10}s because beating the middle on every part, by a wide margin, is rare. The highest score today is ${top}.</p>
+  <p>50 is the middle. It means an account performs like the median account in its group. Above 50 beats the middle. Below 50 has room to climb. The highest score today is ${top}.</p>
   <div class="scale">
     ${sRow('a', '90 to 100', 'Elite', 'Well ahead of the group on almost every part. Rare.', c90)}
     ${sRow('a', '75 to 89', 'Strong', 'Clearly ahead of the group. Worth studying.', c75)}
@@ -286,38 +251,26 @@ function renderHow() {
   <p class="hp">On the leaderboard, <b>Ahead</b> means Heat 60 or more, <b>In the pack</b> is 40 to 59, and <b>Chasing</b> is under 40.</p>
 
   <h2>The formula</h2>
-  <p>Four parts. Each one is the account's number, judged for its size, divided by the group median. A 1.0 means "same as the middle". A 2.0 means "twice the middle". Then we weight them and scale so the middle lands on 50.</p>
-  <div class="wbar" role="img" aria-label="Engagement for size 35 percent, Reach 25 percent, Community 25 percent, Interaction quality 15 percent"><i>35%</i><i>25%</i><i>25%</i><i>15%</i></div>
-  <div class="wleg"><span><b>35%</b> Engagement for size</span><span><b>25%</b> Reach</span><span><b>25%</b> Community</span><span><b>15%</b> Interaction quality</span></div>
-  <div class="fline">Heat = ( Engagement × 0.35 + Reach × 0.25 + Community × 0.25 + Quality × 0.15 ) × 50<br>Each part = account (for its size) ÷ group median, capped at 2.0. Heat is capped at 100.<br>Few posts? Heat is nudged towards 50 by posts ÷ (posts + 4). At 12 posts an account keeps three-quarters of its distance from 50, at 30 about nine-tenths.</div>
-
-  <h2>The four parts</h2>
-  <div class="mcards">
-    <div class="mcard"><div class="top"><h3>Engagement for size</h3><span class="wt">35%</span></div><div class="q">Does the audience react as much as it should at this size?</div>
-      <p>We take the typical post's likes plus comments and divide by followers. Then we compare it with what accounts of the same size normally get. Big accounts always get a lower rate, so a small account is held to a higher bar than a huge one.</p>
-      <div class="ex"><span class="lb">Example</span>An account with 20K followers gets 2.4% engagement. Accounts that size typically get 1.2%. That is <b>2.0× for its size</b>, so this part scores the maximum.</div></div>
-    <div class="mcard"><div class="top"><h3>Reach</h3><span class="wt">25%</span></div><div class="q">How many followers actually watch?</div>
-      <p>Average Reel views divided by followers, compared with what accounts of the same size normally get. Small accounts usually reach a bigger share of their followers than huge ones, so size is taken out. It shows if content travels past the people who already follow. Views count every play, the same figure Instagram shows on a Reel. Accounts with no Reels, or where Instagram didn’t give us a view count, get a neutral 1.0 here, so they are not punished or rewarded.</p>
-      <div class="ex"><span class="lb">Example</span>10K followers, Reels average 15K views. Reach is <b>1.5× followers</b>. Accounts that size typically get 0.6×, and the group's middle is 1.0× on that scale. That is <b>2.5× for its size</b>, so this part scores the maximum.</div></div>
-    <div class="mcard"><div class="top"><h3>Community</h3><span class="wt">25%</span></div><div class="q">Do people talk, and does the account keep showing up?</div>
-      <p>Comments per like, adjusted for size, then lifted or trimmed by how often the account posts (up to about 12 posts a month). Comments take more effort than a like, so they say more about a real audience. Accounts where comments are over 15% of likes are left unranked, because giveaways inflate that.</p>
-      <div class="ex"><span class="lb">Example</span>40 comments for every 1,000 likes is a 4% ratio. If the typical ratio at that size is 2.5%, that is <b>1.6×</b>. Posting 3 times a month instead of 12 trims it by about 20%.</div></div>
-    <div class="mcard"><div class="top"><h3>Interaction quality</h3><span class="wt">15%</span></div><div class="q">Is the attention deep or shallow?</div>
-      <p>A mix of comment rate, engagement depth, and how many Reel viewers go on to like, each judged for the account's size. With Reels the mix is 40 / 30 / 20 / 10. Without Reels it is 50 / 35 / 15. The 10 or 15 is a neutral placeholder.</p>
-      <div class="ex"><span class="lb">Example</span>Comment rate 1.2× the median, depth 1.0×, view-to-like 0.8×. Quality works out near <b>1.0×</b>, which is a score of 50 on this part.</div></div>
+  <p><b>Heat looks at likes, comments and Reel views, and compares them with accounts the same size. 50 is the middle of the group.</b> That's all of it.</p>
+  <div class="wbar" role="img" aria-label="Likes 40 percent, comments 30 percent, Reel views 30 percent"><i>Likes 40%</i><i>Comments 30%</i><i>Reel views 30%</i></div>
+  <div class="mcards three">
+    <div class="mcard"><div class="top"><h3>Likes</h3><span class="wt">40%</span></div><p>Likes on a typical post. The biggest share, because every post earns them.</p></div>
+    <div class="mcard"><div class="top"><h3>Comments</h3><span class="wt">30%</span></div><p>Comments on a typical post. Fewer people comment than like, so it counts for a lot.</p></div>
+    <div class="mcard"><div class="top"><h3>Reel views</h3><span class="wt">30%</span></div><p>Average views per Reel, the same figure Instagram shows. No Reels? Likes and comments carry the score, so nobody is marked down for it.</p></div>
   </div>
+  <div class="hbox"><b>More can only help.</b> Extra likes, comments or views never lower a score.<br><br><b>Size is taken out first.</b> A 20K account is measured against what's normal around 20K, and a 2M account against what's normal around 2M.<br><br><b>What the numbers mean.</b> On each part, 50 is the middle, 71 is double the middle and 100 is four times it. It stops at four times, so one freak number can't carry a score.</div>
 
   <h2>A real account, step by step</h2>
-  <p>This is <b>${esc(ex.name)}</b>, the top-ranked account in ${esc(exLabel)} that isn't giveaway-driven. Every number below comes from the live data, so it will change when the data does.</p>
-  <table class="wt2"><thead><tr><th>Part</th><th class="n">vs group median</th><th class="n">Weight</th><th class="n">Points</th></tr></thead>
-  <tbody>${W.map((r, i) => `<tr><td><b>${r[0]}</b></td><td class="n">${idxTxt(r[2])}</td><td class="n">${Math.round(r[1] * 100)}%</td><td class="n">${pts[i].toFixed(1)}</td></tr>`).join('')}</tbody>
-  ${ex.heatRaw !== ex.heatScore ? `<tbody><tr><td colspan="3">Nudged towards 50, because this is based on ${ex.own} posts</td><td class="n">${(ex.heatScore - sum).toFixed(1)}</td></tr></tbody>` : ''}<tfoot><tr><td colspan="3">Heat</td><td class="n">${ex.heatScore}</td></tr></tfoot></table>
-  <p class="hp">Points = index × weight × 50. Add them up and round. ${esc(ex.name)} has ${fmtK(ex.followers)} followers and a typical engagement of ${pct(ex.engDepthRate, 2)}, against ${pct(expectedER(ex), 2)} typical at that size.</p>
+  <p>This is <b>${esc(ex.name)}</b>, top of ${esc(exLabel)}, with ${fmtK(ex.followers)} followers. Every number comes from the live data.</p>
+  <table class="wt2"><thead><tr><th>Part</th><th class="n">Per post</th><th class="n">For its size</th><th class="n">Score</th><th class="n">Weight</th><th class="n">Points</th></tr></thead>
+  <tbody>${PARTS.filter(p => ex.x[p.k] != null).map(p => `<tr><td><b>${p.label}</b></td><td class="n">${partVal(ex, p.k)}</td><td class="n">${ex.x[p.k].toFixed(1)}×</td><td class="n">${partScore(ex.x[p.k]).toFixed(0)}</td><td class="n">${Math.round(ex.weights[p.k] * 100)}%</td><td class="n">${ex.pts[p.k].toFixed(1)}</td></tr>`).join('')}
+  <tr><td colspan="5">Nudge towards 50, for being based on ${ex.own} posts</td><td class="n">${nudge.toFixed(1).replace('-', '−')}</td></tr></tbody>
+  <tfoot><tr><td colspan="5">Heat</td><td class="n">${ex.heatScore}</td></tr></tfoot></table>
+  <details class="fine"><summary>The exact maths</summary><div class="fline">Part = 50 × √( account ÷ normal for its size ÷ group middle ), stopping at 100<br>Heat = Likes × 0.4 + Comments × 0.3 + Reel views × 0.3<br>Then nudged towards 50 by posts ÷ (posts + 4). At 12 posts an account keeps three-quarters of its distance from 50, at 30 about nine-tenths.</div></details>
 
-  <h2>Why the group median, and why a 2× cap</h2>
-  <p>Every account is compared with the others in its own group (for example Surf brands, or Snow athletes and creators). A skate shop and a surf label don't get judged against each other, and brands, people and media outlets are never judged against each other.</p>
+  <h2>Who gets compared with who</h2>
+  <p>Every account is scored against its own group, like Surf brands or Snow athletes and creators. Brands, people and media outlets are never judged against each other.</p>
   <p class="hp"><b>Media is scored as one group.</b> All media outlets, whatever the sport, are scored together, then the sport tabs show each outlet's place among its own sport. Splitting the scoring by sport would leave some sports with two or three outlets, and a middle built on three accounts means nothing.</p>
-  <div class="hbox"><b>Median, not average.</b> A few huge accounts can drag an average up and make everyone else look weak. The median is the middle account, so it can't be pulled around by one outlier.<br><br><b>2× cap.</b> No part counts for more than double the median. One freak number (a viral Reel, a giveaway) can't carry a whole score. It keeps the score honest and keeps the top end meaningful.<br><br><b>Why 50 in the middle.</b> A median account scores 1.0 on every part, which is 50 points. Double the median on every part is 100.</div>
   <p class="hp"><b>Scores compare within a group, not across them.</b> A 70 in Surf brands and a 70 in Snow athletes both mean "well ahead of the middle of their own group". They don't mean the same audience size or reach.</p>
   <div class="gtab"><table class="wt2"><thead><tr><th>Group</th><th class="n">Ranked</th><th class="n">Not ranked</th><th class="n">Top Heat</th></tr></thead><tbody>${grp}</tbody></table></div>
   <p class="hp">${sizes.length ? `Groups range from ${sizes[0]} to ${sizes[sizes.length - 1]} ranked accounts. Small groups are directional only, since the median is less stable.` : ''}</p>
@@ -327,7 +280,7 @@ function renderHow() {
     <div><b>Typical post, not the average</b><p>Posts that pull more than three times an account's usual numbers are trimmed, so one viral post can't bend the score.</p></div>
     <div><b>Own posts only</b><p>Collab posts owned by another account don't count towards the account you're looking at.</p></div>
     <div><b>Giveaway-driven accounts aren't ranked</b><p>If comments are more than 15% of likes, the posts are almost certainly giveaways ("comment to win"). That isn't real audience demand, so the account is shown as Not ranked.</p></div>
-    <div><b>Size-adjusted</b><p>Engagement is judged against what is normal for that follower count. Small accounts aren't handed an easy win, and big ones aren't penalised for scale.</p></div>
+    <div><b>Size-adjusted</b><p>Every part is judged against what is normal for that follower count. Small accounts aren't handed an easy win, and big ones aren't penalised for scale.</p></div>
     <div><b>Public data only</b><p>Everything comes from public posts. No private analytics, no panels, no guesses about saves or shares.</p></div>
     <div><b>Last ${LB.days} days</b><p>Recent work only, so every account starts fresh and a good run shows up fast. A few very busy accounts are scored on their latest 200 posts, and we say so on their page.</p></div>
   </div>
@@ -338,17 +291,17 @@ function renderHow() {
 
   <h2>Common questions</h2>
   <div class="faq">
-    <details><summary>Does posting more make the score higher?</summary><p>Only a little. Posting frequency adjusts the Community part, and only up to about 12 posts a month. ${big ? `In ${flat} of the ${big} groups with 10 or more ranked accounts, posting more often did not line up with higher engagement for size.` : ''} More posts doesn't beat better posts.</p></details>
-    <details><summary>Why is a small account ahead of a huge one?</summary><p>Because we judge engagement against size. A 20K account with a very active audience can beat a 2M account whose audience barely reacts. That's the point of the score.</p></details>
+    <details><summary>Does posting more make the score higher?</summary><p>No. Heat looks at a typical post, not how many there are. With very few posts we nudge the score towards 50, because there isn’t much to go on.</p></details>
+    <details><summary>Why is a small account ahead of a huge one?</summary><p>Because we take size out. A 20K account with a very active audience can beat a 2M account whose audience barely reacts. That's the point of the score.</p></details>
     <details><summary>What does "Early read" mean?</summary><p>The account has fewer than ${EARLY_POSTS} own posts in ${LB.days} days. A few posts can be a lucky run or an unlucky one, so we nudge the score towards 50 until we have seen more. The fewer the posts, the bigger the nudge. It never hides an account that has 5 or more posts.</p></details>
     <details><summary>Why does my account say "Not ranked"?</summary><p>One of these: under 5K followers, fewer than 5 own posts in ${LB.days} days, likes hidden on more than a third of its posts, no recent posts, or recent posts that are collabs owned by someone else. The reason is shown on the row.</p></details>
     <details><summary>Does a high score mean good for sales?</summary><p>No. It shows how the audience responds to content. It's a strong signal for creator and competitor research, but it doesn't see clicks, revenue or paid reach.</p></details>
-    <details><summary>Can I compare a brand with a creator?</summary><p>Not directly. Brands and creators behave differently, so each has its own size curve and its own groups. Compare brand with brand, creator with creator.</p></details>
+    <details><summary>Can I compare a brand with a creator?</summary><p>Not directly. Brands and creators behave differently, so each is measured against its own kind. Compare brand with brand, creator with creator.</p></details>
     <details><summary>How often does it update?</summary><p>Each refresh scans the accounts again. The data on this page runs to ${dateLabel}.</p></details>
-    <details><summary>Can the score be gamed?</summary><p>Buying likes or running giveaways can nudge some parts, so we trim outliers, leave giveaway-driven accounts unranked and cap every part at 2×. It can't be ruled out entirely, which is why we show the parts behind each score, not just the number.</p></details>
+    <details><summary>Can the score be gamed?</summary><p>Buying likes or running giveaways can nudge some parts, so we trim outliers, leave giveaway-driven accounts unranked and stop every part at four times the middle. It can't be ruled out entirely, which is why we show the parts behind each score, not just the number.</p></details>
   </div>
 
-  <div class="hcta"><p><b>See it on real accounts.</b> Open any group and click an account to see its four parts.</p><button class="btn" data-act="rankview">Back to the rankings</button></div>`;
+  <div class="hcta"><p><b>See it on real accounts.</b> Open any group and click an account to see its three parts.</p><button class="btn" data-act="rankview">Back to the rankings</button></div>`;
 }
 
 
@@ -356,16 +309,16 @@ function renderMeds(sc, um) {
   const el = $('#meds');
   if (!sc.length) { el.innerHTML = ''; return; }
   const med = a => a.length ? median(a) : null;
-  const eng = med(sc.map(b => b.engDepthRate));
+  const lk = med(sc.map(b => b.avgLikes));
   const rl = sc.filter(b => b.avgReelViews > 0 && b.followers > 0);
-  const reach = rl.length >= 3 ? median(rl.map(b => b.avgReelViews / b.followers * 100)) : null;
+  const reach = rl.length >= 3 ? median(rl.map(b => b.avgReelViews)) : null;
   const pm = sc.reduce((s, b) => s + (b.posts30d || 0), 0);
   const ahead = sc.filter(b => b.heatScore >= 60).length;
   const typeWord = st.type === 'brand' ? 'brands' : st.type === 'media' ? 'outlets' : 'accounts';
   const card = (l, v, s) => `<div class="med"><div class="ml">${l}</div><div class="mv">${v}</div><div class="ms">${s}</div></div>`;
   el.innerHTML =
-    card(`${esc(INDUSTRY_DATA[key()].label)} median engagement`, pct(eng, 2), `Likes + comments per post, as a share of followers · ${sc.length} ${typeWord}`) +
-    card('Median Reel reach', reach == null ? 'n/a' : pct(reach, 0), reach == null ? 'Too few accounts post Reels here' : `Average Reel views as a share of followers · ${rl.length} with Reels`) +
+    card('Likes on a typical post', fmtN(lk), `The middle of ${sc.length} ${typeWord}`) +
+    card('Views on a typical Reel', reach == null ? 'n/a' : fmtK(reach), reach == null ? 'Too few accounts post Reels here' : `The middle of ${rl.length} with Reels`) +
     card('Posts a month', `~${Math.round(pm / sc.length)}<small> each</small>`, `${Math.round(pm)} in total across the group`) +
     card('Ahead of the group', `${ahead}<small>/${sc.length}</small>`, 'Heat 60 or more');
 }
@@ -395,16 +348,16 @@ function lookCards(sc) {
   if (sc.length < 6) return [];
   const pool = sc.filter(b => b.own >= 6).length >= 5 ? sc.filter(b => b.own >= 6) : sc;
   const medF = median(pool.map(b => b.followers)), cards = [];
-  const over = pool.filter(b => b.followers <= medF && b.engIdx >= 1.2).sort((a, b) => b.engIdx - a.engIdx)[0];
+  const over = pool.filter(b => b.followers <= medF && b.x.likes >= 1.2).sort((a, b) => b.x.likes - a.x.likes)[0];
   if (over) cards.push({ cls: 'a', tag: 'Punching above its size', b: over,
-    text: `${pct(over.engDepthRate, 2)} engagement at ${fmtK(over.followers)} followers, ${ratioTxt(vsSize(over))} what is typical at that size.` });
+    text: `${fmtN(over.avgLikes)} likes on a typical post from ${fmtK(over.followers)} followers. That’s ${ratioTxt(over.x.likes)} what’s normal at that size.` });
   // Who is gaining, not who is struggling: nobody shares a page that calls them out.
   const up = pool.filter(b => b !== over).map(b => [b, change(b)]).filter(([, c]) => c.likes >= 10).sort((a, b) => b[1].likes - a[1].likes)[0];
   if (up) cards.push({ cls: 'a', tag: 'On the up', b: up[0],
     text: `A typical post earns ${fmtN(up[0].avgLikes)} likes, up ${up[1].likes.toFixed(0)}% from ${fmtN(up[1].wasLikes)} at the ${prevDate()} scan.` });
-  const talk = pool.filter(b => b.commentDepthRatio <= 0.15 && !cards.some(c => c.b === b)).sort((a, b) => b.commentDepthIdx - a.commentDepthIdx)[0];
-  if (talk) cards.push({ cls: 'n', tag: 'Starts conversations', b: talk,
-    text: `${pct(talk.commentDepthRatio * 100)} of its likes turn into comments. That’s ${ratioTxt(convX(talk))} the group, allowing for size.` });
+  const talk = pool.filter(b => b.commentDepthRatio <= 0.15 && !cards.some(c => c.b === b)).sort((a, b) => b.x.comments - a.x.comments)[0];
+  if (talk && talk.x.comments >= 1.2) cards.push({ cls: 'n', tag: 'Starts conversations', b: talk,
+    text: `${fmtN(talk.avgComments)} comments on a typical post. That’s ${ratioTxt(talk.x.comments)} what’s normal at that size.` });
   return cards;
 }
 function renderLook(sc) {
@@ -436,18 +389,15 @@ function renderYou(k, sc) {
     return;
   }
   const bd = band(me.heatScore);
-  const em = engMul(me), cm = ctlMul(me, sc);
   w.innerHTML = `<div class="you">
     <div class="you-top">
       <div class="big ${bd}">${me.heatScore}</div>
       <div><div class="eyebrow">${st.type === 'creator' ? 'Your stats' : 'Your position'}</div><h2>${esc(me.name)} <span class="bandw ${bd}" style="margin-left:6px">${BAND[bd]}</span></h2>
-        <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. ${me.rank <= me.pn / 2 ? `Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.` : ''}</p></div>
+        <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. ${me.rank <= me.pn / 2 ? `Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.` : ''} ${fmtK(me.followers)} followers, about ${P(me.posts30d)} posts a month.</p></div>
       <div class="acts"><button class="btn" data-report="${me.hd}">One-page report</button><button class="btn o" data-card="${me.hd}">Social cards</button><button class="btn o" data-act="rivals">Compare with rivals</button><button class="btn o" data-act="noyou">Clear</button></div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="k">Engagement</div><div class="v">${pct(me.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
-      <div class="stat"><div class="k">Conversation</div><div class="v">${pct(me.commentDepthRatio * 100)}</div><div class="d ${cm.c}">${cm.t}</div></div>
-      <div class="stat"><div class="k">Followers</div><div class="v">${fmtK(me.followers)}</div><div class="d eq">${esc(tierShort(me))} tier · ~${P(me.posts30d)} posts a month</div></div>
+      ${PARTS.map(p => `<div class="stat"><div class="k">${p.label} per ${p.k === 'views' ? 'Reel' : 'post'}</div>${partCell(me, p.k)}</div>`).join('')}
     </div>
     ${todoHtml(advice(me))}
     ${rivalsHtml(me)}
@@ -458,14 +408,13 @@ function renderYou(k, sc) {
 function rowHtml(b, rank, k, sc) {
   const me = st.you === b.hd;
   const chk = cmp.indexOf(b.hd) >= 0;
-  if (b.isMicro) return `<div class="row unr${me ? ' me' : ''}" data-open="${b.hd}"><div class="rk">–</div><div class="who">${avHtml(b)}<div class="t"><div class="nm">${esc(b.name)}</div><div class="hd">${esc(b.handle)}</div></div></div><div><span class="bandw p">Not ranked</span></div><div class="cell" style="grid-column:span 2"><div class="d eq">${esc(b.microReason)}</div></div><div></div></div>`;
-  const bd = band(b.heatScore), em = engMul(b), cm = ctlMul(b, sc);
+  if (b.isMicro) return `<div class="row unr${me ? ' me' : ''}" data-open="${b.hd}"><div class="rk">–</div><div class="who">${avHtml(b)}<div class="t"><div class="nm">${esc(b.name)}</div><div class="hd">${esc(b.handle)}</div></div></div><div><span class="bandw p">Not ranked</span></div><div class="cell" style="grid-column:span 3"><div class="d eq">${esc(b.microReason)}</div></div><div></div></div>`;
+  const bd = band(b.heatScore);
   return `<div class="row${me ? ' me' : ''}" data-open="${b.hd}">
     <div class="rk">${rank}</div>
     <div class="who">${avHtml(b)}<div class="t"><div class="nm">${esc(b.name)}${me ? '<span class="you-chip">You</span>' : ''}${b.own < EARLY_POSTS ? `<span class="early" title="Only ${b.own} posts in ${LB.days} days, so the score is nudged towards 50 until we see more" style="margin-left:6px;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;border-radius:99px;opacity:.65;white-space:nowrap">Early read</span>` : ''}</div><div class="hd">${esc(b.handle)} · ${fmtK(b.followers)}</div></div></div>
     <div class="heat"><span class="pill ${bd}">${b.heatScore}</span></div>
-    <div class="cell"><div class="v">${pct(b.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
-    <div class="cell"><div class="v">${pct(b.commentDepthRatio * 100)}</div><div class="d ${cm.c}">${cm.t}</div></div>
+    ${PARTS.map(p => `<div class="cell">${partCell(b, p.k)}</div>`).join('')}
     <div class="rowbtns">${b.btype === 'creator' ? `<button class="mini sl${short.indexOf(b.hd) >= 0 ? ' on' : ''}" data-short="${b.hd}">${short.indexOf(b.hd) >= 0 ? '★ Shortlisted' : '☆ Shortlist'}</button>` : ''}<button class="mini${chk ? ' on' : ''}" data-cmp="${b.hd}">${chk ? '✓ Added' : '+ Compare'}</button></div>
   </div>`;
 }
@@ -517,23 +466,19 @@ function openDrawer(hd) {
       <div class="todo"><div class="todo-i"><b class="fact">Not ranked</b><p>${esc(b.microReason)}. ${b.tracked ? 'It is tracked here so the group is complete, but there is nothing fair to score.' : 'A score on this little data would swing on a single post, so it stays off the ladder.'}</p></div></div>${postsHtml(b)}`;
   } else {
     const sc = scored(b.ladder), bd = band(b.heatScore);
-    const em = engMul(b), cm = ctlMul(b, sc);
-    const bars = [['Engagement for size', b.engIdx * 50, b.tierAdjEngRate / (b.med.tierAdjEngRate || 1)], ['Reel reach', b.hasReels && b.med.reachSz ? b.reachIdx * 50 : null, b.reachSz != null && b.med.reachSz ? b.reachSz / b.med.reachSz : 0], ['Conversation + posting', b.activityIdx * 50, (b.med.tierAdjCDR > 0 ? b.tierAdjCDR / b.med.tierAdjCDR : 1) * (0.6 + 0.4 * b.freqBoost)], ['Interaction quality', b.iqScore]];
+    const bars = PARTS.map(p => [`${p.label} <small style="opacity:.6">${Math.round((b.weights[p.k] || 0) * 100)}%</small>`, b.x[p.k] == null ? null : partScore(b.x[p.k])]);
     d.innerHTML = `<button class="dx" data-act="close" aria-label="Close">×</button>
       <div class="dh">${avHtml(b)}<div><h2>${esc(b.name)}</h2><p>${esc(b.handle)} · ${esc(tierShort(b))} tier · ${fmtK(b.followers)} followers</p></div></div>
       <div class="heat" style="gap:10px"><span class="pill ${bd}" style="font-size:24px">${b.heatScore}</span><span class="bandw ${bd}">${BAND[bd]}</span></div>
       <p class="verdict">#${b.rank} of ${b.pn} in ${esc(b.ladderLabel)}. ${b.heatScore >= 60 ? 'Clear of most of the group.' : b.heatScore < 40 ? 'Plenty of room to climb.' : 'Level with the middle of the group.'}</p>
       <div class="dact" style="margin:4px 0 18px"><button class="btn" data-report="${b.hd}">One-page report</button><button class="btn o" data-card="${b.hd}">Social cards</button></div>
       <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
-        <div class="stat"><div class="k">Engagement</div><div class="v" style="font-size:20px">${pct(b.engDepthRate, 2)}</div><div class="d ${em.c}">${em.t}</div></div>
-        <div class="stat"><div class="k">Conversation</div><div class="v" style="font-size:20px">${pct(b.commentDepthRatio * 100)}</div><div class="d ${cm.c}">${cm.t}</div></div>
-        <div class="stat"><div class="k">Posts a month</div><div class="v" style="font-size:20px">${P(b.posts30d)}</div><div class="d eq">estimate</div></div>
+        ${PARTS.map(p => `<div class="stat"><div class="k">${p.label}</div>${partCell(b, p.k)}</div>`).join('')}
       </div>
-      ${b.commentDepthRatio > 0.15 ? '<p class="note">Very high comment ratio. This often comes from giveaway or contest posts, so treat the conversation number with care.</p>' : ''}
+      <div class="dsec bars"><h3>How the score is built</h3>${bars.map(([n, v]) => `<div class="br"><span>${n}</span><div class="tr"><i style="width:${v == null ? 0 : v}%"></i></div><span class="nv">${v == null ? 'n/a' : Math.round(v)}</span></div>`).join('')}
+        <p class="note" style="margin-top:4px">Each bar compares this account with its group, allowing for size. 50 is the middle, 71 is double it, 100 is four times it.${b.x.views == null ? ' No Reel views to count, so likes and comments carry the whole score.' : ''}</p></div>
       ${(L => L.length ? `<div class="dsec"><h3>What we noticed</h3>${todoHtml(L)}</div>` : '')(advice(b))}
       ${postsHtml(b)}
-      <div class="dsec bars"><h3>How the score is built</h3>${bars.map(([n, v, m]) => `<div class="br"><span>${n}${m >= 1.995 ? ` <small style="opacity:.6;white-space:nowrap">${m.toFixed(1)}× the group, capped</small>` : ''}</span><div class="tr"><i style="width:${v == null ? 0 : Math.max(0, Math.min(100, v))}%"></i></div><span class="nv">${v == null ? 'n/a' : Math.round(Math.min(100, v))}</span></div>`).join('')}
-        <p class="note" style="margin-top:4px">Each bar is 0 to 100 against this group, judged for the account's size. 50 is the group median. 100 means double the median or more.</p></div>
       <div class="dact">
         <button class="btn" data-setyou="${b.hd}">${st.you === b.hd ? 'This is your account' : 'Set as my account'}</button>
         ${b.btype === 'creator' ? `<button class="btn o" data-short="${b.hd}">${short.indexOf(b.hd) >= 0 ? '★ On your shortlist' : '☆ Add to shortlist'}</button>` : ''}
@@ -580,29 +525,27 @@ function flash(m) { $('#tmsg').textContent = m; $('#tray').classList.add('on'); 
 const best = (L, f) => { const m = Math.max(...L.map(f)); return L.filter(a => f(a) === m).map(a => a.hd); };
 const signed = (n, u, dp) => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(dp || 0) + u;
 function cmpVerdict(L) {
-  const me = L[0], riv = L.slice(1), ahead = riv.filter(r => r.engDepthRate > me.engDepthRate), top = riv.slice().sort((a, b) => b.engDepthRate - a.engDepthRate)[0];
-  let s = !ahead.length ? `<b>${esc(me.name)}</b> leads this set on engagement at ${pct(me.engDepthRate, 2)} per post. ${esc(top.name)} is next at ${pct(top.engDepthRate, 2)}.`
-    : `${esc(top.name)} sets the mark on engagement at ${pct(top.engDepthRate, 2)} per post. <b>${esc(me.name)}</b> is at ${pct(me.engDepthRate, 2)}.`;
-  const talk = L.slice().filter(a => a.commentDepthRatio <= 0.15).sort((a, b) => b.commentDepthRatio - a.commentDepthRatio)[0];
-  if (talk) s += ` ${talk === me ? `<b>${esc(me.name)}</b>` : esc(talk.name)} gets the most conversation: ${pct(talk.commentDepthRatio * 100)} of likes become comments.`;
+  const me = L[0], riv = L.slice(1), top = riv.slice().sort((a, b) => b.x.likes - a.x.likes)[0], nm = a => a === me ? `<b>${esc(me.name)}</b>` : esc(a.name);
+  let s = me.x.likes >= top.x.likes ? `${nm(me)} leads this set on likes for its size, at ${ratioTxt(me.x.likes)} normal. ${nm(top)} is next at ${ratioTxt(top.x.likes)}.`
+    : `${nm(top)} sets the mark on likes for its size, at ${ratioTxt(top.x.likes)} normal. ${nm(me)} is at ${ratioTxt(me.x.likes)}.`;
+  const lead = k => L.filter(a => a.x[k] != null).sort((a, b) => b.x[k] - a.x[k])[0], c = lead('comments'), v = lead('views');
+  if (c) s += ` Allowing for size, ${nm(c)} leads on comments${v && v !== c ? ` and ${nm(v)} leads on Reel views` : v ? ' and Reel views' : ''}.`;
   return s;
 }
 function openCmp() {
   modalMode = 'cmp';
   const L = cmp.map(h => ALLBY[h]), me = L[0];
-  const bH = best(L, a => a.heatScore), bE = best(L, a => a.engDepthRate), bC = best(L, a => a.commentDepthRatio <= 0.15 ? a.commentDepthRatio : 0), bF = best(L, a => a.followers);
-  const maxE = Math.max(...L.map(a => a.engDepthRate));
+  const bH = best(L, a => a.heatScore), bF = best(L, a => a.followers);
   const gap = (a, v, ref, u, dp) => a.hd === me.hd ? '<div class="s">You</div>' : `<div class="s" >${signed(v - ref, u, dp)} vs you</div>`;
   const mixed = new Set(L.map(a => a.ladder)).size > 1;
   const cell = h => `<td>${h}</td>`;
   const post = a => a.top && a.top[0] ? `<a href="${esc(a.top[0].url)}" target="_blank" rel="noopener" style="color:var(--text)"><b>${fmtK(a.top[0].l)}</b> likes · ${esc(FMT_NAME[a.top[0].f] || '')}</a><div class="s">${esc((a.top[0].cap || '').slice(0, 70))}</div>` : '<div class="s">n/a</div>';
   const hasPosts = L.some(a => a.top && a.top.length);
   $('#mbody').innerHTML = `<div class="mtop"><div><div class="hd">${esc(monthLabel)} competitor comparison</div><h2>${esc(me.name)} vs ${L.length - 1} ${L.length === 2 ? 'rival' : 'rivals'}</h2></div><button class="dx" data-act="closem" aria-label="Close">×</button></div>
-    ${mixed ? '<div class="warn"><b>Different groups.</b> Heat shows standing inside each account’s own group, so it is not like for like across groups. Engagement is the fair raw comparison.</div>' : ''}
+    ${mixed ? '<div class="warn"><b>Different groups.</b> Heat shows standing inside each account’s own group, so it is not like for like across groups. Likes, comments and views are the fair raw comparison.</div>' : ''}
     <div class="ct"><table><thead><tr><th></th>${L.map(a => `<th><div style="font-weight:700">${esc(a.name)}</div><div class="s" style="font-weight:500;text-transform:none;letter-spacing:0">${esc(a.handle)}</div></th>`).join('')}</tr></thead><tbody>
       <tr><td>Heat</td>${L.map(a => cell(`<div class="v ${bH.includes(a.hd) ? 'best' : ''}">${a.heatScore}</div><div class="s">${BAND[band(a.heatScore)]}</div><div class="bar2"><i style="width:${a.heatScore}%"></i></div>${gap(a, a.heatScore, me.heatScore, ' pts')}`)).join('')}</tr>
-      <tr><td>Engagement</td>${L.map(a => cell(`<div class="v ${bE.includes(a.hd) ? 'best' : ''}">${pct(a.engDepthRate, 2)}</div><div class="bar2"><i style="width:${(a.engDepthRate / maxE * 100).toFixed(1)}%"></i></div>${gap(a, a.engDepthRate, me.engDepthRate, ' pts', 2)}`)).join('')}</tr>
-      <tr><td>Conversation</td>${L.map(a => cell(`<div class="v ${bC.includes(a.hd) ? 'best' : ''}">${pct(a.commentDepthRatio * 100)}</div><div class="s">likes that become comments</div>`)).join('')}</tr>
+      ${PARTS.map(p => { const B = best(L, a => a.x[p.k] || 0); return `<tr><td>${p.label}</td>${L.map(a => cell(`<div class="v ${B.includes(a.hd) ? 'best' : ''}">${partVal(a, p.k)}</div><div class="s">${a.x[p.k] == null ? 'No Reels to count' : ratioTxt(a.x[p.k]) + ' for its size'}</div>`)).join('')}</tr>`; }).join('')}
       <tr><td>Followers</td>${L.map(a => cell(`<div class="v ${bF.includes(a.hd) ? 'best' : ''}">${fmtK(a.followers)}</div><div class="s">${esc(tierShort(a))} tier</div>`)).join('')}</tr>
       <tr><td>Posts a month</td>${L.map(a => cell(`<div class="v">${P(a.posts30d)}</div><div class="s">estimate · ${a.own} scored</div>`)).join('')}</tr>
       <tr><td>Rank</td>${L.map(a => cell(`<div class="v" style="font-size:16px">#${a.rank} of ${a.pn}</div><div class="s">${esc(a.ladderLabel)}</div>`)).join('')}</tr>
@@ -628,8 +571,8 @@ function drawCmp(L, logoImg) {
   x.font = '600 22px ' + SANS; x.fillStyle = DIM; x.textAlign = 'right'; x.fillText((monthLabel + ' comparison').toUpperCase(), W - M, 128); x.textAlign = 'left';
   const me = L[0];
   x.fillStyle = CREAM; x.font = '600 64px ' + SERIF; const y2 = wrapText(x, me.name + ' vs ' + (L.length - 1) + (L.length === 2 ? ' rival' : ' rivals'), M, 280, W - 2 * M, 74);
-  const maxE = Math.max(...L.map(a => a.engDepthRate)), top = y2 + 70, rh = Math.min(170, (H - top - 200) / L.length);
-  x.font = '600 20px ' + SANS; x.fillStyle = DIM; x.fillText('HEAT', M + 470, top); x.fillText('ENGAGEMENT', M + 740, top);
+  const maxE = Math.max(...L.map(a => a.x.likes)), top = y2 + 70, rh = Math.min(170, (H - top - 200) / L.length);
+  x.font = '600 20px ' + SANS; x.fillStyle = DIM; x.fillText('HEAT', M + 470, top); x.fillText('LIKES FOR SIZE', M + 740, top);
   L.forEach((a, i) => {
     const y = top + 30 + i * rh, bd = band(a.heatScore);
     x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke();
@@ -639,8 +582,8 @@ function drawCmp(L, logoImg) {
     x.fillStyle = DIM; x.font = '400 22px ' + SANS; x.fillText(a.handle + (i === 0 ? '  ·  you' : ''), M, y + 88);
     x.fillStyle = bd === 'a' ? GREEN : bd === 'b' ? SIGNAL : CREAM; x.font = '600 52px ' + SERIF; x.fillText(String(a.heatScore), M + 470, y + 60);
     x.fillStyle = LINE; x.fillRect(M + 470, y + 82, 220, 10); x.fillStyle = bd === 'b' ? SIGNAL : GREEN; x.fillRect(M + 470, y + 82, 220 * a.heatScore / 100, 10);
-    x.fillStyle = CREAM; x.fillText(pct(a.engDepthRate, 2), M + 740, y + 60);
-    x.fillStyle = LINE; x.fillRect(M + 740, y + 82, 180, 10); x.fillStyle = GREEN; x.fillRect(M + 740, y + 82, 180 * a.engDepthRate / maxE, 10);
+    x.fillStyle = CREAM; x.fillText(ratioTxt(a.x.likes), M + 740, y + 60);
+    x.fillStyle = LINE; x.fillRect(M + 740, y + 82, 180, 10); x.fillStyle = GREEN; x.fillRect(M + 740, y + 82, 180 * a.x.likes / maxE, 10);
   });
   x.fillStyle = DIM; x.font = '400 22px ' + SANS;
   x.fillText('Heat is relative to each account’s own group. Source: public posts, ' + LB.days + ' days to ' + dateLabel + '.', M, H - 90);
@@ -653,11 +596,10 @@ function drawCmp(L, logoImg) {
 function fitTags(b) {
   const t = [], x = vsSize(b);
   if (x >= 1.5) t.push(['up', 'Punches above its size']);
-  if (b.hasReels && b.med.reachSz && b.reachIdx >= 1.5) t.push(['up', 'Strong Reel reach']);
-  if (b.commentDepthRatio > 0.15) t.push(['wn', 'Check: giveaway-style comments']);
-  else if (convX(b) >= 1.3) t.push(['up', 'Strong conversation']);
+  if (b.x.views >= 1.5) t.push(['up', 'Strong Reel views']);
+  if (b.x.comments >= 1.3) t.push(['up', 'Strong conversation']);
   if ((b.posts30d || 0) >= 8) t.push(['up', 'Posts often']);
-  if (x <= 0.7) t.push(['wn', 'Engagement low for its size']);
+  if (x <= 0.7) t.push(['wn', 'Likes low for size']);
   if (b.heatScore < 40 && !t.some(a => a[0] === 'up')) t.push(['wn', 'Chasing its group']);
   return t;
 }
@@ -673,19 +615,19 @@ function openShort() {
   const L = short.map(h => ALLBY[h]).filter(Boolean);
   const mixed = new Set(L.map(a => a.ladder)).size > 1;
   const post = a => a.top && a.top[0] ? `<a href="${esc(a.top[0].url)}" target="_blank" rel="noopener"><b>${fmtK(a.top[0].l)}</b> likes · ${esc(FMT_NAME[a.top[0].f] || '')}</a>` : '<span class="hd">n/a</span>';
-  const rows = L.map(a => { const em = engMul(a); return `<tr>
+  const rows = L.map(a => `<tr>
       <td><div class="nm">${esc(a.name)}</div><div class="hd"><a href="https://www.instagram.com/${esc(a.hd)}/" target="_blank" rel="noopener">${esc(a.handle)}</a> · ${esc(a.discipline)}</div></td>
       <td>${fmtK(a.followers)}</td>
       <td><span class="pill ${band(a.heatScore)}">${a.heatScore}</span></td>
-      <td>${pct(a.engDepthRate, 2)}<div class="hd">${esc(em.t)}</div></td>
+      ${PARTS.map(p => `<td>${partVal(a, p.k)}<div class="hd">${esc(mul(a.x[p.k]).t)}</div></td>`).join('')}
       <td>${P(a.posts30d)}</td>
       <td>${post(a)}</td>
       <td>${fitTags(a).map(t => `<span class="tg ${t[0]}">${esc(t[1])}</span>`).join('') || '<span class="hd">Nothing stands out</span>'}</td>
-      <td><button class="mini" data-short="${a.hd}" aria-label="Remove ${esc(a.name)}">Remove</button></td></tr>`; }).join('');
+      <td><button class="mini" data-short="${a.hd}" aria-label="Remove ${esc(a.name)}">Remove</button></td></tr>`).join('');
   modalMode = 'short';
   $('#mbody').innerHTML = `<div class="mtop"><div><div class="hd">${esc(monthLabel)} · saved on this device</div><h2>Creator shortlist${L.length ? ' · ' + L.length : ''}</h2></div><button class="dx" data-act="closem" aria-label="Close">×</button></div>
-    ${L.length ? `${mixed ? '<div class="warn"><b>Different groups.</b> Heat shows standing inside each creator’s own discipline. Engagement for size is the fairer comparison across them.</div>' : ''}
-    <div class="slt"><table><thead><tr><th>Creator</th><th>Followers</th><th>Heat</th><th>Engagement</th><th>Posts a month</th><th>Best recent post</th><th>Signals</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${L.length ? `${mixed ? '<div class="warn"><b>Different groups.</b> Heat shows standing inside each creator’s own discipline. Likes for size is the fairer comparison across them.</div>' : ''}
+    <div class="slt"><table><thead><tr><th>Creator</th><th>Followers</th><th>Heat</th><th>Likes</th><th>Comments</th><th>Reel views</th><th>Posts a month</th><th>Best recent post</th><th>Signals</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Signals come from public numbers only. They say how a creator’s posts perform, not whether their audience fits your brand, so check the audience before you reach out.</p>
     <div class="sact"><button class="btn" data-act="dlcsv">Download CSV</button><button class="btn o" data-act="dlshort">Download shortlist image</button><button class="btn o" data-act="copyshort">Copy handles</button><button class="btn o" data-act="clrshort">Clear list</button></div>`
     : '<p class="read">Nothing here yet. Open the Athletes &amp; creators view and press <b>Shortlist</b> on the ones you like. They stay on this device.</p>'}`;
@@ -693,8 +635,8 @@ function openShort() {
 }
 function csvShort() {
   const L = short.map(h => ALLBY[h]).filter(Boolean), q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const head = ['Name', 'Handle', 'Instagram link', 'Discipline', 'Followers', 'Rank in group', 'Heat', 'Engagement % per post', 'Engagement vs typical for size (x)', 'Conversation % (likes that become comments)', 'Typical likes', 'Typical comments', 'Avg Reel views', 'Posts a month (estimate)', 'Best recent post link', 'Signals'];
-  const lines = [head.map(q).join(',')].concat(L.map(a => [a.name, a.handle, 'https://www.instagram.com/' + a.hd + '/', a.discipline, a.followers, a.rank + ' of ' + a.pn, a.heatScore, a.engDepthRate.toFixed(2), vsSize(a).toFixed(2), (a.commentDepthRatio * 100).toFixed(1), Math.round(a.avgLikes), Math.round(a.avgComments), Math.round(a.avgReelViews || 0), (a.posts30d || 0).toFixed(1), a.top && a.top[0] ? a.top[0].url : '', fitTags(a).map(t => t[1]).join('; ')].map(q).join(',')));
+  const head = ['Name', 'Handle', 'Instagram link', 'Discipline', 'Followers', 'Rank in group', 'Heat', 'Engagement % per post', 'Likes vs normal for size (x)', 'Comments vs normal for size (x)', 'Reel views vs normal for size (x)', 'Typical likes', 'Typical comments', 'Avg Reel views', 'Posts a month (estimate)', 'Best recent post link', 'Signals'];
+  const lines = [head.map(q).join(',')].concat(L.map(a => [a.name, a.handle, 'https://www.instagram.com/' + a.hd + '/', a.discipline, a.followers, a.rank + ' of ' + a.pn, a.heatScore, a.engDepthRate.toFixed(2), a.x.likes.toFixed(2), a.x.comments.toFixed(2), a.x.views == null ? '' : a.x.views.toFixed(2), Math.round(a.avgLikes), Math.round(a.avgComments), Math.round(a.avgReelViews || 0), (a.posts30d || 0).toFixed(1), a.top && a.top[0] ? a.top[0].url : '', fitTags(a).map(t => t[1]).join('; ')].map(q).join(',')));
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), u = URL.createObjectURL(blob), l = document.createElement('a');
   l.href = u; l.download = 'neverwork-creator-shortlist-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
 }
