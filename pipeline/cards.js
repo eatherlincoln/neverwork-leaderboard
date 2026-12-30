@@ -145,7 +145,6 @@ const cleanCap = s => {
   if (tags.test(t)) t = t.replace(tags, '').replace(/(?:[\s,.:;|&+-]*\b(?:powered by|supported by|presented by|sponsored by|brought to you by|thanks to|thank you to|thanks|thank you|big love to|shout ?out to|with|w\/|by|to|from|my team|team|crew|and|ft|feat|x)\b)+[\s,.:;|&+-]*$/i, '');
   return t.replace(/[|·•,:;&+\s-]+$/, '').replace(/\s+/g, ' ').trim();
 };
-const shortDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : '';
 
 // ── one card ──────────────────────────────────────────────────
 function renderCard(b, card, media) {

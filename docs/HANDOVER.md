@@ -15,6 +15,17 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 - Never leave `only` empty with scan ticked. Full scan costs about $15-25. The form now defaults to scan unticked.
 - Claude's shell cannot delete files, so it must not run `git commit`, `git stash` or `git pull` in this folder. They leave lock files and junk in `.git`. Lincoln commits and pushes from Terminal.
 
+## 30 Dec 2026 (evening): four questions, four numbers. On the same private preview, NOT live
+Lincoln approved these on 30 Dec for `preview/heat-v2`.
+- Heat stays the headline. Beside it on every account: share of attention, shares per 1,000 views, and trend.
+- Share of attention: an account's share of the likes and of the Reel views its rival set earned in 90 days, averaged. Counts everything, so the post count sits beside it. Never shown for a whole group, because WSL takes 87% of surf brand likes. `attention()` in `insights.js`.
+- Shares: `pipeline/shares.js` reads each ranked account's latest 30 own Reels (3+ days old) after a scan. First run 30 Dec: 4,748 of 4,760 Reels, $8.50, 371 accounts, 286 with a rate (needs 5 Reels). Uses Instagram plays only. Saves are never stored, because the repo is public. Not part of Heat. A failed share scan keeps last month's figures and doesn't hold up the board. It runs after full scans only, not `only=` runs.
+- Limit: 30 Reels is about a week for WSL-type accounts, so "Most shared Reel" is the most shared one we checked, and the site says so.
+- Most shared Reel: a card per group, on each account, and a social card for the group winner (groups with 6+ accounts).
+- Trend: likes and followers since the last scan now. Share of attention joins at the next scan, when both months count plays.
+- "Who runs this" on the How page: Lincoln runs NeverWork, does marketing at DHD and owns Empire Ave. Lincoln to decide on also naming Wood Surfboards, Stab and Bellroy.
+- Lincoln is looking into: showing every post behind a score, a "something look wrong?" link, a public change log with one formula change a year at most, and five brands checking our numbers against their Insights.
+
 ## 30 Dec 2026 (later): new Heat formula on a private preview, NOT live
 Branch `preview/heat-v2`. Waiting on Lincoln to check the rankings. `main` still runs the old formula.
 - Heat = likes 40, comments 30, Reel views 30. Each is per post, against normal for its size, against the middle of its group, then square-rooted. 50 is the middle, 71 is double, 100 is four times. No Reels: likes and comments share the 30. The few-posts nudge is unchanged. Posting more no longer affects Heat.

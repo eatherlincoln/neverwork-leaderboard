@@ -3,6 +3,8 @@
 // Rule: every line comes from this account's or its rivals' own numbers. If nothing is worth saying, say nothing.
 // Loaded before app.js, so nothing here may run app.js code at load time.
 
+const shortDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : '';
+
 // ── rivals ────────────────────────────────────────────────────
 // Lincoln's picks live in the Rivals tab of the directory Sheet and arrive here as RIVALS ({handle: [handles]}).
 // Anyone without a row gets the closest accounts by size in the same group. Visitors can change theirs (saved in their browser).
@@ -81,7 +83,7 @@ function fourHtml(b) {
     ${t('Does your audience care?', `${b.heatScore}<small> Heat</small>`, `#${b.rank} of ${b.pn}. 50 is the middle`, b.heatScore >= 60)}
     ${A.length > 1 ? t('Are you winning against rivals?', `${Math.round(me.all)}%<small> of attention</small>`, `#${pos} of ${A.length} in your rival set${mv == null ? '' : `, ${mv >= 0 ? '+' : '−'}${Math.abs(mv).toFixed(1)} points since ${prevDate()}`}`, pos === 1) : t('Are you winning against rivals?', 'n/a', 'Add a rival below')}
     ${t('Is it worth passing on?', r == null ? 'n/a' : `${rateTxt(r)}<small> shares per 1K views</small>`, r == null ? 'Needs 5 recent Reels' : R ? `#${R.pos} of ${R.n}. The middle is ${rateTxt(R.mid)}` : 'On a typical Reel', R && r >= R.mid * 1.1)}
-    ${t('Are you getting better?', ch.likes != null ? moveTxt(ch.likes) + '<small> likes per post</small>' : ch.followers != null ? moveTxt(ch.followers, 1) + '<small> followers</small>' : 'New', moves.length ? `${ch.likes != null && ch.followers != null ? `Followers ${moveTxt(ch.followers, 1)}, since` : 'Since'} ${prevDate()}` : 'Trend starts at the next scan', (ch.likes != null ? ch.likes : ch.followers) > 0)}
+    ${t('Are you getting better?', ch.likes != null ? moveTxt(ch.likes) + '<small> likes per post</small>' : ch.followers != null ? moveTxt(ch.followers, 1) + '<small> followers</small>' : 'New', ch.likes <= -5 ? `Target: back to ${fmtN(ch.wasLikes)} likes a post` : moves.length ? `${ch.likes != null && ch.followers != null ? `Followers ${moveTxt(ch.followers, 1)}, since` : 'Since'} ${prevDate()}` : 'Trend starts at the next scan', (ch.likes != null ? ch.likes : ch.followers) > 0)}
   </div>`;
 }
 function attentionHtml(b) {

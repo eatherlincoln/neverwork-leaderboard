@@ -69,6 +69,7 @@ function renderReport(b, F, media) {
     const extra = [[F.L.length > 1 ? Math.round(F.att[a.hd].all) + '%' : 'n/a', ink], [rateTxt(rateOf(a)), rateOf(a) == null ? dim : ink]];
     const vals = prev ? [[fmtN(a.avgLikes), ink], mv(k.likes), [ratioTxt(vsSize(a)), ink], ...extra, [fmtK(a.followers), ink], mv(k.followers, 1)] : [[fmtN(a.avgLikes), ink], [ratioTxt(vsSize(a)), ink], ...extra, [fmtK(a.followers), ink]];
     vals.forEach(([t, col], j) => put(t, M + cols[j][0], by, (me || j === 0 ? '700' : '400') + ' 24px ' + CARD_SANS, col, 'right'));
+    if (F.L.length > 1) put(F.att[a.hd].posts + ' posts', M + cols[prev ? 3 : 2][0], by + 19, '400 14px ' + CARD_SANS, dim, 'right');
   });
   // right column
   const R = 1240, RW = W - M - R; let y = T;
