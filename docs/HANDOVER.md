@@ -25,6 +25,7 @@ Branch `preview/heat-v2`. Waiting on Lincoln to check the rankings. `main` still
 - Table, account panel, compare, shortlist, cards, one-page report and the How page all use the same three numbers now.
 - Phone rankings: names were cut to one letter (also on live). Fixed on this branch only.
 - If it goes live: update `docs/brand-heat-explained.pdf/.png`, which show the old formula.
+- Tested against shares and saves (120 accounts, Reels): Heat agrees at 0.70 and 0.68. The live formula ties with it. Claude's advice: keep shares out of Heat, show them as their own stat. Detail in the Project doc `heat-vs-shares-saves-2026-12-30.md`.
 
 ## 30 Dec 2026: live, full scan done
 - `preview/boss-report` merged to `main` and live (Lincoln's go-ahead). Everything in the two 29 Dec sections below is now live.
