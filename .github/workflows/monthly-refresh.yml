@@ -29,7 +29,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 210
     env:
       APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
       ONLY: ${{ inputs.only }}
@@ -93,6 +93,11 @@ jobs:
           path: pipeline/*.rejected.json
           if-no-files-found: ignore
           retention-days: 14
+
+      # Shares are shown beside Heat and never part of it, so a bad share scan can't hold up the board. About $9 a month.
+      - name: Share counts for Reels
+        if: github.event_name == 'schedule' || (inputs.scan && inputs.only == '')
+        run: SHARES_HOURS=12 node pipeline/shares.js || echo "::warning::Share scan failed, keeping the last share counts."
 
       - name: Pick up rivals from the directory sheet
         run: |

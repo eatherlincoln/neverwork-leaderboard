@@ -52,6 +52,10 @@ function cardsFor(b) {
     cards.push({ id: 'climber', title: 'Climber', hero: { pre: 'up', num: String(up) }, sub: (up === 1 ? 'place' : 'places') + ' up the ' + groupNoun(b) + ' ranks since ' + PREV_MONTH() + '.' });
   if (top && b.avgLikes > 0 && top.l / b.avgLikes >= 1.5)
     cards.push({ id: 'best-post', title: 'Best post', hero: { num: ratioTxt(top.l / b.avgLikes).replace('×', ''), post: 'x' }, sub: 'its usual likes, on its best post.', postLabel: 'THE ONE THAT WORKED' });
+  const sh = bestShared(b), grp = scored(b.ladder).filter(bestShared);
+  if (sh && sh.s >= 50 && grp.length >= 6 && mostShared(grp) === b)
+    cards.push({ id: 'most-shared', title: 'Most shared Reel', hero: { num: fmtK(sh.s) }, sub: 'shares on one Reel, the most in ' + groupNoun(b) + '.', postLabel: 'THE ONE EVERYONE SENT',
+      top: { url: sh.url, f: 'reel', v: sh.v, s: sh.s, d: sh.d, cap: sh.cap } });
   // Nothing worth bragging about this month: a plain rank card, so the button still gives them something honest.
   if (!cards.length) cards.push({ id: 'rank', title: 'Rank', hero: { pre: '#', num: String(b.rank) }, sub: 'of ' + b.pn + ' ' + groupNoun(b) + ' on Instagram.' });
   return cards;
@@ -185,7 +189,8 @@ function renderCard(b, card, media) {
     x.fillStyle = CREAM; fitSize(x, g.label.charAt(0).toUpperCase() + g.label.slice(1), 700, CARD_SANS, 23, 18, bw - 52);
     x.fillText(g.label.charAt(0).toUpperCase() + g.label.slice(1), X + 26, by + 96); });
   // best post row
-  const top = b.top && b.top[0];
+  const top = card.top || b.top && b.top[0], code = u => String(u || '').split('/').filter(Boolean).pop();
+  if (card.top && !(b.top && b.top[0] && code(b.top[0].url) === code(card.top.url))) media = { ...media, thumb: null };   // we only save the best post's picture
   if (top) {
     const fmtN = (FMT_NAME[top.f] || 'post').toUpperCase(), ly = 1060;
     x.fillStyle = DIM; x.font = '700 17px ' + CARD_SANS;
@@ -201,11 +206,11 @@ function renderCard(b, card, media) {
     const ls = lines(x, cap, tW, 2); ls.forEach((l, i) => x.fillText(l, tx2, ty + 34 + i * 34));
     let sx = tx2; const sy = ty + 34 + ls.length * 34 + 12; x.fillStyle = DIM; x.font = '400 22px ' + CARD_SANS;
     if (top.f === 'reel' && top.v) { playIcon(x, sx + 8, sy - 8, 12); sx += 24; const t1 = fmtK(top.v) + ' views  ·  '; x.fillText(t1, sx, sy); sx += x.measureText(t1).width; }
-    heartIcon(x, sx + 9, sy - 8, 8); sx += 26; const t2 = fmtK(top.l) + ' likes  ·  ' + shortDate(top.d); x.fillText(t2, sx, sy);
+    if (top.l != null) { heartIcon(x, sx + 9, sy - 8, 8); sx += 26; } const t2 = (top.l != null ? fmtK(top.l) + ' likes' : fmtK(top.s) + ' shares') + '  ·  ' + shortDate(top.d); x.fillText(t2, sx, sy);
   }
   // footer
   x.fillStyle = DIM; x.font = '400 19px ' + CARD_SANS;
-  x.fillText('Ranked against ' + b.pn + ' ' + groupNoun(b) + ' on public posts, ' + LB.days + ' days to ' + dateLabel + '.' + (card.id === 'climber' ? ' Places count accounts ranked both months.' : ''), M, H - 84);
+  x.fillText('Ranked against ' + b.pn + ' ' + groupNoun(b) + ' on public posts, ' + LB.days + ' days to ' + dateLabel + '.' + (card.id === 'climber' ? ' Places count accounts ranked both months.' : card.id === 'most-shared' ? ' Shares: latest 30 Reels each.' : ''), M, H - 84);
   x.fillStyle = CREAM; x.font = '700 19px ' + CARD_SANS; x.fillText('leaderboard.thisisneverwork.com', M, H - 54);
   return c;
 }

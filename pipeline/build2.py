@@ -31,13 +31,17 @@ MEDIA = {'logos': listing('brand-logos'), 'thumbs': listing('card-thumbs')}
 hist = os.path.join(here, 'history'); os.makedirs(hist, exist_ok=True)
 month = LB['generatedAt'][:7]
 json.dump(LB, open(os.path.join(hist, month + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
-older = sorted(f[:7] for f in os.listdir(hist) if f.endswith('.json') and f[:7] < month)
+older = sorted(f[:7] for f in os.listdir(hist) if f[:2] == '20' and f.endswith('.json') and f[:7] < month)
 PREV = json.load(open(os.path.join(hist, older[-1] + '.json'), encoding='utf-8')) if older else None
 if PREV:   # same fix for last month, so the two months are measured the same way
     for b in PREV['buckets']:
         for r in b['rows']:
             if r.get('posts') and not r.get('cover') and not r.get('tracked') and (r.get('seen') or 0) < 190 and not (r['posts'] >= 100 and r.get('perMonth', 0) * PREV['days'] / 30 > r['posts'] * 1.15):
                 r['perMonth'] = round(r['posts'] / PREV['days'] * 30, 1)
+try: SHARES = json.load(open(os.path.join(here, 'shares.json'), encoding='utf-8'))   # share counts for Reels, see shares.js
+except FileNotFoundError: SHARES = {'accounts': {}}
+# Snapshot of the share rates too, so next month has something to compare with.
+if SHARES['accounts']: json.dump({h: a['r'] for h, a in SHARES['accounts'].items() if 'r' in a}, open(os.path.join(hist, 'shares-' + SHARES['generatedAt'][:7] + '.json'), 'w'), separators=(',', ':'))
 RIVALS = json.load(open(os.path.join(here, 'rivals.json'), encoding='utf-8'))   # from the Rivals tab, see rivals.py
 model = open(os.path.join(here, 'model.js'), encoding='utf-8').read()
 cards = open(os.path.join(here, 'cards.js'), encoding='utf-8').read()
@@ -46,7 +50,7 @@ report = open(os.path.join(here, 'report.js'), encoding='utf-8').read()
 # Page weight. The history file above keeps everything; the page only gets what it reads.
 #   - top-post thumbnail links (`th`) are only for cache_card_media.py and expire within days
 #   - last month is only used to work out last month's ranks (Climber card)
-PREV_KEEP = ['er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','typLikes','typComments','hidden','tracked']
+PREV_KEEP = ['reelsPlays','cover','er','handle','name','type','category','followers','avgLikes','avgComments','avgReelViews','perMonth','own','typLikes','typComments','hidden','tracked']
 def slim_top(r):
     return {**r, 'top': [{k: v for k, v in t.items() if k != 'th'} for t in r['top']]} if r.get('top') else r
 PAGE_LB = {**LB, 'buckets': [{**b, 'rows': [slim_top(r) for r in b['rows']]} for b in LB['buckets']]}
@@ -54,7 +58,7 @@ PAGE_PREV = {**PREV, 'buckets': [{**b, 'rows': [{k: r[k] for k in PREV_KEEP if r
 print('media:', len(MEDIA['logos']), 'logos,', len(MEDIA['thumbs']), 'thumbs · history:', month, '· previous:', older[-1] if older else 'none')
 
 # ── assemble ────────────────────────────────────────────────────
-out = (tpl.replace('/*__LB__*/', 'const LB = ' + json.dumps(PAGE_LB, separators=(',', ':')) + ';\nconst PREV_LB = ' + json.dumps(PAGE_PREV, separators=(',', ':')) + ';\nconst RIVALS = ' + json.dumps(RIVALS, separators=(',', ':')) + ';\nconst MEDIA = ' + json.dumps(MEDIA, separators=(',', ':')) + ';')
+out = (tpl.replace('/*__LB__*/', 'const LB = ' + json.dumps(PAGE_LB, separators=(',', ':')) + ';\nconst PREV_LB = ' + json.dumps(PAGE_PREV, separators=(',', ':')) + ';\nconst RIVALS = ' + json.dumps(RIVALS, separators=(',', ':')) + ';\nconst SHARES = ' + json.dumps(SHARES['accounts'], separators=(',', ':')) + ';\nconst MEDIA = ' + json.dumps(MEDIA, separators=(',', ':')) + ';')
           .replace('/*__MODEL__*/', model)
           .replace('/*__LOGO__*/', logo_line)
           .replace('/*__APP__*/', insights + '\n' + app + '\n' + cards + '\n' + report))

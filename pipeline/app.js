@@ -58,7 +58,7 @@ const ladderLabel = (disc, type) => (disc === 'Surfboards' ? 'Surfboard' : disc)
 function toAccount(r, disc, type) {
   const [L, C] = typical(r);
   return { name: r.name, handle: '@' + r.handle, tag: r.category || '', followers: r.followers || 0,
-    avgLikes: L, avgComments: C, avgReelViews: r.avgReelViews || 0, posts30d: r.perMonth || 0, own: r.own || 0,
+    avgLikes: L, avgComments: C, avgReelViews: r.avgReelViews || 0, meanLikes: r.avgLikes || 0, reelsPlays: r.reelsPlays || 0, posts30d: r.perMonth || 0, own: r.own || 0,
     top: r.top || null, fmt: r.fmt || null, hidden: r.hidden || 0, seen: r.seen || 0, capped: !!r.capped, cover: r.cover || null,
     tracked: hidesLikes(r) || r.tracked || (L > 0 && C / L > GIVEAWAY ? 'Comments are over ' + Math.round(GIVEAWAY * 100) + '% of likes, which points to giveaway-driven posts, so engagement cannot be trusted' : null),
     ladder: disc + '|' + type, ladderLabel: ladderLabel(disc, type), discipline: disc, btype: type };
@@ -145,7 +145,7 @@ function render() {
   renderYou(k, sc);
   renderLook(sc);
   renderList(k, sc, um, label);
-  $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${rankedCount()} accounts ranked of ${LB.scanned} tracked. Saves, shares, Stories and paid reach are not public, so they are not counted.`;
+  $('#foot').textContent = `Source: public Instagram posts, ${LB.days} days to ${dateLabel}. ${rankedCount()} accounts ranked of ${LB.scanned} tracked. Saves, Stories and paid reach are not public, so they are not counted.`;
 }
 
 
@@ -196,7 +196,7 @@ function renderIntro() {
       <button class="btn" data-act="gofind">Find an account and see how it stacks up</button>
       <button class="btn o" data-how>How the score works</button>
       <button class="ihide" data-act="hideintro">Hide this</button>
-      <p class="note">Heat measures how an audience responds on Instagram. It isn't sales or brand value. Saves, shares and Stories aren't public, so they aren't counted.</p>
+      <p class="note">Heat measures how an audience responds on Instagram. It isn't sales or brand value. Shares are shown for Reels but stay out of the score. Saves and Stories aren't public.</p>
     </div>`;
 }
 // Fold the intro once the reader has scrolled past it. The scroll is offset by the height it loses, so the page doesn't jump.
@@ -216,6 +216,7 @@ function setView(v) {
   try { if (v === 'how') history.replaceState(null, '', '#how'); else history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   render(); window.scrollTo(0, 0);
 }
+const rankLine = h => { const b = ALLBY[h]; return !b || b.isMicro ? 'not ranked' : `#${b.rank} of ${b.pn} ${esc(b.ladderLabel)}`; };
 function renderHow() {
   const all = Object.keys(INDUSTRY_DATA).flatMap(k => scored(k));
   const N = all.length, nGroups = Object.keys(INDUSTRY_DATA).filter(k => scored(k).length).length;
@@ -275,18 +276,31 @@ function renderHow() {
   <div class="gtab"><table class="wt2"><thead><tr><th>Group</th><th class="n">Ranked</th><th class="n">Not ranked</th><th class="n">Top Heat</th></tr></thead><tbody>${grp}</tbody></table></div>
   <p class="hp">${sizes.length ? `Groups range from ${sizes[0]} to ${sizes[sizes.length - 1]} ranked accounts. Small groups are directional only, since the median is less stable.` : ''}</p>
 
+  <h2>Four questions, four numbers</h2>
+  <p>Heat is the headline, but it only answers the first question. Look up any account and you get all four.</p>
+  <div class="guard">
+    <div><b>Does the audience care? Heat</b><p>How a typical post does for the account's size. This sets the ranking.</p></div>
+    <div><b>Who's winning the category? Share of attention</b><p>Of all the likes and Reel views a brand and its rivals earned in ${LB.days} days, how much went to each. It's the average of the two shares. You choose the rivals. Posting more helps here, so the post count sits beside it.</p></div>
+    <div><b>Is it worth passing on? Shares per 1,000 views</b><p>On a typical Reel, from an account's latest 30. It needs at least 5 Reels. Any brand can check it against its own Insights.</p></div>
+    <div><b>Is it getting better? Trend</b><p>Likes per post and followers against the last scan. Share of attention joins once two scans can be fairly compared.</p></div>
+  </div>
+
+  <h2>Who runs this</h2>
+  <p>Brand Heat is made by NeverWork. Lincoln Eather runs NeverWork, looks after marketing at <b>DHD Surfboards</b> and owns <b>Empire Ave</b>. Both are on this leaderboard.</p>
+  <p class="hp">They go through the same scan and the same formula as everyone else. Nobody can change a score by hand. Today DHD is ${rankLine('dhdsurf')} and Empire Ave is ${rankLine('empireave')}.</p>
+
   <h2>Built to be fair</h2>
   <div class="guard">
     <div><b>Typical post, not the average</b><p>Posts that pull more than three times an account's usual numbers are trimmed, so one viral post can't bend the score.</p></div>
     <div><b>Own posts only</b><p>Collab posts owned by another account don't count towards the account you're looking at.</p></div>
     <div><b>Giveaway-driven accounts aren't ranked</b><p>If comments are more than 15% of likes, the posts are almost certainly giveaways ("comment to win"). That isn't real audience demand, so the account is shown as Not ranked.</p></div>
     <div><b>Size-adjusted</b><p>Every part is judged against what is normal for that follower count. Small accounts aren't handed an easy win, and big ones aren't penalised for scale.</p></div>
-    <div><b>Public data only</b><p>Everything comes from public posts. No private analytics, no panels, no guesses about saves or shares.</p></div>
+    <div><b>Public data only</b><p>Everything comes from public posts. No private analytics, no panels, no guesses.</p></div>
     <div><b>Last ${LB.days} days</b><p>Recent work only, so every account starts fresh and a good run shows up fast. A few very busy accounts are scored on their latest 200 posts, and we say so on their page.</p></div>
   </div>
 
   <h2>What it can't see</h2>
-  <p>Public likes, comments and Reel views only. No saves, shares, Stories, paid reach or sales. An account can have a strong brand and a low Heat if its audience is quiet on the feed. Heat shows audience response, not business results.</p>
+  <p>Saves, Stories, paid reach and sales. None of those are public. Instagram shows share counts on Reels only, so we show them beside Heat and keep them out of it. An account can have a strong brand and a low Heat if its audience is quiet on the feed. Heat shows audience response, not business results.</p>
   <p class="hp">${unr} accounts are tracked but not scored. That happens when an account has under 5K followers, fewer than 5 own posts in the window, hides its likes on more than a third of its posts, has no recent posts, or posts mostly collabs. They show on the leaderboard as "Not ranked", with the reason.</p>
 
   <h2>Common questions</h2>
@@ -358,6 +372,8 @@ function lookCards(sc) {
   const talk = pool.filter(b => b.commentDepthRatio <= 0.15 && !cards.some(c => c.b === b)).sort((a, b) => b.x.comments - a.x.comments)[0];
   if (talk && talk.x.comments >= 1.2) cards.push({ cls: 'n', tag: 'Starts conversations', b: talk,
     text: `${fmtN(talk.avgComments)} comments on a typical post. That’s ${ratioTxt(talk.x.comments)} what’s normal at that size.` });
+  const ms = mostShared(sc);
+  if (ms && bestShared(ms).s >= 50) cards.push({ cls: 'a', tag: 'Most shared Reel', b: ms, text: `${fmtK(bestShared(ms).s)} shares from ${fmtK(bestShared(ms).v)} views on ${shortDate(bestShared(ms).d)}. No other Reel we checked in this group was passed on more.` });
   return cards;
 }
 function renderLook(sc) {
@@ -396,11 +412,15 @@ function renderYou(k, sc) {
         <p class="sub">#${me.rank} of ${me.pn} in ${esc(me.ladderLabel)}. ${me.rank <= me.pn / 2 ? `Ahead of ${me.pn - me.rank} of ${me.pn - 1} others.` : ''} ${fmtK(me.followers)} followers, about ${P(me.posts30d)} posts a month.</p></div>
       <div class="acts"><button class="btn" data-report="${me.hd}">One-page report</button><button class="btn o" data-card="${me.hd}">Social cards</button><button class="btn o" data-act="rivals">Compare with rivals</button><button class="btn o" data-act="noyou">Clear</button></div>
     </div>
-    <div class="stats">
+    ${fourHtml(me)}
+    <h3 class="sh">What’s behind your Heat</h3>
+    <div class="stats" style="margin-top:8px">
       ${PARTS.map(p => `<div class="stat"><div class="k">${p.label} per ${p.k === 'views' ? 'Reel' : 'post'}</div>${partCell(me, p.k)}</div>`).join('')}
     </div>
-    ${todoHtml(advice(me))}
+    ${attentionHtml(me)}
     ${rivalsHtml(me)}
+    <div class="dsec"><h3>What we noticed</h3>${todoHtml(advice(me))}</div>
+    ${sharedHtml(me)}
     ${postsHtml(me, 'Your best posts')}
   </div>`;
 }
@@ -478,6 +498,7 @@ function openDrawer(hd) {
       <div class="dsec bars"><h3>How the score is built</h3>${bars.map(([n, v]) => `<div class="br"><span>${n}</span><div class="tr"><i style="width:${v == null ? 0 : v}%"></i></div><span class="nv">${v == null ? 'n/a' : Math.round(v)}</span></div>`).join('')}
         <p class="note" style="margin-top:4px">Each bar compares this account with its group, allowing for size. 50 is the middle, 71 is double it, 100 is four times it.${b.x.views == null ? ' No Reel views to count, so likes and comments carry the whole score.' : ''}</p></div>
       ${(L => L.length ? `<div class="dsec"><h3>What we noticed</h3>${todoHtml(L)}</div>` : '')(advice(b))}
+      ${sharedHtml(b)}
       ${postsHtml(b)}
       <div class="dact">
         <button class="btn" data-setyou="${b.hd}">${st.you === b.hd ? 'This is your account' : 'Set as my account'}</button>
