@@ -1,0 +1,28 @@
+name: Share counts (preview branch, one-off)
+# Runs only when pipeline/shares-run.txt changes on the preview branch. Commits shares.json back to that branch, never to main.
+on:
+  push:
+    branches: ['preview/heat-v2']
+    paths: ['pipeline/shares-run.txt']
+permissions:
+  contents: write
+jobs:
+  shares:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - name: Fetch shares
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: SHARES_DRY=$(cat pipeline/shares-run.txt | head -c 1) node pipeline/shares.js | tee /tmp/log.txt; exit ${PIPESTATUS[0]}
+      - name: Save to this branch
+        if: always()
+        run: |
+          git config user.name "leaderboard-bot"; git config user.email "leaderboard-bot@users.noreply.github.com"
+          cp /tmp/log.txt pipeline/shares-log.txt || true
+          git add pipeline/shares-log.txt; [ -f pipeline/shares.json ] && git add pipeline/shares.json
+          git diff --cached --quiet || git commit -m "Share counts [preview]"
+          git pull --rebase origin preview/heat-v2 && git push origin HEAD:preview/heat-v2
