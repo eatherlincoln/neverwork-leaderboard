@@ -4,10 +4,9 @@ name: Monthly leaderboard refresh
 # rebuilds the site and pushes it.
 # The push redeploys leaderboard.thisisneverwork.com, so nothing needs running by hand.
 on:
-  # PAUSED 29 Dec 2026 (Lincoln): no automatic scan until the data fixes are signed off.
-  # To resume, uncomment the two lines below.
-  # schedule:
-  #   - cron: '0 0 1 * *'   # 1st of each month 00:00 UTC = 10am Brisbane on the 1st
+  # Resumed 1 Jan 2027 (Lincoln). Paused 29 Dec 2026. First automatic run: 1 Feb 2027.
+  schedule:
+    - cron: '0 0 1 * *'   # 1st of each month 00:00 UTC = 10am Brisbane
   workflow_dispatch:
     inputs:
       scan:
