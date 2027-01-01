@@ -17,14 +17,14 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 
 ## 1 Jan 2027: intake, promote fix, scan schedule
 **Waiting on Lincoln**
-- Run "Monthly leaderboard refresh" by hand: scan ticked, `only` = `villagepsychic,_indiarobinson,haydenrodgers_1,toddglaser,surfingsuperleague,loci.cullen,khrmaclothing,taylor_knox,nikkivandijk,surf.stats,haevn.world,vaughandeadly,raglansurfreport,ronnieblakey_,itsjust_morgan,tajamos`. These 16 are in Master (rows 500-515) but not in the 30 Dec scan. Add any he puts in Master after that. The first 5 (Village Psychic to Khrma Clothing) may be form tests from his own emails; his call whether they stay.
-- Resume the automatic scan. A cloud session wrote the change but could not push (repo not in that session's access). Apply `resume-scan.patch`, or uncomment `schedule:` and `- cron: '0 0 1 * *'` in `.github/workflows/monthly-refresh.yml` and push to `main`. First automatic full scan would then be 1 Feb 2027, 10am Brisbane. Nothing runs on 1 Jan. Until it's pushed the schedule is still PAUSED.
 - Remove `promoteTicked` from the Apps Script and its menu item (see below).
 
 **Scan state**
 - Full scan #41 ran 30 Dec (data to 30 Dec, shares scan too). No full rescan on 1 Jan: it would cost about $15-25 plus about $8.50 for shares for almost no change.
 - `only=` runs score the new accounts with plays and 90 days of posts, so Heat is the same as everyone else's. They skip the shares scan (`shares.js` runs only on schedule or scan ticked with `only` empty). New accounts have no shares rate, no "Most shared Reel" card and no share of attention until the next full scan (1 Feb if the schedule is resumed).
 - The "N surf, skate, snow and outdoor brands, athletes and media" figure on the home page is counted from ranked accounts at build time (`introStats()` in `app.js`). Nothing to edit by hand: every scan or rebuild updates it. It counts ranked accounts only, so new accounts under 5K followers, with under 5 posts, or hiding likes don't add to it. No counts are hard-coded in `pipeline/v2.html` or the social meta tags.
+- The 16 new handles were scanned by hand on 1 Jan 2027 (run #43, about 9:58am). Nothing left to run.
+- The monthly schedule is live again. First automatic run: 1 Feb 2027, 10am Brisbane.
 
 **Intake (Requests tab, Sheet)**
 - Promoted 1 Jan: Village Psychic (`villagepsychic`) and India Robinson (`_indiarobinson`, trailing space trimmed). Stamped "promoted 2026-12-31" in Promoted (the script uses UTC). Both are in Master.
@@ -36,7 +36,7 @@ This file lives in two places and they must match: `docs/HANDOVER.md` in the rep
 - Apps Script project is called "Leaderboard Script". Authorising it shows Google's unverified-app warning; normal for a personal script. Advanced > Go to ... > Allow.
 - Counts on 1 Jan (before the new rows): 195 promoted, 2 "already in Master", 0 New. Email requesters: only after the brand is live on the site.
 
-- This file also lives in the Claude Project (`claude/HANDOVER.md`). Keep both copies the same.
+- The Claude Project reads this file from its linked IG-Analysis folder. There is no second copy to keep in sync.
 
 ## 30 Dec 2026 (evening): four questions, four numbers. LIVE
 Lincoln put `preview/heat-v2` live on 30 Dec so people can test it. Everything in this section and the next is on `main`.
